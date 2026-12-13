@@ -38,7 +38,7 @@
         };
     </script>
 </head>
-
+<body class="bg-white text-state-ink font-sans antialiased">
 
     <!-- 1. Official White House-Style Sovereign Verification Banner -->
     <div class="bg-state-stoneDark text-slate-800 text-xs border-b border-stone-300/80">
@@ -50,7 +50,7 @@
                         <rect y="5.5" width="24" height="5" fill="#B91C1C"/>
                         <path d="M12 2.5L13.4 6.2L17.3 6.5L14.3 9L15.2 12.8L12 10.7L8.8 12.8L9.7 9L6.7 6.5L10.6 6.2L12 2.5Z" fill="#FBBF24"/>
                     </svg>
-                    <span class="font-normal text-slate-700">An official website of the <strong class="font-semibold text-slate-900">Executive Office & Government of the Republic of Merovana</strong></span>
+                    <span class="font-normal text-slate-700">An official website of the <strong class="font-semibold text-slate-900">Executive Office &amp; Government of the Republic of Merovana</strong></span>
                 </div>
                 <button id="gov-verify-btn" type="button" aria-expanded="false" aria-controls="gov-verify-panel" class="inline-flex items-center space-x-1 text-state-navyMid hover:text-state-crimson font-semibold underline underline-offset-4 focus:outline-none focus:ring-2 focus:ring-state-navyMid rounded px-1.5 py-0.5 transition">
                     <span>Here’s how you know</span>
@@ -69,7 +69,7 @@
                     </div>
                     <div>
                         <p class="font-bold text-slate-900 mb-1">Official National Government Portal</p>
-                        <p class="text-slate-600 leading-relaxed">Published by the Executive Government of the Republic of Merovana to provide constitutional records, Merovanian Municipal Laws, public statutes, diplomatic registries, and citizen services.</p>
+                        <p class="text-slate-600 leading-relaxed">Published by the Executive Government of the Republic of Merovana to provide constitutional records, Merovanian Municipal Laws, national history, diplomatic registries, and citizen services.</p>
                     </div>
                 </div>
                 <div class="flex items-start space-x-3.5">
@@ -79,8 +79,8 @@
                         </svg>
                     </div>
                     <div>
-                        <p class="font-bold text-slate-900 mb-1">Authenticated Civic & Legal Records</p>
-                        <p class="text-slate-600 leading-relaxed">All proclamations, treaties, statutory codes, and Merovanian Municipal Laws published here reflect ratified enactments of the Merovanian government.</p>
+                        <p class="font-bold text-slate-900 mb-1">Authenticated Civic &amp; Legal Records</p>
+                        <p class="text-slate-600 leading-relaxed">All proclamations, treaties, statutory codes, historical archives, and Merovanian Municipal Laws published here reflect ratified enactments and records of the Merovanian government.</p>
                     </div>
                 </div>
             </div>
@@ -93,23 +93,23 @@
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-3">
                 <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] font-bold uppercase tracking-[0.14em] text-slate-600">
                     <a href="#bulletins" class="hover:text-state-crimson transition">Briefing Room</a>
-                    <span class="text-stone-300">•</span>
+                    <span class="text-stone-300">&bull;</span>
+                    <a href="#history" class="hover:text-state-crimson transition">National History</a>
+                    <span class="text-stone-300">&bull;</span>
                     <a href="#statements" class="hover:text-state-crimson transition">Official Statements</a>
-                    <span class="text-stone-300">•</span>
+                    <span class="text-stone-300">&bull;</span>
                     <a href="#constitution" class="hover:text-state-crimson transition">Constitution</a>
-                    <span class="text-stone-300">•</span>
+                    <span class="text-stone-300">&bull;</span>
                     <a href="#laws" class="hover:text-state-crimson transition">Municipal Laws (MML)</a>
-                    <span class="text-stone-300">•</span>
-                    <a href="#statutes" class="hover:text-state-crimson transition">Laws & Actions</a>
-                    <span class="text-stone-300">•</span>
+                    <span class="text-stone-300">&bull;</span>
                     <a href="#departments" class="hover:text-state-crimson transition">The Cabinet</a>
-                    <span class="text-stone-300">•</span>
+                    <span class="text-stone-300">&bull;</span>
                     <a href="#citizen-portal" class="hover:text-state-crimson transition">Write to the President</a>
                 </div>
 
                 <div class="relative w-full sm:w-64 lg:w-72">
-                    <label for="site-search" class="sr-only">Search Merovanian laws, statements, bulletins, and ministries</label>
-                    <input type="search" id="site-search" placeholder="Search MML laws, constitution..." class="w-full pl-3 pr-9 py-1.5 rounded-none border border-stone-300 bg-state-stone text-slate-900 placeholder-slate-500 text-xs focus:outline-none focus:border-state-navyMid">
+                    <label for="site-search" class="sr-only">Search Merovanian laws, history, statements, bulletins, and ministries</label>
+                    <input type="search" id="site-search" placeholder="Search MML laws, history, constitution..." class="w-full pl-3 pr-9 py-1.5 rounded-none border border-stone-300 bg-state-stone text-slate-900 placeholder-slate-500 text-xs focus:outline-none focus:border-state-navyMid">
                     <button type="button" id="search-clear-btn" aria-label="Search" class="absolute inset-y-0 right-0 px-2.5 flex items-center text-state-navyMid hover:text-state-crimson transition">
                         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
@@ -140,7 +140,7 @@
                     </svg>
                 </div>
                 <span class="text-[11px] font-bold uppercase tracking-[0.28em] text-state-crimson">
-                    Liberty House • District of Bazandia
+                    Liberty House &bull; District of Bazandia
                 </span>
                 <span class="font-serif text-2xl sm:text-4xl lg:text-[42px] font-bold tracking-[0.06em] text-state-navy uppercase mt-1">
                     The Republic of Merovana
@@ -149,12 +149,16 @@
             </a>
         </div>
 
+        <!-- Main Menu -->
         <div class="border-t border-stone-200 bg-white">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="flex items-center justify-center">
                     <nav class="hidden md:flex items-center space-x-1 lg:space-x-2" aria-label="Primary Government Navigation">
                         <a href="#about-merovana" class="px-3.5 lg:px-4 py-3.5 text-xs font-bold uppercase tracking-[0.15em] text-state-crimson border-b-2 border-state-crimson hover:bg-state-stone transition">
                             The Administration
+                        </a>
+                        <a href="#history" class="px-3.5 lg:px-4 py-3.5 text-xs font-bold uppercase tracking-[0.15em] text-state-navy border-b-2 border-transparent hover:text-state-crimson hover:border-state-crimson hover:bg-state-stone transition">
+                            History
                         </a>
                         <a href="#constitution" class="px-3.5 lg:px-4 py-3.5 text-xs font-bold uppercase tracking-[0.15em] text-state-navy border-b-2 border-transparent hover:text-state-crimson hover:border-state-crimson hover:bg-state-stone transition">
                             Constitution
@@ -168,11 +172,8 @@
                         <a href="#proclamations" class="px-3.5 lg:px-4 py-3.5 text-xs font-bold uppercase tracking-[0.15em] text-state-navy border-b-2 border-transparent hover:text-state-crimson hover:border-state-crimson hover:bg-state-stone transition">
                             Proclamations
                         </a>
-                        <a href="#leadership" class="px-3.5 lg:px-4 py-3.5 text-xs font-bold uppercase tracking-[0.15em] text-state-navy border-b-2 border-transparent hover:text-state-crimson hover:border-state-crimson hover:bg-state-stone transition">
-                            Executive Leadership
-                        </a>
                         <a href="#departments" class="px-3.5 lg:px-4 py-3.5 text-xs font-bold uppercase tracking-[0.15em] text-state-navy border-b-2 border-transparent hover:text-state-crimson hover:border-state-crimson hover:bg-state-stone transition">
-                            Cabinet & Ministries
+                            Cabinet &amp; Ministries
                         </a>
                         <a href="#citizen-portal" class="px-3.5 lg:px-4 py-3.5 text-xs font-bold uppercase tracking-[0.15em] text-state-navy border-b-2 border-transparent hover:text-state-crimson hover:border-state-crimson hover:bg-state-stone transition">
                             Get Involved
@@ -191,14 +192,111 @@
                 </div>
             </div>
 
+            <!-- Live Preview Strip & Expandable Panel for Meriden, Connecticut -->
+            <div class="bg-state-navy text-white border-t border-stone-800">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
+                    <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+                        <span class="inline-flex items-center gap-1.5 font-bold uppercase tracking-widest text-amber-300 text-[11px]">
+                            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                            Meriden, CT Live Preview
+                        </span>
+                        <span class="text-stone-500">|</span>
+                        <span id="meriden-live-clock" class="font-mono text-stone-200">Sat, Dec 12 • 10:46 PM EST</span>
+                        <span class="text-stone-500">|</span>
+                        <span id="meriden-live-weather" class="font-semibold text-amber-200">29°F Clear • Wind S 1 mph</span>
+                        <span class="hidden sm:inline text-stone-500">|</span>
+                        <span class="hidden sm:inline text-stone-300">H: 47°F • L: 29°F</span>
+                    </div>
+
+                    <div class="flex items-center gap-2">
+                        <button type="button" id="meriden-preview-toggle" aria-expanded="false" aria-controls="meriden-live-drawer" class="px-2.5 py-1 bg-state-navyMid hover:bg-state-crimson text-[11px] font-bold uppercase tracking-wider text-white transition">
+                            Expand Live Feed
+                        </button>
+                        <button type="button" id="meriden-refresh-btn" title="Refresh local readout" class="px-2 py-1 border border-stone-600 hover:border-amber-300 text-[11px] font-bold uppercase tracking-wider text-stone-200 hover:text-amber-300 transition">
+                            Sync
+                        </button>
+                    </div>
+                </div>
+
+                <div id="meriden-live-drawer" class="hidden border-t border-stone-700 bg-state-stone text-state-ink">
+                    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-stone-200">
+                            <div class="flex flex-wrap gap-1.5" role="tablist" aria-label="Meriden Connecticut Live Preview Tabs">
+                                <button type="button" data-meriden-tab="weather" class="meriden-tab-btn px-3 py-1 text-[11px] font-bold uppercase tracking-wider bg-state-crimson text-white transition">Weather &amp; Clock</button>
+                                <button type="button" data-meriden-tab="news" class="meriden-tab-btn px-3 py-1 text-[11px] font-bold uppercase tracking-wider bg-white text-state-navy border border-stone-300 hover:border-state-crimson transition">Local Dispatches</button>
+                                <button type="button" data-meriden-tab="civic" class="meriden-tab-btn px-3 py-1 text-[11px] font-bold uppercase tracking-wider bg-white text-state-navy border border-stone-300 hover:border-state-crimson transition">City Hall &amp; KMMK</button>
+                            </div>
+                            <span id="meriden-sync-status" class="text-[11px] font-mono text-slate-600">Updated: Dec 12, 2026 • 10:46 PM EST</span>
+                        </div>
+
+                        <!-- Tab 1: Weather & Clock -->
+                        <div data-meriden-panel="weather" class="meriden-tab-panel grid grid-cols-1 md:grid-cols-4 gap-4 text-xs">
+                            <div class="bg-white border border-stone-200 p-3.5">
+                                <p class="text-[10px] font-bold uppercase tracking-widest text-state-crimson">Current Conditions</p>
+                                <p class="font-serif text-2xl font-bold text-state-navy mt-1">29°F <span class="font-sans text-sm font-semibold text-slate-700">Clear</span></p>
+                                <p class="text-slate-600 mt-1">Humidity: 79% • Precip: 0%</p>
+                            </div>
+                            <div class="bg-white border border-stone-200 p-3.5">
+                                <p class="text-[10px] font-bold uppercase tracking-widest text-state-navyMid">Today &amp; Tonight</p>
+                                <p class="font-bold text-state-navy text-sm mt-1">High 47°F / Low 29°F</p>
+                                <p class="text-slate-600 mt-1">Wind: 1 mph from South (daytime W 10 mph)</p>
+                            </div>
+                            <div class="bg-white border border-stone-200 p-3.5">
+                                <p class="text-[10px] font-bold uppercase tracking-widest text-state-gold">Upcoming Outlook</p>
+                                <p class="font-bold text-state-navy text-sm mt-1">Sun: 52°F / Mon: 61°F</p>
+                                <p class="text-slate-600 mt-1">Partly sunny Sun; heavy rain expected Mon (85%)</p>
+                            </div>
+                            <div class="bg-white border border-stone-200 p-3.5">
+                                <p class="text-[10px] font-bold uppercase tracking-widest text-slate-600">Meriden Local Time</p>
+                                <p id="meriden-drawer-clock" class="font-mono text-sm font-bold text-state-navy mt-1">10:46:00 PM EST</p>
+                                <p class="text-slate-600 mt-1">Meriden, CT • ZIP 06450 / 06451</p>
+                            </div>
+                        </div>
+
+                        <!-- Tab 2: Local Dispatches -->
+                        <div data-meriden-panel="news" class="meriden-tab-panel hidden grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+                            <div class="bg-white border border-stone-200 p-3.5">
+                                <span class="text-[10px] font-bold uppercase tracking-widest text-state-crimson">Local Police Report • Dec 11, 2026</span>
+                                <p class="font-bold text-state-navy text-sm mt-1">Arrests in South Vine Street Incident</p>
+                                <p class="text-slate-700 mt-1">Meriden police arrested two juveniles following a stabbing and attempted robbery on South Vine Street; investigation remains active.</p>
+                            </div>
+                            <div class="bg-white border border-stone-200 p-3.5">
+                                <span class="text-[10px] font-bold uppercase tracking-widest text-state-navyMid">Federal &amp; Local Enforcement • Dec 9, 2026</span>
+                                <p class="font-bold text-state-navy text-sm mt-1">Federal Charges Announced in Meriden Hotel Case</p>
+                                <p class="text-slate-700 mt-1">Federal and Meriden law enforcement reported charges tied to an investigation involving minor victims at local hotels.</p>
+                            </div>
+                        </div>
+
+                        <!-- Tab 3: City Hall & KMMK -->
+                        <div data-meriden-panel="civic" class="meriden-tab-panel hidden grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+                            <div class="bg-white border border-stone-200 p-3.5">
+                                <span class="text-[10px] font-bold uppercase tracking-widest text-state-crimson">Municipal Calendar</span>
+                                <p class="font-bold text-state-navy text-sm mt-1">142 East Main Street, Meriden</p>
+                                <p class="text-slate-700 mt-1">City Council met Dec 7; Library Board of Trustees scheduled Mon, Dec 14, 2026; Civilian Police Review Board Thu, Dec 17, 2026.</p>
+                            </div>
+                            <div class="bg-white border border-stone-200 p-3.5">
+                                <span class="text-[10px] font-bold uppercase tracking-widest text-state-navyMid">Meriden Markham Airport (KMMK)</span>
+                                <p class="font-bold text-state-navy text-sm mt-1">Elev. 103 ft • 3 mi SW of Meriden</p>
+                                <p class="text-slate-700 mt-1">41°30′31″N 072°49′46″W • CTAF/UNICOM 123.05 • Runway 18/36 (3,100 ft)</p>
+                            </div>
+                            <div class="bg-white border border-stone-200 p-3.5">
+                                <span class="text-[10px] font-bold uppercase tracking-widest text-state-gold">Municipality Snapshot</span>
+                                <p class="font-bold text-state-navy text-sm mt-1">Pop. 60,545 • New Haven County</p>
+                                <p class="text-slate-700 mt-1">Central Connecticut corridor between Hartford and New Haven.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
             <div id="mobile-nav-drawer" class="hidden md:hidden bg-state-stone border-t border-stone-200 px-4 py-3 space-y-1">
                 <a href="#about-merovana" class="mobile-link block px-3 py-2.5 text-xs font-bold uppercase tracking-widest text-state-crimson border-l-2 border-state-crimson bg-white">The Administration</a>
+                <a href="#history" class="mobile-link block px-3 py-2.5 text-xs font-bold uppercase tracking-widest text-state-navy hover:text-state-crimson hover:bg-white">National History (1:0–2:5)</a>
                 <a href="#constitution" class="mobile-link block px-3 py-2.5 text-xs font-bold uppercase tracking-widest text-state-navy hover:text-state-crimson hover:bg-white">Constitution of Merovana</a>
                 <a href="#laws" class="mobile-link block px-3 py-2.5 text-xs font-bold uppercase tracking-widest text-state-navy hover:text-state-crimson hover:bg-white">Merovanian Municipal Laws (MML)</a>
                 <a href="#statements" class="mobile-link block px-3 py-2.5 text-xs font-bold uppercase tracking-widest text-state-navy hover:text-state-crimson hover:bg-white">Official Statements</a>
                 <a href="#proclamations" class="mobile-link block px-3 py-2.5 text-xs font-bold uppercase tracking-widest text-state-navy hover:text-state-crimson hover:bg-white">Constitutional Proclamations</a>
-                <a href="#leadership" class="mobile-link block px-3 py-2.5 text-xs font-bold uppercase tracking-widest text-state-navy hover:text-state-crimson hover:bg-white">Executive Leadership</a>
-                <a href="#departments" class="mobile-link block px-3 py-2.5 text-xs font-bold uppercase tracking-widest text-state-navy hover:text-state-crimson hover:bg-white">Cabinet & Ministries</a>
+                <a href="#departments" class="mobile-link block px-3 py-2.5 text-xs font-bold uppercase tracking-widest text-state-navy hover:text-state-crimson hover:bg-white">Cabinet &amp; Ministries</a>
                 <a href="#citizen-portal" class="mobile-link block px-3 py-2.5 text-xs font-bold uppercase tracking-widest text-state-navy hover:text-state-crimson hover:bg-white">Get Involved</a>
             </div>
         </div>
@@ -220,7 +318,7 @@
                     <div class="relative bg-state-navyMid text-white px-7 sm:px-10 py-6 border-b border-stone-200 overflow-hidden">
                         <div class="relative flex flex-wrap items-center justify-between gap-2">
                             <span class="text-xs font-bold uppercase tracking-[0.22em] text-amber-300">
-                                Briefing Room • Statements & Releases
+                                Briefing Room &bull; Statements &amp; Releases
                             </span>
                             <span class="text-[11px] font-semibold uppercase tracking-widest text-rose-100">
                                 November 24, 2026
@@ -235,28 +333,28 @@
                             </h1>
 
                             <p class="text-base sm:text-lg text-slate-700 leading-relaxed max-w-3xl mb-8">
-                                Dedicated to transparent constitutional governance, legislative integrity, civic participation, and peaceful international partnerships. Explore the Revised Executive & Sovereign Charter (Re-Ratified November 24, 2026), the complete Merovanian Municipal Laws (MML) statutory code across Articles I–IX, presidential statements, and diplomatic initiatives of the Merovanian administration.
+                                Dedicated to transparent constitutional governance, legislative integrity, civic participation, and peaceful international partnerships. Explore our National Historical Archives (Chapters 1:0–2:5), the Revised Executive &amp; Sovereign Charter (Re-Ratified November 24, 2026), the complete Merovanian Municipal Laws (MML) statutory code across Articles I–IX, presidential statements, and diplomatic initiatives of the Merovanian administration.
                             </p>
 
                             <div class="flex flex-wrap gap-3 mb-6">
-                                <a href="#constitution" class="inline-flex items-center px-6 py-3 bg-state-crimson text-white font-bold text-xs uppercase tracking-[0.16em] hover:bg-state-navyMid transition">
+                                <a href="#history" class="inline-flex items-center px-6 py-3 bg-state-crimson text-white font-bold text-xs uppercase tracking-[0.16em] hover:bg-state-navyMid transition">
+                                    Read National History (1:0–2:5)
+                                </a>
+                                <a href="#constitution" class="inline-flex items-center px-6 py-3 bg-state-navy text-white font-bold text-xs uppercase tracking-[0.16em] hover:bg-state-navyMid transition">
                                     Read Full Constitution
                                 </a>
-                                <a href="#laws" class="inline-flex items-center px-6 py-3 bg-state-navy text-white font-bold text-xs uppercase tracking-[0.16em] hover:bg-state-navyMid transition">
+                                <a href="#laws" class="inline-flex items-center px-6 py-3 bg-white border border-state-navy text-state-navy font-bold text-xs uppercase tracking-[0.16em] hover:bg-state-stone transition">
                                     Browse Municipal Laws (MML)
-                                </a>
-                                <a href="#statements" class="inline-flex items-center px-6 py-3 bg-white border border-state-navy text-state-navy font-bold text-xs uppercase tracking-[0.16em] hover:bg-state-stone transition">
-                                    Official Presidential Statements
                                 </a>
                             </div>
                         </div>
 
                         <div class="pt-6 border-t border-stone-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                             <div class="text-xs uppercase tracking-wider text-slate-500">
-                                <span class="font-bold text-state-navy">Office of the Press Secretary</span> • Liberty House
+                                <span class="font-bold text-state-navy">Office of the Press Secretary</span> &bull; Liberty House
                             </div>
-                            <a href="#laws" class="inline-flex items-center text-xs font-bold uppercase tracking-[0.15em] text-state-crimson hover:text-state-navy transition">
-                                <span>Inspect Merovanian Municipal Laws (Articles I–IX)</span>
+                            <a href="#history" class="inline-flex items-center text-xs font-bold uppercase tracking-[0.15em] text-state-crimson hover:text-state-navy transition">
+                                <span>Explore Founding &amp; Second Republic Archives</span>
                                 <svg class="w-4 h-4 ml-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
                                 </svg>
@@ -277,35 +375,35 @@
                         <div class="divide-y divide-stone-200">
                             <article class="searchable-item py-4 first:pt-0">
                                 <div class="text-[11px] font-bold uppercase tracking-widest text-state-crimson mb-1">
-                                    Statutory Code • MML Articles I–IX
+                                    National Archives &bull; Chapters 1:0–2:5
                                 </div>
                                 <h3 class="font-serif text-base font-bold text-state-navy leading-snug mb-2">
-                                    <a href="#laws" class="text-left hover:text-state-crimson hover:underline">
-                                        Merovanian Municipal Laws (MML) Statutory Code
+                                    <a href="#history" class="text-left hover:text-state-crimson hover:underline">
+                                        History of the Republic of Merovana
                                     </a>
                                 </h3>
                                 <p class="text-xs text-slate-600 leading-relaxed">
-                                    Codified statutes covering citizenship, civil rights, elections, judicial and criminal law, healthcare, environment, economy, transit, security, and defense.
+                                    From founding on July 11, 2024 and the NMUA to Vice Presidents, state unifications, Great Reform, Clatland, Royalty, and the Second Republic.
                                 </p>
                             </article>
 
                             <article class="searchable-item py-4">
                                 <div class="text-[11px] font-bold uppercase tracking-widest text-state-gold mb-1">
-                                    Supreme Charter • Nov 24, 2026
+                                    Supreme Charter &bull; Nov 24, 2026
                                 </div>
                                 <h3 class="font-serif text-base font-bold text-state-navy leading-snug mb-2">
                                     <a href="#constitution" class="text-left hover:text-state-crimson hover:underline">
-                                        Constitution of the Republic of Merovana — Amended & Re-Ratified
+                                        Constitution of the Republic of Merovana — Amended &amp; Re-Ratified
                                     </a>
                                 </h3>
                                 <p class="text-xs text-slate-600 leading-relaxed">
-                                    Revised Executive & Sovereign Charter codified in full across Articles I–XVIII, signed by President Alexis R. Dejesus.
+                                    Revised Executive &amp; Sovereign Charter codified in full across Articles I–XVIII, signed by President Aetreyu Washington.
                                 </p>
                             </article>
 
                             <article class="searchable-item py-4 last:pb-0">
                                 <div class="text-[11px] font-bold uppercase tracking-widest text-state-navyMid mb-1">
-                                    Executive Statement • Nov 16, 2026
+                                    Executive Statement &bull; Nov 16, 2026
                                 </div>
                                 <h3 class="font-serif text-base font-bold text-state-navy leading-snug mb-2">
                                     <a href="#stmt-school-officials" class="text-left hover:text-state-crimson hover:underline">
@@ -313,7 +411,7 @@
                                     </a>
                                 </h3>
                                 <p class="text-xs text-slate-600 leading-relaxed">
-                                    President Alexis R. Dejesus addresses a bad-faith report regarding past remarks, confirming full clearance and continued focus on education and duties.
+                                    President Aetreyu Washington addresses a bad-faith report regarding past remarks, confirming full clearance and continued focus on education and duties.
                                 </p>
                             </article>
                         </div>
@@ -332,19 +430,301 @@
         </div>
     </section>
 
+    <!-- NATIONAL HISTORICAL ARCHIVES (CHAPTERS 1:0 THROUGH 2:5) -->
+    <section id="history" class="py-16 sm:py-20 bg-white border-b border-stone-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="relative bg-state-navy text-white border-b-4 border-state-crimson mb-10 overflow-hidden shadow-sm">
+                <div class="relative px-8 py-12 sm:py-14 text-center flex flex-col items-center">
+                    <span class="text-[11px] font-bold uppercase tracking-[0.28em] text-amber-300 mb-2">
+                        Office of National Archives &bull; Liberty House • District of Bazandia
+                    </span>
+                    <h2 class="font-serif text-3xl sm:text-5xl font-bold tracking-tight text-white uppercase">
+                        History of Merovana
+                    </h2>
+                    <p class="mt-3 max-w-2xl text-xs sm:text-sm font-bold uppercase tracking-[0.18em] text-rose-200">
+                        Chapters 1:0 through 2:5 &bull; Founded July 11, 2024
+                    </p>
+                </div>
+            </div>
+
+            <!-- Chapter Filter Bar -->
+            <div class="bg-state-stone border border-stone-200 p-5 sm:p-6 mb-10 shadow-2xs">
+                <div class="flex flex-wrap items-center justify-between gap-3 pb-3 mb-3 border-b border-stone-200">
+                    <span class="text-xs font-bold uppercase tracking-[0.18em] text-state-crimson">Filter Historical Chapters</span>
+                    <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Chapters 1:0 – 2:5</span>
+                </div>
+                <div class="flex flex-wrap gap-2" role="tablist" aria-label="Filter Merovana National History">
+                    <button type="button" data-hist-filter="all" class="hist-filter-btn px-3.5 py-2 text-xs font-bold uppercase tracking-wider bg-state-crimson text-white transition">All Chapters (1:0–2:5)</button>
+                    <button type="button" data-hist-filter="founding" class="hist-filter-btn px-3.5 py-2 text-xs font-bold uppercase tracking-wider bg-white text-state-navy border border-stone-300 hover:border-state-crimson transition">Founding &amp; Gov (1:0–1:2)</button>
+                    <button type="button" data-hist-filter="leadership" class="hist-filter-btn px-3.5 py-2 text-xs font-bold uppercase tracking-wider bg-white text-state-navy border border-stone-300 hover:border-state-crimson transition">VPs &amp; NMUA (1:3–1:4)</button>
+                    <button type="button" data-hist-filter="states" class="hist-filter-btn px-3.5 py-2 text-xs font-bold uppercase tracking-wider bg-white text-state-navy border border-stone-300 hover:border-state-crimson transition">States, Reform &amp; Elections (1:5–1:7)</button>
+                    <button type="button" data-hist-filter="crown" class="hist-filter-btn px-3.5 py-2 text-xs font-bold uppercase tracking-wider bg-white text-state-navy border border-stone-300 hover:border-state-crimson transition">Clatland &amp; Royalty (1:8–1:9)</button>
+                    <button type="button" data-hist-filter="second" class="hist-filter-btn px-3.5 py-2 text-xs font-bold uppercase tracking-wider bg-white text-state-navy border border-stone-300 hover:border-state-crimson transition">Second Republic (2:0–2:5)</button>
+                </div>
+            </div>
+
+            <div class="space-y-8" id="history-chapters-list">
+
+                <!-- 1:0 -->
+                <article id="hist-1-0" data-hist-era="founding" class="hist-chapter-card searchable-item bg-state-stone/60 border border-stone-200 border-t-4 border-t-state-crimson p-6 sm:p-8 space-y-3 text-sm sm:text-base text-slate-800 leading-relaxed">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-stone-200 pb-2">
+                        <span class="px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-widest bg-state-navy text-amber-300">1:0</span>
+                        <span class="text-xs font-bold uppercase tracking-wider text-slate-600">July 11, 2024</span>
+                    </div>
+                    <h3 class="font-serif text-xl sm:text-2xl font-bold text-state-navy uppercase">DISCOVERING A NEW NATION</h3>
+                    <p>A new Nation born on July 11th, 2024.</p>
+                    <p>The Nation/Micronation we live in today, Merovana, was first founded by First President Aetreyu Washington.</p>
+                    <p>What’s a Micronation? A Micronation is a self-proclaimed entity that claims to be an independent nation or state but lacks legal recognition from the international community or sovereign states. A micronation basically makes their own laws, international relations, and government, even if they are owned by an actual country. Some might say this is treason, an act of rebellion, etc. to the person's country. But President Aetreyu started Merovana off as the motivation for real change.</p>
+                </article>
+
+                <!-- 1:1 -->
+                <article id="hist-1-1" data-hist-era="founding" class="hist-chapter-card searchable-item bg-state-stone/60 border border-stone-200 border-t-4 border-t-state-navyMid p-6 sm:p-8 space-y-3 text-sm sm:text-base text-slate-800 leading-relaxed">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-stone-200 pb-2">
+                        <span class="px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-widest bg-state-navy text-amber-300">1:1</span>
+                        <span class="text-xs font-bold uppercase tracking-wider text-slate-600">Allies &amp; Territories</span>
+                    </div>
+                    <h3 class="font-serif text-xl sm:text-2xl font-bold text-state-navy uppercase">OWNERSHIP AMONGST ALLIES, AND OTHERS</h3>
+                    <p>Ever since 2024, Merovana has been gaining attraction for their allies to join them as a territory. On July 24th, 2024, The President of the Republic Of Uba had asked The President if they can join. After that they became a territory. A day later, Uba was given sovereignty as wished.</p>
+                    <p>A few months later on October 17th, was when Merovana’s best ally Oriax united under Merovana as a state under a new agreement. December 2nd, they broke away from the Republic as they also wanted their sovereignty.</p>
+                    <p>President Aetreyu often thinks of this occurrence happening due to the decline of micronations over the years. “They leave because they lack the resources, inspiration, motivation, ideas and support to keep going. The very things a nation/Micronation fuels off of."</p>
+                    <p>You can all find other micronations who used to be their own independent micronations today that are still territories and states of Merovana such as Serdia, Ashveria, Alpanja, Lexington, and Sicea who all used to be Merovana’s allies at one point.</p>
+                </article>
+
+                <!-- 1:2 -->
+                <article id="hist-1-2" data-hist-era="founding" class="hist-chapter-card searchable-item bg-state-stone/60 border border-stone-200 border-t-4 border-t-state-gold p-6 sm:p-8 space-y-3 text-sm sm:text-base text-slate-800 leading-relaxed">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-stone-200 pb-2">
+                        <span class="px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-widest bg-state-navy text-amber-300">1:2</span>
+                        <span class="text-xs font-bold uppercase tracking-wider text-slate-600">2024–2025</span>
+                    </div>
+                    <h3 class="font-serif text-xl sm:text-2xl font-bold text-state-navy uppercase">BUILDING MILITARY AND GOVERNMENT</h3>
+                    <p>Building a Government was not hard, but took a lot of work. Aetreyu didn’t let that stop him.</p>
+                    <p>September 22, 2024 Merovana has made two army training bases one in Indiana, one in Missouri. Indiana one is named: Fort Nervana, and Missouri one is named Fort Magerdale (Indiana Military Base Land Country Owner: Nacholand | Missouri: Lexington), then had another one in Falcon named Fort Haven, located in Colorado. This helps the Merovanian Government stabilize the American-wide Military.</p>
+                    <p>Allies were also important around this time. As of Today, Merovana has up to 20+ Allies, and around 85% of them are in an alliance called the NMUA which had been founded by Merovana, and Uba.</p>
+                    <p>During this time, many threats were either directed to Merovana, or its allies. Every war declared on an ally, the President never backed down to join in. No ally was left behind. But all the wars Merovana had been in were usually just threats between the allies and the enemies, and never a physical war.</p>
+                    <p>November 10th, the President delivered an RC Jet after buying it for $60 USD. The Merovanian Pentagon has now had its first Defense Mechanism. Till this day, the Merovanian Military relies on it, but the President is seeking to have extremely advanced military technology, and stronger military capabilities by the future!</p>
+                    <p>January 24th, 2025, President Aetreyu formed the Senate. Merovana’s biggest workforce of today. President Aetreyu often works for a balanced, fair senate.</p>
+                    <p>He then started working on the Constitution for Merovana which still today, the Constitution is often being worked on to create a better running country with Justice Stability.</p>
+                </article>
+
+                <!-- 1:3 -->
+                <article id="hist-1-3" data-hist-era="leadership" class="hist-chapter-card searchable-item bg-state-stone/60 border border-stone-200 border-t-4 border-t-state-crimson p-6 sm:p-8 space-y-4 text-sm sm:text-base text-slate-800 leading-relaxed">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-stone-200 pb-2">
+                        <span class="px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-widest bg-state-navy text-amber-300">1:3</span>
+                        <span class="text-xs font-bold uppercase tracking-wider text-slate-600">Executive Office</span>
+                    </div>
+                    <h3 class="font-serif text-xl sm:text-2xl font-bold text-state-navy uppercase">VICE PRESIDENTS</h3>
+
+                    <div class="bg-white border border-stone-200 p-5 space-y-2">
+                        <h4 class="font-serif font-bold text-state-navy uppercase">VICE PRESIDENT ANGEL</h4>
+                        <p>Our first ever Vice President was Angel Lopez. Angel also had his own Micronation too named Oriax. Oriax is known to be Merovana’s best ally for both President Aetreyu and President Angel's friendship history (they were friends together before they knew about micronations), past deals, and leadership.</p>
+                        <p>He was even offered Secretary Of Air Force and he’s the first ever Secretary Of National Intelligence of Merovana ever.</p>
+                        <p>Angel then quit for a while and soon after became VP again! One day, news came to Vice President Angel that Azalea was offered the opportunity to become Vice President, and Angel was offered retirement to work on his own Micronation. He took up the opportunity, leaving the dedication finally at rest.</p>
+                    </div>
+
+                    <div class="bg-white border border-stone-200 p-5 space-y-2">
+                        <h4 class="font-serif font-bold text-state-navy uppercase">VICE PRESIDENT AZALEA</h4>
+                        <p>Mid 2023, President Aetreyu has met Azalea in a game named Roblox. Ever since then, they’ve been best friends.</p>
+                        <p>She was chosen out of nowhere to be VP, and was sworn in on December 4th, 2024.</p>
+                        <p>She also ran for the Democrat Party for the 2026 Merovana Elections as Party President.</p>
+                    </div>
+
+                    <div class="bg-white border border-stone-200 p-5 space-y-2">
+                        <h4 class="font-serif font-bold text-state-navy uppercase">VICE PRESIDENT BLAKE</h4>
+                        <p>Blake was an Emperor of the Micronation Satisia, a Senator, and the former Governor of Derby.</p>
+                        <p>He ran for Acting Vice President when President Aetreyu made Azalea temporary President. And overall Aetreyu had a lot of trust in Blake.</p>
+                        <p>One of the biggest things Blake has contributed as Governor is allowing 3 Tribal lands to be added in Derby in the near-future!</p>
+                    </div>
+
+                    <div class="bg-white border border-stone-200 p-5 space-y-2">
+                        <h4 class="font-serif font-bold text-state-navy uppercase">VICE PRESIDENT ADAN</h4>
+                        <p>Before Merovanian Elections, Adan was a Senator, and then Merovana’s first Merovanian Attorney, who defended the overall legality for Merovana. And throughout the whole time he was a Democrat.</p>
+                        <p>During the start of Merovana Presidential 2025 Elections, Adan was picked to be the current President at the time Aetreyu's running mate when Aetreyu ran for the Republican Party.</p>
+                        <p>He soon then retired and resigned his position as Vice President on October 5th, 2025. Focusing on his life outside of the media.</p>
+                    </div>
+
+                    <div class="bg-white border border-stone-200 p-5 space-y-2">
+                        <h4 class="font-serif font-bold text-state-navy uppercase">VICE PRESIDENT JOHNATHAN</h4>
+                        <p>On October 26th, 2024, President Aetreyu gave his friend a spot to become the second Governor of Greenlandia. Throughout being Governor, over the months Johnathan had proposed laws on Child Safety, Expansion, and overall Environment Protection, crucial for the state.</p>
+                        <p>On January 7th, 2025, Johnathan had run for the position of Victoria Islands Governor, while being able to be Governor of Greenlandia at the same time. It was even for one day, both states were controlled by him as Victoria Islands needed a temporary Governor. He went up against Secretary Of Pace on January 11th, but he didn’t win.</p>
+                        <p>On September 17th, for President Aetreyu’s Second Term, he was picked as Secretary of Defense. For 22 days, he served until later on former Vice President Adan resigned. He was then appointed to be Vice President and the Senate passed his appointment as VP. It wasn’t till October 9th till he had done his oath with the Chief Justice/President, and was deemed Vice President of Merovana.</p>
+                    </div>
+
+                    <div class="bg-white border border-stone-200 p-5 space-y-2">
+                        <h4 class="font-serif font-bold text-state-navy uppercase">VICE PRESIDENT JAY</h4>
+                        <p>Serving Vice President of the Republic of Merovana.</p>
+                    </div>
+                </article>
+
+                <!-- 1:4 -->
+                <article id="hist-1-4" data-hist-era="leadership" class="hist-chapter-card searchable-item bg-state-stone/60 border border-stone-200 border-t-4 border-t-state-navyMid p-6 sm:p-8 space-y-3 text-sm sm:text-base text-slate-800 leading-relaxed">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-stone-200 pb-2">
+                        <span class="px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-widest bg-state-navy text-amber-300">1:4</span>
+                        <span class="text-xs font-bold uppercase tracking-wider text-slate-600">N.M.U.A. &amp; Freeland</span>
+                    </div>
+                    <h3 class="font-serif text-xl sm:text-2xl font-bold text-state-navy uppercase">FOUNDING AN ALLIANCE</h3>
+                    <p>On August 2nd, 2024, Merovana and Uba founded the alliance called the N.M.U.A (also known as the National Micronation Unity Alliance). This alliance offered protection amongst each other, connected, and brought leadership. Many people started joining in, and the group chat amongst all members was active! The group chat of the members averaged 6 people typing for every hour. This was truly the Golden start for the NMUA.</p>
+                    <p>Everyone was having fun, until micronations in the alliance started getting inactive, or kicked out.</p>
+                    <p>How did this all start? October 29th, 2024, Republic Of Shovia (former NMUA Member), was caught in the NMUA by Merovana and other members saying a racial slur along with the support of Kingdom Of Molensia. They then started another alliance against the NMUA (a rip-off of the NMUA) which they then left the NMUA for, leaving betrayal to the whole alliance. On November 18th, 2024, the betrayers of the NMUA declared war against the whole NMUA. Molensia alone declared war on the 16th.</p>
+                    <p>It didn’t take long for Molensia to then surrender, along with the M.G.C.A (the betrayers' alliance), 4 days later sending a non-aggression pact to the whole NMUA, forever. Only Merovana accepted it a year later on July 22nd, 2025. Merovana then accepted all apologies, and became allies again on November 22nd, 2024. On January 5th, 2025, Molensia was then taken back to the alliance, as his old alliance never worked out. “Molensia is now matured, and learned from his mistakes” a quote from President Aetreyu Washington.</p>
+
+                    <h4 class="font-serif font-bold text-state-navy uppercase pt-2">FREELAND</h4>
+                    <p>Freeland (Now known as The Republic of Norcadia), is a well-known NMUA member. Also an ally to the squad of Merovana, Serdia, and Almazia. During this time, Freeland was part of Merovana.</p>
+                    <p>On a random day, Freeland secretly allied another nation named Borialand to leave the allies. Freeland secretly underwent multiple operations to try to get independence from Merovana, and also take over Victoria Islands. He disguised as three different nations, Lepperland, Army Plastic Guy, and then Monarchy Of Zoflakia.</p>
+                    <p>Merovana President was a bit fishy about Freeland and Lepperland because as soon as Lepperland showed up as a new nation with 0 followers, Freeland had notified Merovana about such an invasion, but President Aetreyu had thought of it as nothing. It was soon when Freeland eventually gave up with the allies backing up Merovana. Then Freeland came back as Army Plastic Guy, to take over Victoria Islands this time which again, he soon gave up. Then he founded the Monarchy Of Zoflakia. Once again, Freeland was the first to notify Merovana of such an invasion. The President had caught on that the nation might have been Freeland behind fake accounts. And soon enough, Freeland admitted.</p>
+                    <p>Freeland eventually joined the allies again after Freeland was disrespected by Borialand for not replying to Boria's messages.</p>
+                </article>
+
+                <!-- 1:5 -->
+                <article id="hist-1-5" data-hist-era="states" class="hist-chapter-card searchable-item bg-state-stone/60 border border-stone-200 border-t-4 border-t-state-gold p-6 sm:p-8 space-y-3 text-sm sm:text-base text-slate-800 leading-relaxed">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-stone-200 pb-2">
+                        <span class="px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-widest bg-state-navy text-amber-300">1:5</span>
+                        <span class="text-xs font-bold uppercase tracking-wider text-slate-600">States &amp; Megastate</span>
+                    </div>
+                    <h3 class="font-serif text-xl sm:text-2xl font-bold text-state-navy uppercase">UNIFICATION OF THE THREE ORIGINAL STATES</h3>
+                    <p>After the resignation of Governor of Derby Exotic, following on the Bazandia Governor being fired for inactivity, President Aetreyu was ready to unify Derby and Bazandia under Greenlandia because of constant resignations, and inactivity on August 17th, 2025. But before doing so, Senator Brayden, and Senator Alfonso were both given the opportunity to take on the next role as Governors. The day after, with yet no response by the two, President Aetreyu announced the official unification under Greenlandia, at Greenlandian Palace, creating a new Megastate called Greenlandian Territories.</p>
+
+                    <h4 class="font-serif font-bold text-state-navy uppercase pt-2">HISTORY OF GREENLANDIA</h4>
+                    <p>Greenlandia was founded as the 2nd State Of Merovana, with its capital located in Timber, Greenlandia, right in the middle of the last form of Greenlandia. Before there was a Congress, the first ever law of Greenlandia the President made was the No Littering Act. August 29th, 2025, Merovana faced its first civil war with issues of territorial claims with another micronation named Goozwalayleya. This happened near the capital of Greenlandia at the time, Timber. Although Merovana claimed the land first, Goozwalayleya still wanted a piece. On September 3rd, the civil war finally finished with the win of Merovana. There were zero casualties during this Civil War. The Governor at the time was a Merovanian Citizen named Keegan, who would soon give his micronation named Sicea away to Merovana, becoming the first Governor of two states in history. This title was soon to be claimed again as New Governor Johnathan had a debate with the Victoria Islands candidate to see who would govern over Victoria Islands in the first month of the new year. Johnathan was the only person in Merovanian history to be able to govern over two states at a time. But sadly, he lost the elections, making him lose the opportunity to become Governor of two of Merovana’s most influential states at the same time. An opportunity that would have also given him the title of most influential person in Merovana history. To this day, he’s still one of the most influential. Greenlandia also claims Mary Place, known to be the most beautiful city of all of Merovana! Greenlandia, was Merovana’s first popular state. During the royal times of Merovana, most of Mary Place had been made into a new National Park within Merovana.</p>
+
+                    <h4 class="font-serif font-bold text-state-navy uppercase pt-2">HISTORY OF BAZANDIA</h4>
+                    <p>Bazandia was always, and still is home to the Capital Of Merovana. Bazandia was the state with the most Governors. Home to the founded currency, Constitution, and many more that functions Merovana. The former politician, and Senator of the state Brayden, assisted former Governor, and Senator Exotic on fighting the Ice Cream Tariffs placed on the allies.</p>
+
+                    <h4 class="font-serif font-bold text-state-navy uppercase pt-2">HISTORY OF DERBY</h4>
+                    <p>On September 25th, 2024, the State of Derby was made, founded on a big open field. 13 days later, it had perished from the union, just to return again 26 days later on November 2nd. A state also founded off agriculture, and peace with its beautiful side view coming down the road from Bazandia. Also with beautiful homes that fill the landscape with multi-architecture. The state had its disappearance again due to the Employment Crisis for a Governor and Senators, but on February 28th, 2026, Derby was brought back.</p>
+                </article>
+
+                <!-- 1:6 -->
+                <article id="hist-1-6" data-hist-era="states" class="hist-chapter-card searchable-item bg-state-stone/60 border border-stone-200 border-t-4 border-t-state-crimson p-6 sm:p-8 space-y-3 text-sm sm:text-base text-slate-800 leading-relaxed">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-stone-200 pb-2">
+                        <span class="px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-widest bg-state-navy text-amber-300">1:6</span>
+                        <span class="text-xs font-bold uppercase tracking-wider text-slate-600">Late 2025–2026</span>
+                    </div>
+                    <h3 class="font-serif text-xl sm:text-2xl font-bold text-state-navy uppercase">GREAT REFORM ERA</h3>
+                    <p>The Great Reform Era was a time period in Merovana between late 2025-2026. It was the time where the President of Merovana rebuilt the structure of the Merovanan Republic through LEOs, Judicial System, and Constitution. This was all to create a more modern, prosperous, democratic, and efficient system for Merovana.</p>
+                    <p>It kicked off with the introduction of LEOs by the President created to fix his own problems and make improvements. Laws were rebranded, redefined, replaced, and redeveloped; departments were added and removed.</p>
+                    <p>For example, Merovana as of February 17th, 2026, had a Department of Transportation and Travel, Department of Commerce, Department of Treasury, Department of Air Force, and Department of National Security. But unfortunately through a new LEO introduced the very same day, it all perished. Where did all the secretaries that were the last secretaries of those departments go?</p>
+                    <p>Fortunately, the LEO made new departments and offices to replace the one before such as the Department of Homeland Security, Merovanian Central Intelligence Agency, Department of Tourism, Department of Finance &amp; Investment, National Security Agency, and Office of Aerospace. With two new offices being integrated into Executive Departments, dividing Department of Transportation &amp; Travel into Department of Homeland Security and Department of Aerospace, integrating Department of Commerce and Department of Treasury, and the creation of a new Intelligence</p>
+                    <p>But most important of them all, is The Infrastructure, Security, and Territorial Integration Act. It ensured the creation of two new army bases for Merovana, Established two new Law Enforcement Agencies, Blocked enemies from broadcasting their media on Merovanian Services, and brought back the iconic state of Derby, known to be the state that disappears and comes back the most. While this might not be considered the most important LEO in Merovanian History, it’s seen as the most important of the Great Reform Era.</p>
+                </article>
+
+                <!-- 1:7 -->
+                <article id="hist-1-7" data-hist-era="states" class="hist-chapter-card searchable-item bg-state-stone/60 border border-stone-200 border-t-4 border-t-state-navyMid p-6 sm:p-8 space-y-3 text-sm sm:text-base text-slate-800 leading-relaxed">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-stone-200 pb-2">
+                        <span class="px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-widest bg-state-navy text-amber-300">1:7</span>
+                        <span class="text-xs font-bold uppercase tracking-wider text-slate-600">Mid-2025</span>
+                    </div>
+                    <h3 class="font-serif text-xl sm:text-2xl font-bold text-state-navy uppercase">FIRST PRESIDENTIAL ELECTIONS</h3>
+                    <p>During Mid 2025, President of Merovana Aetreyu decided to run an election after an unsure decision to leave the Presidency or not. Four Parties ran in the race. Independent, Republican, Democrat, and Progressive.</p>
+                    <p>President Aetreyu ran The Republican Party with Adan, Exotic of Progressive ran with Bea, Pace of Independent ran with Johnathan, and Azalea of Democrat with Gavin. The Elections ran for a total of 3-4 months before ending with a victory for the Republicans Party, winning President Aetreyu a second term in Office.</p>
+                </article>
+
+                <!-- 1:8 -->
+                <article id="hist-1-8" data-hist-era="crown" class="hist-chapter-card searchable-item bg-state-stone/60 border border-stone-200 border-t-4 border-t-state-gold p-6 sm:p-8 space-y-3 text-sm sm:text-base text-slate-800 leading-relaxed">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-stone-200 pb-2">
+                        <span class="px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-widest bg-state-navy text-amber-300">1:8</span>
+                        <span class="text-xs font-bold uppercase tracking-wider text-slate-600">February 2026</span>
+                    </div>
+                    <h3 class="font-serif text-xl sm:text-2xl font-bold text-state-navy uppercase">DOWN THE RED</h3>
+                    <p>At the start of February 2026, Merovana saw that a rebellion within a now-former ally, the Clatland Empire, was uprising. Merovana had offered Clatland to “civilize” Cloveland, and then give them back again once peace was ensured. But Clatland didn’t like this idea, but Merovana wanted peace.</p>
+                    <p>The breakaway state argued that under their rule, they were tortured and unfairly treated. This gave Merovana even more of a reason to protest for the rights of Cloveland, when the person in charge of Cloveland couldn’t speak for themselves. Clatland’s Emperor raised the bars by saying that he would still hold Cloveland under their rule, and forcibly.</p>
+                    <p>However, the MP of Cloveland easily left rule by leaving Head of Cloveland (perishing Cloveland as it had no MP to govern the land over), and rebranding as Alpanja, which is now a territory of Merovana today, marking Merovana’s first English claim. After weeks of conflict, Clatland had finally surrendered.</p>
+                </article>
+
+                <!-- 1:9 -->
+                <article id="hist-1-9" data-hist-era="crown" class="hist-chapter-card searchable-item bg-state-stone/60 border border-stone-200 border-t-4 border-t-state-crimson p-6 sm:p-8 space-y-3 text-sm sm:text-base text-slate-800 leading-relaxed">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-stone-200 pb-2">
+                        <span class="px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-widest bg-state-navy text-amber-300">1:9</span>
+                        <span class="text-xs font-bold uppercase tracking-wider text-slate-600">March 9, 2026 (2 Weeks)</span>
+                    </div>
+                    <h3 class="font-serif text-xl sm:text-2xl font-bold text-state-navy uppercase">HIS MAJESTY’S ROYALTY OF MEROVANA</h3>
+                    <p>For 2 weeks during March 9th, the President of Merovana was crowned (by himself) King of Merovana, and that the Republic will be a Kingdom. A New Constitution was created, alongside the Congress rebranding into the National Assembly. The Kingdom was at rest, meaning not much had happened during the days of Royalty.</p>
+                    <p>But despite the lack of workforce and days, a lot of great things came out The Kingdom of Merovana. The King was able to create Royal Decrees establishing a new National Park inside of Mary's Place Greenlandia, Create a new Environmental Science-based University, and establish environmental protection laws for the Kingdom. Former Secretary of Aerospace, Bea, and Former Under Secretary of Wildlife, Blake, were princes of Merovana at the time.</p>
+                </article>
+
+                <!-- 2:0 -->
+                <article id="hist-2-0" data-hist-era="second" class="hist-chapter-card searchable-item bg-state-stone/60 border border-stone-200 border-t-4 border-t-state-navyMid p-6 sm:p-8 space-y-3 text-sm sm:text-base text-slate-800 leading-relaxed">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-stone-200 pb-2">
+                        <span class="px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-widest bg-state-navy text-amber-300">2:0</span>
+                        <span class="text-xs font-bold uppercase tracking-wider text-slate-600">Second Republic</span>
+                    </div>
+                    <h3 class="font-serif text-xl sm:text-2xl font-bold text-state-navy uppercase">SECOND REPUBLIC OF MEROVANA</h3>
+                    <ul class="list-disc pl-6 space-y-1">
+                        <li>Months without Senate</li>
+                        <li>Merovana v. Bea</li>
+                        <li>Ghost Diplomat</li>
+                        <li>Project 2027</li>
+                        <li>Treason Amongst Us</li>
+                        <li>Return of Congress</li>
+                        <li>Election System</li>
+                    </ul>
+                </article>
+
+                <!-- 2:1 -->
+                <article id="hist-2-1" data-hist-era="second" class="hist-chapter-card searchable-item bg-state-stone/60 border border-stone-200 border-t-4 border-t-state-gold p-6 sm:p-8 space-y-2 text-sm sm:text-base text-slate-800 leading-relaxed">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-stone-200 pb-2">
+                        <span class="px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-widest bg-state-navy text-amber-300">2:1</span>
+                        <span class="text-xs font-bold uppercase tracking-wider text-slate-600">National Symbols</span>
+                    </div>
+                    <h3 class="font-serif text-xl sm:text-2xl font-bold text-state-navy uppercase">THE FLAG OF MEROVANA AND A HONORABLE ANTHEM</h3>
+                </article>
+
+                <!-- 2:2 -->
+                <article id="hist-2-2" data-hist-era="second" class="hist-chapter-card searchable-item bg-state-stone/60 border border-stone-200 border-t-4 border-t-state-crimson p-6 sm:p-8 space-y-3 text-sm sm:text-base text-slate-800 leading-relaxed">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-stone-200 pb-2">
+                        <span class="px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-widest bg-state-navy text-amber-300">2:2</span>
+                        <span class="text-xs font-bold uppercase tracking-wider text-slate-600">Legislative Chambers</span>
+                    </div>
+                    <h3 class="font-serif text-xl sm:text-2xl font-bold text-state-navy uppercase">THE AGE OF A NEW DEMOCRACY</h3>
+                    <ul class="list-disc pl-6 space-y-1">
+                        <li>House of Citizens</li>
+                        <li>Council of State</li>
+                    </ul>
+                </article>
+
+                <!-- 2:3 -->
+                <article id="hist-2-3" data-hist-era="second" class="hist-chapter-card searchable-item bg-state-stone/60 border border-stone-200 border-t-4 border-t-state-navyMid p-6 sm:p-8 space-y-2 text-sm sm:text-base text-slate-800 leading-relaxed">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-stone-200 pb-2">
+                        <span class="px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-widest bg-state-navy text-amber-300">2:3</span>
+                        <span class="text-xs font-bold uppercase tracking-wider text-slate-600">Civic &amp; Workforce</span>
+                    </div>
+                    <h3 class="font-serif text-xl sm:text-2xl font-bold text-state-navy uppercase">THE LABOR AND POPULATION CRISIS</h3>
+                </article>
+
+                <!-- 2:4 -->
+                <article id="hist-2-4" data-hist-era="second" class="hist-chapter-card searchable-item bg-state-stone/60 border border-stone-200 border-t-4 border-t-state-gold p-6 sm:p-8 space-y-2 text-sm sm:text-base text-slate-800 leading-relaxed">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-stone-200 pb-2">
+                        <span class="px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-widest bg-state-navy text-amber-300">2:4</span>
+                        <span class="text-xs font-bold uppercase tracking-wider text-slate-600">Defense</span>
+                    </div>
+                    <h3 class="font-serif text-xl sm:text-2xl font-bold text-state-navy uppercase">FOUNDATION OF MODERN FORCES</h3>
+                </article>
+
+                <!-- 2:5 -->
+                <article id="hist-2-5" data-hist-era="second" class="hist-chapter-card searchable-item bg-state-stone/60 border border-stone-200 border-t-4 border-t-state-crimson p-6 sm:p-8 space-y-2 text-sm sm:text-base text-slate-800 leading-relaxed">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-stone-200 pb-2">
+                        <span class="px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-widest bg-state-navy text-amber-300">2:5</span>
+                        <span class="text-xs font-bold uppercase tracking-wider text-slate-600">Continental Conflict</span>
+                    </div>
+                    <h3 class="font-serif text-xl sm:text-2xl font-bold text-state-navy uppercase">THE WAR OF NORTH AMERICA</h3>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
     <!-- MEROVANIAN MUNICIPAL LAWS (MML) STATUTORY CODE -->
     <section id="laws" class="py-16 sm:py-20 bg-state-stone border-b border-stone-200">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="relative bg-state-navy text-white border-b-4 border-state-crimson mb-10 overflow-hidden shadow-sm">
                 <div class="relative px-8 py-12 sm:py-14 text-center flex flex-col items-center">
                     <span class="text-[11px] font-bold uppercase tracking-[0.28em] text-amber-300 mb-2">
-                        Statutory Code of the Republic • Merovanian Municipal Laws (MML)
+                        Statutory Code of the Republic &bull; Merovanian Municipal Laws (MML)
                     </span>
                     <h2 class="font-serif text-3xl sm:text-5xl font-bold tracking-tight text-white uppercase">
                         Merovanian Municipal Laws
                     </h2>
                     <p class="mt-3 max-w-2xl text-xs sm:text-sm font-bold uppercase tracking-[0.18em] text-rose-200">
-                        Articles I through IX • Liberty House • District of Bazandia
+                        Articles I through IX &bull; Liberty House &bull; District of Bazandia
                     </p>
                 </div>
             </div>
@@ -357,15 +737,15 @@
                 </div>
                 <div class="flex flex-wrap gap-2" role="tablist" aria-label="Filter Merovanian Municipal Laws by Article">
                     <button type="button" data-mml-filter="all" class="mml-filter-btn px-3.5 py-2 text-xs font-bold uppercase tracking-wider bg-state-crimson text-white transition">All Articles (I–IX)</button>
-                    <button type="button" data-mml-filter="art-1" class="mml-filter-btn px-3.5 py-2 text-xs font-bold uppercase tracking-wider bg-state-stone text-state-navy border border-stone-300 hover:border-state-crimson transition">Art. I • Citizenship & Civil Rights</button>
-                    <button type="button" data-mml-filter="art-2" class="mml-filter-btn px-3.5 py-2 text-xs font-bold uppercase tracking-wider bg-state-stone text-state-navy border border-stone-300 hover:border-state-crimson transition">Art. II • Government & Elections</button>
-                    <button type="button" data-mml-filter="art-3" class="mml-filter-btn px-3.5 py-2 text-xs font-bold uppercase tracking-wider bg-state-stone text-state-navy border border-stone-300 hover:border-state-crimson transition">Art. III • Judicial & Criminal Code</button>
-                    <button type="button" data-mml-filter="art-4" class="mml-filter-btn px-3.5 py-2 text-xs font-bold uppercase tracking-wider bg-state-stone text-state-navy border border-stone-300 hover:border-state-crimson transition">Art. IV • Healthcare & Wellness</button>
-                    <button type="button" data-mml-filter="art-5" class="mml-filter-btn px-3.5 py-2 text-xs font-bold uppercase tracking-wider bg-state-stone text-state-navy border border-stone-300 hover:border-state-crimson transition">Art. V • Environment & Geography</button>
-                    <button type="button" data-mml-filter="art-6" class="mml-filter-btn px-3.5 py-2 text-xs font-bold uppercase tracking-wider bg-state-stone text-state-navy border border-stone-300 hover:border-state-crimson transition">Art. VI • Economy & Finance</button>
-                    <button type="button" data-mml-filter="art-7" class="mml-filter-btn px-3.5 py-2 text-xs font-bold uppercase tracking-wider bg-state-stone text-state-navy border border-stone-300 hover:border-state-crimson transition">Art. VII • Infrastructure & Transit</button>
-                    <button type="button" data-mml-filter="art-8" class="mml-filter-btn px-3.5 py-2 text-xs font-bold uppercase tracking-wider bg-state-stone text-state-navy border border-stone-300 hover:border-state-crimson transition">Art. VIII • Security & Media</button>
-                    <button type="button" data-mml-filter="art-9" class="mml-filter-btn px-3.5 py-2 text-xs font-bold uppercase tracking-wider bg-state-stone text-state-navy border border-stone-300 hover:border-state-crimson transition">Art. IX • Military & Defense</button>
+                    <button type="button" data-mml-filter="art-1" class="mml-filter-btn px-3.5 py-2 text-xs font-bold uppercase tracking-wider bg-state-stone text-state-navy border border-stone-300 hover:border-state-crimson transition">Art. I &bull; Citizenship &amp; Civil Rights</button>
+                    <button type="button" data-mml-filter="art-2" class="mml-filter-btn px-3.5 py-2 text-xs font-bold uppercase tracking-wider bg-state-stone text-state-navy border border-stone-300 hover:border-state-crimson transition">Art. II &bull; Government &amp; Elections</button>
+                    <button type="button" data-mml-filter="art-3" class="mml-filter-btn px-3.5 py-2 text-xs font-bold uppercase tracking-wider bg-state-stone text-state-navy border border-stone-300 hover:border-state-crimson transition">Art. III &bull; Judicial &amp; Criminal Code</button>
+                    <button type="button" data-mml-filter="art-4" class="mml-filter-btn px-3.5 py-2 text-xs font-bold uppercase tracking-wider bg-state-stone text-state-navy border border-stone-300 hover:border-state-crimson transition">Art. IV &bull; Healthcare &amp; Wellness</button>
+                    <button type="button" data-mml-filter="art-5" class="mml-filter-btn px-3.5 py-2 text-xs font-bold uppercase tracking-wider bg-state-stone text-state-navy border border-stone-300 hover:border-state-crimson transition">Art. V &bull; Environment &amp; Geography</button>
+                    <button type="button" data-mml-filter="art-6" class="mml-filter-btn px-3.5 py-2 text-xs font-bold uppercase tracking-wider bg-state-stone text-state-navy border border-stone-300 hover:border-state-crimson transition">Art. VI &bull; Economy &amp; Finance</button>
+                    <button type="button" data-mml-filter="art-7" class="mml-filter-btn px-3.5 py-2 text-xs font-bold uppercase tracking-wider bg-state-stone text-state-navy border border-stone-300 hover:border-state-crimson transition">Art. VII &bull; Infrastructure &amp; Transit</button>
+                    <button type="button" data-mml-filter="art-8" class="mml-filter-btn px-3.5 py-2 text-xs font-bold uppercase tracking-wider bg-state-stone text-state-navy border border-stone-300 hover:border-state-crimson transition">Art. VIII &bull; Security &amp; Media</button>
+                    <button type="button" data-mml-filter="art-9" class="mml-filter-btn px-3.5 py-2 text-xs font-bold uppercase tracking-wider bg-state-stone text-state-navy border border-stone-300 hover:border-state-crimson transition">Art. IX &bull; Military &amp; Defense</button>
                 </div>
             </div>
 
@@ -539,7 +919,7 @@
                 <article id="mml-art-6" data-mml-article="art-6" class="mml-article-card searchable-item bg-white border border-stone-200 border-t-4 border-t-state-gold p-6 sm:p-8 space-y-2.5 text-sm sm:text-base text-slate-800 leading-relaxed">
                     <h3 class="font-serif text-lg sm:text-xl font-bold text-state-navy uppercase border-b border-stone-200 pb-2 mb-4">ARTICLE VI: ECONOMY, BUSINESS, AND FINANCE</h3>
                     <p><strong>MML 44:</strong> It is legal for the Department of Treasury to access banking data.</p>
-                    <p><strong>MML 56-A & 60:</strong> [Expunged / Workforce office dissolved.]</p>
+                    <p><strong>MML 56-A &amp; 60:</strong> [Expunged / Workforce office dissolved.]</p>
                     <p><strong>MML 62:</strong> It is illegal for the Department of National Security and the Treasury to review banking data without joint permission.</p>
                     <p><strong>MML 86:</strong> This law establishes public funding for registered apprenticeships and affordable housing programs.</p>
                     <p><strong>MML 98:</strong> It is illegal to use artificial intelligence for financial audits or spending without human editing to ensure "Merovanian Intent."</p>
@@ -548,7 +928,7 @@
                     <p><strong>MML 123:</strong> This law establishes a 10.5% future business tax decrease for businesses founded and owned by women.</p>
                     <p><strong>MML 137:</strong> This law establishes the Corporate Blacklist Act, banning state purchases and contracts with historical Section 936 exploiters.</p>
                     <p><strong>MML 138:</strong> This law establishes permanent infrastructure waivers from the corporate blacklist exclusively for Apple Inc. and Minecraft/Mojang/Microsoft.</p>
-                    <p><strong>MML 189:</strong> [Executed & Completed / Department of Aerospace and Tourism Dissolution Act.]</p>
+                    <p><strong>MML 189:</strong> [Executed &amp; Completed / Department of Aerospace and Tourism Dissolution Act.]</p>
                 </article>
 
                 <!-- ARTICLE VII -->
@@ -558,7 +938,7 @@
                     <p><strong>MML 3:</strong> It is illegal to occupy authorized buildings that fail the Structure Disaster and Safety Test (S.D.A.S.T.).</p>
                     <p><strong>MML 19:</strong> It is illegal to operate bicycles and E-bikes on pedestrian sidewalks.</p>
                     <p><strong>MML 22:</strong> This law establishes E-bikes as the primary vehicle of Merovana.</p>
-                    <p><strong>MML 94 & 105:</strong> [Expunged / Superseded or obsolete.]</p>
+                    <p><strong>MML 94 &amp; 105:</strong> [Expunged / Superseded or obsolete.]</p>
                     <p><strong>MML 128:</strong> It is illegal to operate any motorized vehicle under the influence of alcohol, cannabis, or controlled substances under a zero-tolerance standard.</p>
                     <p><strong>MML 133:</strong> This law establishes the Transportation Safety Program to manage transit safety seminars and underage transit rules.</p>
                 </article>
@@ -576,7 +956,7 @@
                     <p><strong>MML 104:</strong> [Expunged / Replaced by MML 177/186.]</p>
                     <p><strong>MML 109:</strong> This law establishes the Tell The Truth Act, making it illegal for history books and media to teach one-sided claims without evidence under MML 176 sanctions.</p>
                     <p><strong>MML 112:</strong> This law establishes the Extremist Destabilization Act, authorizing Delta Force and DoD to dismantle communications networks of racist or supremacist groups.</p>
-                    <p><strong>MML 144:</strong> This law establishes the K44 Security Agency as an independent state security agency under the lifetime directorship of Alexis R. Dejesus.</p>
+                    <p><strong>MML 144:</strong> This law establishes the K44 Security Agency as an independent state security agency under the lifetime directorship of Aetreyu Washington.</p>
                     <p><strong>MML 176:</strong> This law establishes the Media Accountability Trigger, imposing immediate judicial sanctions on government entities found guilty of violating MML 5 and MML 109.</p>
                     <p><strong>MML 191:</strong> This law establishes the Intelligence Minimization and Warrant Act, requiring a formal warrant signed by an Associate Justice before bulk intelligence data can be used for criminal actions.</p>
                     <p><strong>MML 202:</strong> This law establishes the Independent Press and Broadcast Verification Act, creating a public registry for accredited state journalists.</p>
@@ -599,13 +979,13 @@
                     <p><strong>MML 171:</strong> Establishes Executive Escort Configuration Protocols 1 and 2 for police and army base inspections.</p>
                     <p><strong>MML 172:</strong> Establishes Executive Escort Configuration Protocols 3, 4, and 5 for urban, maritime, and contested threat zones.</p>
                     <p><strong>MML 173:</strong> Establishes Sovereign Diplomatic Escort Protocols for police logistics versus Delta Force.</p>
-                    <p><strong>MML 174:</strong> Establishes the SDEP Walking Cordon & Bailout mandating a tight walking diamond for leadership security.</p>
+                    <p><strong>MML 174:</strong> Establishes the SDEP Walking Cordon &amp; Bailout mandating a tight walking diamond for leadership security.</p>
                     <p><strong>MML 175:</strong> Establishes the Citizen Protection Extension Directive granting the President authority to extend protective details to civilians (capped at six globally).</p>
                     <p><strong>MML 181:</strong> Establishes a unified command architecture and a five-tier military hierarchy.</p>
                     <p><strong>MML 182:</strong> Establishes the Merovanian Aerospace Defense Command for atmospheric air defense and drone surveillance.</p>
                     <p><strong>MML 183:</strong> Mandates universal military reporting directly to the Army General.</p>
                     <p><strong>MML 184:</strong> Mandates execution of the Constitutional Oath of Military Office before assuming field command.</p>
-                    <p><strong>MML 185 & MML 186:</strong> [Expunged / Integrated into DOJ and defense compliance desks.]</p>
+                    <p><strong>MML 185 &amp; MML 186:</strong> [Expunged / Integrated into DOJ and defense compliance desks.]</p>
                     <p><strong>MML 187:</strong> Establishes the Insurrection and Defense Powers Act governing National Guard deployments and lethal force thresholds.</p>
                     <p><strong>MML 192:</strong> Prohibits mass tactical deployments or armed raids involving over five agents without written joint authorization from the President and Attorney General.</p>
                     <p><strong>MML 193:</strong> Subjects unauthorized Delta Force deployments to a mandatory two-hour Supreme Court en banc review process.</p>
@@ -623,13 +1003,13 @@
             <div class="relative bg-state-navy text-white border-b-4 border-state-goldLight mb-10 overflow-hidden shadow-sm">
                 <div class="relative px-8 py-12 sm:py-14 text-center flex flex-col items-center">
                     <span class="text-[11px] font-bold uppercase tracking-[0.28em] text-amber-300 mb-2">
-                        Supreme Law of the Land • Revised Executive & Sovereign Charter
+                        Supreme Law of the Land &bull; Revised Executive &amp; Sovereign Charter
                     </span>
                     <h2 class="font-serif text-3xl sm:text-5xl font-bold tracking-tight text-white uppercase">
                         Constitution of the Republic of Merovana
                     </h2>
                     <p class="mt-3 text-xs sm:text-sm font-bold uppercase tracking-[0.2em] text-rose-200">
-                        Originally Ratified: March 25th, 2026 • Amended and Re-Ratified: November 24th, 2026
+                        Originally Ratified: March 25th, 2026 &bull; Amended and Re-Ratified: November 24th, 2026
                     </p>
                 </div>
             </div>
@@ -643,24 +1023,24 @@
                 </div>
                 <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 text-xs">
                     <a href="#const-preamble" class="px-2.5 py-1.5 bg-white border border-stone-200 hover:border-state-crimson font-semibold text-state-navy">Preamble</a>
-                    <a href="#const-art-1" class="px-2.5 py-1.5 bg-white border border-stone-200 hover:border-state-crimson font-semibold text-state-navy">Art. I • Justice</a>
-                    <a href="#const-art-2" class="px-2.5 py-1.5 bg-white border border-stone-200 hover:border-state-crimson font-semibold text-state-navy">Art. II • Executive</a>
-                    <a href="#const-art-3" class="px-2.5 py-1.5 bg-white border border-stone-200 hover:border-state-crimson font-semibold text-state-navy">Art. III • Cabinet</a>
-                    <a href="#const-art-4" class="px-2.5 py-1.5 bg-white border border-stone-200 hover:border-state-crimson font-semibold text-state-navy">Art. IV • Elections</a>
-                    <a href="#const-art-5" class="px-2.5 py-1.5 bg-white border border-stone-200 hover:border-state-crimson font-semibold text-state-navy">Art. V • Governors</a>
-                    <a href="#const-art-6" class="px-2.5 py-1.5 bg-white border border-stone-200 hover:border-state-crimson font-semibold text-state-navy">Art. VI • Judiciary</a>
-                    <a href="#const-art-7" class="px-2.5 py-1.5 bg-white border border-stone-200 hover:border-state-crimson font-semibold text-state-navy">Art. VII • Finance</a>
-                    <a href="#const-art-8" class="px-2.5 py-1.5 bg-white border border-stone-200 hover:border-state-crimson font-semibold text-state-navy">Art. VIII • Eligibility</a>
-                    <a href="#const-art-9" class="px-2.5 py-1.5 bg-white border border-stone-200 hover:border-state-crimson font-semibold text-state-navy">Art. IX • Vice President</a>
-                    <a href="#const-art-10" class="px-2.5 py-1.5 bg-white border border-stone-200 hover:border-state-crimson font-semibold text-state-navy">Art. X • Core Powers</a>
-                    <a href="#const-art-11" class="px-2.5 py-1.5 bg-white border border-stone-200 hover:border-state-crimson font-semibold text-state-navy">Art. XI • Bill of Rights</a>
-                    <a href="#const-art-12" class="px-2.5 py-1.5 bg-white border border-stone-200 hover:border-state-crimson font-semibold text-state-navy">Art. XII • Sovereignty</a>
-                    <a href="#const-art-13" class="px-2.5 py-1.5 bg-white border border-stone-200 hover:border-state-crimson font-semibold text-state-navy">Art. XIII • Lands</a>
-                    <a href="#const-art-14" class="px-2.5 py-1.5 bg-white border border-stone-200 hover:border-state-crimson font-semibold text-state-navy">Art. XIV • Ideology</a>
-                    <a href="#const-art-15" class="px-2.5 py-1.5 bg-white border border-stone-200 hover:border-state-crimson font-semibold text-state-navy">Art. XV • Parties</a>
-                    <a href="#const-art-16" class="px-2.5 py-1.5 bg-white border border-stone-200 hover:border-state-crimson font-semibold text-state-navy">Art. XVI • Emergency</a>
-                    <a href="#const-art-17" class="px-2.5 py-1.5 bg-white border border-stone-200 hover:border-state-crimson font-semibold text-state-navy">Art. XVII • Council</a>
-                    <a href="#const-art-18" class="px-2.5 py-1.5 bg-white border border-stone-200 hover:border-state-crimson font-semibold text-state-navy">Art. XVIII • House</a>
+                    <a href="#const-art-1" class="px-2.5 py-1.5 bg-white border border-stone-200 hover:border-state-crimson font-semibold text-state-navy">Art. I &bull; Justice</a>
+                    <a href="#const-art-2" class="px-2.5 py-1.5 bg-white border border-stone-200 hover:border-state-crimson font-semibold text-state-navy">Art. II &bull; Executive</a>
+                    <a href="#const-art-3" class="px-2.5 py-1.5 bg-white border border-stone-200 hover:border-state-crimson font-semibold text-state-navy">Art. III &bull; Cabinet</a>
+                    <a href="#const-art-4" class="px-2.5 py-1.5 bg-white border border-stone-200 hover:border-state-crimson font-semibold text-state-navy">Art. IV &bull; Elections</a>
+                    <a href="#const-art-5" class="px-2.5 py-1.5 bg-white border border-stone-200 hover:border-state-crimson font-semibold text-state-navy">Art. V &bull; Governors</a>
+                    <a href="#const-art-6" class="px-2.5 py-1.5 bg-white border border-stone-200 hover:border-state-crimson font-semibold text-state-navy">Art. VI &bull; Judiciary</a>
+                    <a href="#const-art-7" class="px-2.5 py-1.5 bg-white border border-stone-200 hover:border-state-crimson font-semibold text-state-navy">Art. VII &bull; Finance</a>
+                    <a href="#const-art-8" class="px-2.5 py-1.5 bg-white border border-stone-200 hover:border-state-crimson font-semibold text-state-navy">Art. VIII &bull; Eligibility</a>
+                    <a href="#const-art-9" class="px-2.5 py-1.5 bg-white border border-stone-200 hover:border-state-crimson font-semibold text-state-navy">Art. IX &bull; Vice President</a>
+                    <a href="#const-art-10" class="px-2.5 py-1.5 bg-white border border-stone-200 hover:border-state-crimson font-semibold text-state-navy">Art. X &bull; Core Powers</a>
+                    <a href="#const-art-11" class="px-2.5 py-1.5 bg-white border border-stone-200 hover:border-state-crimson font-semibold text-state-navy">Art. XI &bull; Bill of Rights</a>
+                    <a href="#const-art-12" class="px-2.5 py-1.5 bg-white border border-stone-200 hover:border-state-crimson font-semibold text-state-navy">Art. XII &bull; Sovereignty</a>
+                    <a href="#const-art-13" class="px-2.5 py-1.5 bg-white border border-stone-200 hover:border-state-crimson font-semibold text-state-navy">Art. XIII &bull; Lands</a>
+                    <a href="#const-art-14" class="px-2.5 py-1.5 bg-white border border-stone-200 hover:border-state-crimson font-semibold text-state-navy">Art. XIV &bull; Ideology</a>
+                    <a href="#const-art-15" class="px-2.5 py-1.5 bg-white border border-stone-200 hover:border-state-crimson font-semibold text-state-navy">Art. XV &bull; Parties</a>
+                    <a href="#const-art-16" class="px-2.5 py-1.5 bg-white border border-stone-200 hover:border-state-crimson font-semibold text-state-navy">Art. XVI &bull; Emergency</a>
+                    <a href="#const-art-17" class="px-2.5 py-1.5 bg-white border border-stone-200 hover:border-state-crimson font-semibold text-state-navy">Art. XVII &bull; Council</a>
+                    <a href="#const-art-18" class="px-2.5 py-1.5 bg-white border border-stone-200 hover:border-state-crimson font-semibold text-state-navy">Art. XVIII &bull; House</a>
                     <a href="#const-ratification" class="px-2.5 py-1.5 bg-white border border-stone-200 hover:border-state-crimson font-semibold text-state-crimson">Attestation</a>
                 </div>
             </div>
@@ -668,7 +1048,7 @@
             <div id="constitution-full-text" class="bg-state-stone/50 border border-stone-300 border-t-4 border-t-state-crimson p-6 sm:p-12 space-y-8 shadow-xs">
                 <div class="text-center border-b border-stone-300 pb-6">
                     <h3 class="font-serif text-2xl sm:text-3xl font-bold text-state-navy uppercase tracking-wide">CONSTITUTION OF THE REPUBLIC OF MEROVANA</h3>
-                    <p class="font-serif italic text-base sm:text-lg text-state-navyMid mt-1">Revised Executive & Sovereign Charter</p>
+                    <p class="font-serif italic text-base sm:text-lg text-state-navyMid mt-1">Revised Executive &amp; Sovereign Charter</p>
                     <p class="text-xs font-bold uppercase tracking-[0.2em] text-slate-600 mt-2">Amended and Re-Ratified: November 24th, 2026</p>
                 </div>
 
@@ -685,7 +1065,7 @@
                 </article>
 
                 <article id="const-art-2" class="searchable-item bg-white border border-stone-200 p-6 sm:p-8 space-y-3.5 text-sm sm:text-base text-slate-800 leading-relaxed">
-                    <h4 class="font-serif text-lg sm:text-xl font-bold text-state-navy uppercase border-b border-stone-200 pb-2">ARTICLE II: THE EXECUTIVE BRANCH & GOVERNANCE BY DECREE</h4>
+                    <h4 class="font-serif text-lg sm:text-xl font-bold text-state-navy uppercase border-b border-stone-200 pb-2">ARTICLE II: THE EXECUTIVE BRANCH &amp; GOVERNANCE BY DECREE</h4>
                     <p><strong>Section 1: The President’s Powers and Responsibilities.</strong> The President is the Head of State, Chief Executive, and Supreme Commander of National Defense, responsible for enacting regulations, enforcing national laws, directing military forces, and safeguarding the nation’s well-being. The President shall possess the power to:</p>
                     <ul class="list-disc pl-6 space-y-1.5">
                         <li>Lead all national defense strategy, territorial security, and military forces as Commander-in-Chief.</li>
@@ -701,7 +1081,7 @@
                 </article>
 
                 <article id="const-art-3" class="searchable-item bg-white border border-stone-200 p-6 sm:p-8 space-y-3.5 text-sm sm:text-base text-slate-800 leading-relaxed">
-                    <h4 class="font-serif text-lg sm:text-xl font-bold text-state-navy uppercase border-b border-stone-200 pb-2">ARTICLE III: EXECUTIVE DEPARTMENTS & CABINET OFFICERS</h4>
+                    <h4 class="font-serif text-lg sm:text-xl font-bold text-state-navy uppercase border-b border-stone-200 pb-2">ARTICLE III: EXECUTIVE DEPARTMENTS &amp; CABINET OFFICERS</h4>
                     <p><strong>Section 1: Executive Departments.</strong> Executive administration includes the designated Executive Departments below, with the Department of Defense established under constitutional command:</p>
                     <ul class="list-disc pl-6 space-y-2">
                         <li><strong>Department of Justice (DOJ):</strong> Headed by the Merovanian Attorney. Responsible for law enforcement, public prosecutions, state legal defense, registration of legal entities, and maintaining central archives.</li>
@@ -722,9 +1102,9 @@
                     <h4 class="font-serif text-lg sm:text-xl font-bold text-state-navy uppercase border-b border-stone-200 pb-2">ARTICLE IV: ELECTIONS AND ELECTORAL GOVERNANCE</h4>
                     <p><strong>Section 1: Presidential Terms and Joint Ticket.</strong> The President and Vice President shall be elected concurrently as a joint executive ticket every three (3) years by a direct, nation-wide popular vote of the verified citizenry.</p>
                     <p><strong>Section 2: Direct Democracy Mandate.</strong> Except where explicit constitutional appointment processes are permitted by this document (such as Judicial or Cabinet nominations), the election of top national executive leaders and members of the House of Citizens must be determined by direct secret ballot of the citizenry.</p>
-                    <p><strong>Section 3: Franchise & Voter Qualification.</strong> Every verified, registered citizen of Merovana who has attained the age of legal majority and holds no active disqualifications under Article XVIII (Anti-Foreign Influence) retains the unalienable right to cast one (1) vote in all national and regional elections.</p>
+                    <p><strong>Section 3: Franchise &amp; Voter Qualification.</strong> Every verified, registered citizen of Merovana who has attained the age of legal majority and holds no active disqualifications under Article XVIII (Anti-Foreign Influence) retains the unalienable right to cast one (1) vote in all national and regional elections.</p>
                     <p><strong>Section 4: Administration of Elections.</strong> The Department of Citizen Affairs, acting alongside the Department of Justice, shall serve as the official electoral commission responsible for certifying candidate eligibility, maintaining secure voter rolls, managing digital and physical ballot infrastructure, and tabulating final vote tallies.</p>
-                    <p><strong>Section 5: Electoral Schedule & Snap Elections.</strong> Standard national elections shall take place every three (3) years during the designated electoral cycle. In the event of a simultaneous vacancy in both the Executive and Vice Executive offices, a national snap election must be organized and executed within thirty (30) days by the Department of Citizen Affairs to elect a new President and Vice President for a full 3-year term.</p>
+                    <p><strong>Section 5: Electoral Schedule &amp; Snap Elections.</strong> Standard national elections shall take place every three (3) years during the designated electoral cycle. In the event of a simultaneous vacancy in both the Executive and Vice Executive offices, a national snap election must be organized and executed within thirty (30) days by the Department of Citizen Affairs to elect a new President and Vice President for a full 3-year term.</p>
                 </article>
 
                 <article id="const-art-5" class="searchable-item bg-white border border-stone-200 p-6 sm:p-8 space-y-3.5 text-sm sm:text-base text-slate-800 leading-relaxed">
@@ -763,7 +1143,7 @@
                 </article>
 
                 <article id="const-art-9" class="searchable-item bg-white border border-stone-200 p-6 sm:p-8 space-y-3.5 text-sm sm:text-base text-slate-800 leading-relaxed">
-                    <h4 class="font-serif text-lg sm:text-xl font-bold text-state-navy uppercase border-b border-stone-200 pb-2">ARTICLE IX: THE ROLE OF THE VICE PRESIDENT & DIPLOMATIC LEADERSHIP</h4>
+                    <h4 class="font-serif text-lg sm:text-xl font-bold text-state-navy uppercase border-b border-stone-200 pb-2">ARTICLE IX: THE ROLE OF THE VICE PRESIDENT &amp; DIPLOMATIC LEADERSHIP</h4>
                     <p><strong>Section 1: Vice President’s Role and Powers.</strong> The Vice President is the second-in-command of the Republic and shall:</p>
                     <ul class="list-disc pl-6 space-y-1.5">
                         <li>Lead the international diplomacy and foreign affairs of the nation, serving as Chief Diplomat for Merovana.</li>
@@ -812,8 +1192,8 @@
                 </article>
 
                 <article id="const-art-16" class="searchable-item bg-white border border-stone-200 p-6 sm:p-8 space-y-3 text-sm sm:text-base text-slate-800 leading-relaxed">
-                    <h4 class="font-serif text-lg sm:text-xl font-bold text-state-navy uppercase border-b border-stone-200 pb-2">ARTICLE XVI: DECLARATION OF EMERGENCY & WAR</h4>
-                    <p><strong>Section 1: Emergency & Defensive Mandate.</strong> If the Republic of Merovana is targeted by an active hostile strike, a critical threat to domestic borders, a formal external declaration of war, or a severe civil emergency, instant unilateral military and defensive deployment powers are granted immediately to the President as Head of National Defense via Constitutional Proclamation.</p>
+                    <h4 class="font-serif text-lg sm:text-xl font-bold text-state-navy uppercase border-b border-stone-200 pb-2">ARTICLE XVI: DECLARATION OF EMERGENCY &amp; WAR</h4>
+                    <p><strong>Section 1: Emergency &amp; Defensive Mandate.</strong> If the Republic of Merovana is targeted by an active hostile strike, a critical threat to domestic borders, a formal external declaration of war, or a severe civil emergency, instant unilateral military and defensive deployment powers are granted immediately to the President as Head of National Defense via Constitutional Proclamation.</p>
                 </article>
 
                 <article id="const-art-17" class="searchable-item bg-white border border-stone-200 p-6 sm:p-8 space-y-3.5 text-sm sm:text-base text-slate-800 leading-relaxed">
@@ -829,10 +1209,10 @@
                     <p><strong>Section 1: Dynamic Population Scaling and Timing.</strong> The House of Citizens shall consist of a total number of open seats equal to the exact count of the active population of Merovana. If the active population decreases, those seats disappear with the population. The total seat count officially updates at the start of each calendar year.</p>
                     <p><strong>Section 2: Legislative Origination, Taxing Authority, and Workflow.</strong></p>
                     <ul class="list-disc pl-6 space-y-1.5">
-                        <li><strong>Dual Origination & Mandatory Flow:</strong> Legislation and statutory bills may be initiated by members of both the Council of State and the House of Citizens; however, every legislative measure must go through the House of Citizens first for primary debate, review, and a chamber-wide vote before being transmitted to the Council of State for secondary review.</li>
+                        <li><strong>Dual Origination &amp; Mandatory Flow:</strong> Legislation and statutory bills may be initiated by members of both the Council of State and the House of Citizens; however, every legislative measure must go through the House of Citizens first for primary debate, review, and a chamber-wide vote before being transmitted to the Council of State for secondary review.</li>
                         <li><strong>Taxation:</strong> In addition to drafting and passing domestic civic policies, the House of Citizens shall hold the legislative power to levy national taxes, subject to constitutional checks.</li>
                     </ul>
-                    <p><strong>Section 3: Sovereign Integrity & Anti-Foreign Influence.</strong> Candidacy and voting rights within the House of Citizens shall be strictly restricted to verified citizens of Merovana. Any individual holding dual nationality with a non-recognized entity or a hostile foreign power shall be permanently barred. Acceptance of foreign financial backing or acting on behalf of external foreign interests shall result in immediate expulsion, permanent public disqualification, and prosecution for treason.</p>
+                    <p><strong>Section 3: Sovereign Integrity &amp; Anti-Foreign Influence.</strong> Candidacy and voting rights within the House of Citizens shall be strictly restricted to verified citizens of Merovana. Any individual holding dual nationality with a non-recognized entity or a hostile foreign power shall be permanently barred. Acceptance of foreign financial backing or acting on behalf of external foreign interests shall result in immediate expulsion, permanent public disqualification, and prosecution for treason.</p>
                     <p><strong>Section 4: Impeachment Authority.</strong> The House of Citizens holds the constitutional power to draft, vote upon, and pass articles of impeachment against any official of the Republic, acting as the primary legislative body to bring charges of malfeasance or electoral fraud.</p>
                 </article>
 
@@ -843,10 +1223,10 @@
                         In witness whereof, the sovereign authority of the Republic of Merovana has hereunto set their hand and caused the official seal to be integrated into this document.
                     </p>
                     <div class="pt-4 border-t border-stone-700 max-w-md mx-auto">
-                        <p class="font-serif italic text-2xl text-amber-300 font-bold">Alexis R. Dejesus</p>
+                        <p class="font-serif italic text-2xl text-amber-300 font-bold">Aetreyu Washington</p>
                         <p class="text-xs font-bold uppercase tracking-widest text-white mt-1">President of the Merovanian Republic</p>
                         <p class="text-xs text-stone-300 mt-2">Originally Ratified: March 25th, 2026</p>
-                        <p class="text-xs font-semibold text-amber-200">Amended & Re-Ratified: November 24th, 2026</p>
+                        <p class="text-xs font-semibold text-amber-200">Amended &amp; Re-Ratified: November 24th, 2026</p>
                     </div>
                 </article>
             </div>
@@ -859,13 +1239,13 @@
             <div class="relative bg-state-navy text-white border-b-4 border-state-crimson mb-12 overflow-hidden shadow-sm">
                 <div class="relative px-8 py-12 sm:py-14 text-center flex flex-col items-center">
                     <span class="text-[11px] font-bold uppercase tracking-[0.28em] text-amber-300 mb-2">
-                        Executive Office of the President • Official Record
+                        Executive Office of the President &bull; Official Record
                     </span>
                     <h2 class="font-serif text-3xl sm:text-5xl font-bold tracking-tight text-white">
                         Statements
                     </h2>
                     <p class="mt-3 max-w-2xl text-sm sm:text-base text-stone-300">
-                        Verified executive declarations, national security notices, legislative addresses, and official communications signed by President Alexis R. Dejesus.
+                        Verified executive declarations, national security notices, legislative addresses, and official communications signed by President Aetreyu Washington.
                     </p>
                 </div>
             </div>
@@ -876,17 +1256,17 @@
                         All Statements (9)
                     </button>
                     <button type="button" data-stmt-filter="security" class="stmt-filter-btn px-4 py-2 text-xs font-bold uppercase tracking-wider bg-state-stone text-state-navy border border-stone-300 hover:border-state-crimson transition">
-                        National Security & Defense
+                        National Security &amp; Defense
                     </button>
                     <button type="button" data-stmt-filter="foreign" class="stmt-filter-btn px-4 py-2 text-xs font-bold uppercase tracking-wider bg-state-stone text-state-navy border border-stone-300 hover:border-state-crimson transition">
-                        Foreign Policy & Diplomacy
+                        Foreign Policy &amp; Diplomacy
                     </button>
                     <button type="button" data-stmt-filter="domestic" class="stmt-filter-btn px-4 py-2 text-xs font-bold uppercase tracking-wider bg-state-stone text-state-navy border border-stone-300 hover:border-state-crimson transition">
-                        Domestic & Governance
+                        Domestic &amp; Governance
                     </button>
                 </div>
                 <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">
-                    Chronological Archive • 2026
+                    Chronological Archive &bull; 2026
                 </span>
             </div>
 
@@ -908,12 +1288,12 @@
                         <p>I appreciate everyone in our community who keeps their focus on our actual work and values. To the person behind this stunt: I won't be dragged into a petty online argument, and proper channels are already handling things. But let this be a boundary—if you continue trying to target me or my staff with bad-faith actions, I will keep going straight to the appropriate adults and authorities.</p>
                         <p>I'll also keep on continuing to protect our children, allies, friends, myself, and the disadvantaged. My focus is right back where it belongs: on my education, my responsibilities, and moving forward.</p>
                     </div>
-                    <p class="mt-5 font-serif italic text-base sm:text-lg text-state-navy font-semibold">President Alexis R. Dejesus</p>
+                    <p class="mt-5 font-serif italic text-base sm:text-lg text-state-navy font-semibold">President Aetreyu Washington</p>
                 </article>
 
                 <article id="stmt-north-american-resolve" data-stmt-category="security" class="statement-card searchable-item bg-state-stone/60 border border-stone-200 p-6 sm:p-10 shadow-2xs">
                     <div class="flex flex-wrap items-center gap-2 mb-2">
-                        <span class="px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-widest bg-state-crimson text-white">War & Sovereignty Proclamation</span>
+                        <span class="px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-widest bg-state-crimson text-white">War &amp; Sovereignty Proclamation</span>
                         <span class="text-xs font-bold uppercase tracking-wider text-slate-600">November 6th, 2026</span>
                     </div>
                     <h3 class="font-serif text-xl sm:text-2xl font-bold text-state-navy uppercase tracking-wide leading-snug mb-4">
@@ -924,7 +1304,7 @@
                         <p>Following the events of October 31st and the gathering of substantial evidence, the leadership of Merovana can no longer remain silent. The conduct of King Marcus "Lordy II" and his immediate circle represents an unacceptable breach of basic ethical standards and community safety. Direct reports and evidence brought to our attention reveal a pattern of severe misconduct among their leadership that no responsible state can ignore or tolerate.</p>
                         <p>The Republic of Merovana remains strictly committed to the rule of law, integrity, and the absolute protection of our people and allies. Merovana completely repudiates the current administration of Clatland, rejects any diplomatic validity claimed by their leadership, and strictly prohibits any tolerance for illicit or harmful behavior within our region. The security of every Merovanian citizen and allied partner is non-negotiable, and any hostile action, threat, or infringement by individuals associated with Clatland will be met with immediate, decisive, and uncompromising defensive and/or legal action without exception.</p>
                     </div>
-                    <p class="mt-5 font-serif italic text-base sm:text-lg text-state-navy font-semibold">President Alexis R. Dejesus</p>
+                    <p class="mt-5 font-serif italic text-base sm:text-lg text-state-navy font-semibold">President Aetreyu Washington</p>
                 </article>
 
                 <article id="stmt-bend-oregon" data-stmt-category="security" class="statement-card searchable-item bg-state-stone/60 border border-stone-200 p-6 sm:p-10 shadow-2xs">
@@ -937,16 +1317,16 @@
                     </h3>
                     <div class="space-y-3.5 text-sm sm:text-base text-slate-800 leading-relaxed">
                         <p>The Executive Office of the Republic of Merovana extends its deepest condolences and solidarity to the victims, families, and community affected by the horrific mass shooting at Silver Rail Elementary School in Bend, Oregon, on October 15, 2026. Four innocent lives were tragically cut short when a gunman shot his way into the building—taking the lives of three young children, ages five, eight, and eleven, alongside 25-year-old teacher Megan Lambert, who valiantly fought to protect her students inside her classroom. We hold five-year-old Rhoam Summer, teacher Megan Lambert, and their fallen companions in our highest honor, while praying for the full recovery of those hospitalized, including seven-year-old student survivor and 54-year-old teacher Becky Drury. We also recognize the brave actions of armed resident Kaylub Giamanco, whose swift intervention directly halted further loss of life.</p>
-                        <p>Tragedies of this scale reinforce the paramount duty of any sovereign government to ensure robust physical security, immediate rapid-response readiness, and proactive threat management across all civic and public spaces. In response to this event and to uphold our sacred obligation toward public safety, the Executive Branch and the Department of Justice officially announce the immediate establishment of a specialized law enforcement division: the Merovanian Police Special Tactical & Response Unit (STRU).</p>
-                        <p>The newly formed Special Tactics & Response Unit will operate under clear, highly focused operational directives designed to safeguard Merovanian territory, infrastructure, and citizens. STRU will be tasked with conducting rigorous threat assessments and securing perimeter standards for state-managed public venues, athletic centers, and administrative facilities under Merovanian jurisdiction. Furthermore, the unit will maintain specialized standard operating procedures tailored for rapid intervention, immediate threat neutralization, and critical facility defense during active-hazard scenarios.</p>
+                        <p>Tragedies of this scale reinforce the paramount duty of any sovereign government to ensure robust physical security, immediate rapid-response readiness, and proactive threat management across all civic and public spaces. In response to this event and to uphold our sacred obligation toward public safety, the Executive Branch and the Department of Justice officially announce the immediate establishment of a specialized law enforcement division: the Merovanian Police Special Tactical &amp; Response Unit (STRU).</p>
+                        <p>The newly formed Special Tactics &amp; Response Unit will operate under clear, highly focused operational directives designed to safeguard Merovanian territory, infrastructure, and citizens. STRU will be tasked with conducting rigorous threat assessments and securing perimeter standards for state-managed public venues, athletic centers, and administrative facilities under Merovanian jurisdiction. Furthermore, the unit will maintain specialized standard operating procedures tailored for rapid intervention, immediate threat neutralization, and critical facility defense during active-hazard scenarios.</p>
                         <p>In alignment with Merovanian Municipal Law and the Residents of America and Australia Act (R.O.A.A.A.), STRU will maintain strict inter-agency coordination protocols with local host-nation authorities during multi-agency emergency operations, missing persons investigations, and immediate life-safety calls. By maintaining complete compliance with R.O.A.A.A., STRU's operational reach will remain strictly focused on registered Merovanian citizens, state assets, and designated sovereign properties, guaranteeing zero legal overreach while ensuring peak tactical preparedness. Through these decisive structural measures, the Republic of Merovana converts solemn reflection into concrete, lasting security for our sovereign nation.</p>
                     </div>
-                    <p class="mt-5 font-serif italic text-base sm:text-lg text-state-navy font-semibold">President Alexis R. Dejesus</p>
+                    <p class="mt-5 font-serif italic text-base sm:text-lg text-state-navy font-semibold">President Aetreyu Washington</p>
                 </article>
 
                 <article id="stmt-tribal-reservations" data-stmt-category="domestic" class="statement-card searchable-item bg-state-stone/60 border border-stone-200 p-6 sm:p-10 shadow-2xs">
                     <div class="flex flex-wrap items-center gap-2 mb-2">
-                        <span class="px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-widest bg-state-gold text-white">Territorial & Civic Notice</span>
+                        <span class="px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-widest bg-state-gold text-white">Territorial &amp; Civic Notice</span>
                         <span class="text-xs font-bold uppercase tracking-wider text-slate-600">September 30th, 2026</span>
                     </div>
                     <h3 class="font-serif text-xl sm:text-2xl font-bold text-state-navy uppercase tracking-wide leading-snug mb-4">
@@ -957,12 +1337,12 @@
                         <p>The problem is that when placing the reservations, I designated them to two tribes who do not even have an influence here in Connecticut: the Aztec and Comanche tribes. Not only that, but the tribal reservations do not even have actual jurisdiction. This wasn't because of the micronation itself, but because the area where the reservations were placed is a residential zone populated by everyday living residents.</p>
                         <p>It simply did not make any sense at all, and I offer my deepest apologies to our tribal population. In the future, I do hope to continue reservation placement whenever we acquire the appropriate land—just not in someone's neighborhood.</p>
                     </div>
-                    <p class="mt-5 font-serif italic text-base sm:text-lg text-state-navy font-semibold">President Alexis R. Dejesus</p>
+                    <p class="mt-5 font-serif italic text-base sm:text-lg text-state-navy font-semibold">President Aetreyu Washington</p>
                 </article>
 
                 <article id="stmt-911-remembrance" data-stmt-category="security" class="statement-card searchable-item bg-state-stone/60 border border-stone-200 p-6 sm:p-10 shadow-2xs">
                     <div class="flex flex-wrap items-center gap-2 mb-2">
-                        <span class="px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-widest bg-state-navyMid text-white">Solemn Commemoration & Security</span>
+                        <span class="px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-widest bg-state-navyMid text-white">Solemn Commemoration &amp; Security</span>
                         <span class="text-xs font-bold uppercase tracking-wider text-slate-600">September 11th, 2026</span>
                     </div>
                     <h3 class="font-serif text-xl sm:text-2xl font-bold text-state-navy uppercase tracking-wide leading-snug mb-4">
@@ -973,7 +1353,7 @@
                         <p>We extend our deepest gratitude to the firefighters, police officers, and everyday heroes who rushed into danger to save lives. I also extend our appreciation to the United Nations, our allies, and nations worldwide who stood by the United States during those dark hours.</p>
                         <p>We carry the grief of those families, and we remain relentlessly committed to preventing such horrors from ever happening again. National Security has been a cornerstone of Merovana since our very inception. Therefore, tomorrow, I will introduce legislation establishing a new Global Anti-Terrorism Alliance dedicated to securing Terrorist Immunity for all nations. Friend or adversary, no country and no micronation should ever have to suffer the scourge of terrorism on its soil. Furthermore, I will sign a Constitutional Proclamation enacting strict new standards to fortify our own National Security for the future.</p>
                     </div>
-                    <p class="mt-5 font-serif italic text-base sm:text-lg text-state-navy font-semibold">President Alexis R. Dejesus</p>
+                    <p class="mt-5 font-serif italic text-base sm:text-lg text-state-navy font-semibold">President Aetreyu Washington</p>
                 </article>
 
                 <article id="stmt-israel-russia-uk" data-stmt-category="foreign" class="statement-card searchable-item bg-state-stone/60 border border-stone-200 p-6 sm:p-10 shadow-2xs">
@@ -990,7 +1370,7 @@
                         <p>This dangerous overreach of ego and disregard for sovereignty extends far beyond the Atlantic, directly connecting to the ongoing struggle in Eastern Europe. On the Russia-Ukraine conflict, Merovana has stood with Ukraine in its long, bloody fight for liberty since 2023. I was in 5th grade when the war between Russia and Ukraine broke out; I am now in 10th grade, yet the war still continues.</p>
                         <p>NATO has every right to back Ukraine. The reason why Russia even invaded Ukraine was because the Kremlin knew Ukraine would join NATO. Another reason is because the Russians wanted to "denazify" Ukraine, even though Ukraine was never run by Nazis. We also denounce Russia for this. Every day, the world gets closer to World War III. However, we will stand with Britannia throughout its diplomatic crisis, as they did no wrong, yet they are getting attacked for doing what is right. Long live the Commonwealth.</p>
                     </div>
-                    <p class="mt-5 font-serif italic text-base sm:text-lg text-state-navy font-semibold">President Alexis R. Dejesus</p>
+                    <p class="mt-5 font-serif italic text-base sm:text-lg text-state-navy font-semibold">President Aetreyu Washington</p>
                 </article>
 
                 <article id="stmt-argentina-uk" data-stmt-category="foreign" class="statement-card searchable-item bg-state-stone/60 border border-stone-200 p-6 sm:p-10 shadow-2xs">
@@ -1006,12 +1386,12 @@
                         <p>I must tell you myself how deeply concerned I am by such an issue. For 193 years, the Falklands have belonged to the United Kingdom, and we will forever stand by that fact. The land was founded and conquered by the English during the 1690s. The sudden decision for Buenos Aires to say they'll reclaim the Falkland Islands is selfish and greedy, for the land was never theirs. We will stand with the British on this one.</p>
                         <p>If the U.S. ever decides to help Argentina wage a war against the U.K., a longtime and NATO ally, we will denounce Washington and impose restrictions. A war like this can spark World War III, cost millions of lives, and collapse civilizations overnight. It is devastating and something that we, the people, do not want to be a part of. I've notified allies within the U.K. and my cabinet on the issue. A statement from our Secretary of National Security, Chief of Diplomacy (the Vice President), and General of Armies shall come pretty soon. We are closely monitoring the conflict and actively notifying citizens of Merovana of it live.</p>
                     </div>
-                    <p class="mt-5 font-serif italic text-base sm:text-lg text-state-navy font-semibold">President Alexis R. Dejesus</p>
+                    <p class="mt-5 font-serif italic text-base sm:text-lg text-state-navy font-semibold">President Aetreyu Washington</p>
                 </article>
 
                 <article id="stmt-cabinet-threats" data-stmt-category="security" class="statement-card searchable-item bg-state-stone/60 border border-stone-200 p-6 sm:p-10 shadow-2xs">
                     <div class="flex flex-wrap items-center gap-2 mb-2">
-                        <span class="px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-widest bg-state-crimson text-white">National Security & Justice Notice</span>
+                        <span class="px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-widest bg-state-crimson text-white">National Security &amp; Justice Notice</span>
                         <span class="text-xs font-bold uppercase tracking-wider text-slate-600">August 27th, 2026</span>
                     </div>
                     <h3 class="font-serif text-xl sm:text-2xl font-bold text-state-navy uppercase tracking-wide leading-snug mb-4">
@@ -1023,12 +1403,12 @@
                         <p>See, at the end, I was told he was trying to spy for Libertaria without governmental approval from their government. He was granted a fake Secretary of State position in exchange for admitting to making the threat. Eventually, he owned up to it. Not only did he attempt to start conflict and make a death threat, but he also tried espionage. We will not allow this to continue. Prior to the Bea Savel Act, we allowed the Merovanian Department of Justice and Office of the President to authorize coordinating with local American Law Enforcement and the Department of Homeland Security to dismantle future threats like the ones we face during these times. Whenever we'll need to, we'll use them.</p>
                         <p>We will not ever tolerate threats against our lives. We'll throw anything and everything we have at them before they get to us and the lives of loved ones around us. Forever lives the eagle.</p>
                     </div>
-                    <p class="mt-5 font-serif italic text-base sm:text-lg text-state-navy font-semibold">President Alexis R. Dejesus</p>
+                    <p class="mt-5 font-serif italic text-base sm:text-lg text-state-navy font-semibold">President Aetreyu Washington</p>
                 </article>
 
                 <article id="stmt-restoration-congress" data-stmt-category="domestic" class="statement-card searchable-item bg-state-stone/60 border border-stone-200 p-6 sm:p-10 shadow-2xs">
                     <div class="flex flex-wrap items-center gap-2 mb-2">
-                        <span class="px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-widest bg-state-navyMid text-white">Constitutional & Legislative Address</span>
+                        <span class="px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-widest bg-state-navyMid text-white">Constitutional &amp; Legislative Address</span>
                         <span class="text-xs font-bold uppercase tracking-wider text-slate-600">August 15th, 2026</span>
                     </div>
                     <h3 class="font-serif text-xl sm:text-2xl font-bold text-state-navy uppercase tracking-wide leading-snug mb-4">
@@ -1040,7 +1420,7 @@
                         <p>As of now, we do not have a solid election system. In fact, in the Merovanian Presidential Elections of 2025, the votes were counted by the President, the party candidate nominees were accepted by the President, and the voting start to end dates were managed by the President. This is one that will cause great confusion to our future generation of leaders, and the current. I rest assured you as President, I did and will not EVER rig elections if they were all up to me again. As much as my party won and I ran the whole election, I counted each vote fairly. Now that I mentioned, I will soon be releasing the Public Voting Records with the consent of the Judicial Branch. Before we have a Congress, in the meantime, I'll be forming together the system of elections, then review it with the Judicial Branch. Thank you all for the support, and move strong!</p>
                     </div>
                     <p class="mt-4 text-xs font-bold uppercase tracking-wider text-state-crimson underline">Merovanian Presidential Elections 2025 Voting Records</p>
-                    <p class="mt-3 font-serif italic text-base sm:text-lg text-state-navy font-semibold">President Alexis R. Dejesus</p>
+                    <p class="mt-3 font-serif italic text-base sm:text-lg text-state-navy font-semibold">President Aetreyu Washington</p>
                 </article>
             </div>
         </div>
@@ -1052,7 +1432,7 @@
             <div class="relative bg-state-navyMid text-white border-b-4 border-state-goldLight mb-12 overflow-hidden shadow-sm">
                 <div class="relative px-8 py-12 sm:py-14 text-center flex flex-col items-center">
                     <span class="text-[11px] font-bold uppercase tracking-[0.28em] text-amber-300 mb-2">
-                        Liberty House • Official Registry
+                        Liberty House &bull; Official Registry
                     </span>
                     <h2 class="font-serif text-3xl sm:text-5xl font-bold tracking-tight text-white">
                         Constitutional Proclamations
@@ -1067,14 +1447,14 @@
                 <article id="proc-2026-p012" data-proc-category="defense" class="proc-card searchable-item bg-state-stone border-2 border-state-crimson p-6 sm:p-9 shadow-xs">
                     <div class="flex flex-wrap items-center gap-2 mb-2">
                         <span class="px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-widest bg-state-crimson text-white">Presidential Constitutional Proclamation No. 2026-P012</span>
-                        <span class="text-xs font-bold uppercase tracking-wider text-slate-600">4th Day of November, 2026 • District of Bazandia</span>
+                        <span class="text-xs font-bold uppercase tracking-wider text-slate-600">4th Day of November, 2026 &bull; District of Bazandia</span>
                     </div>
                     <h3 class="font-serif text-lg sm:text-xl font-bold text-state-navy uppercase tracking-wide mb-3">
                         A CONSTITUTIONAL PROCLAMATION EXECUTING UNILATERAL NATIONAL DEFENSE POWERS, DECLARING A STATE OF WAR WITH THE CLATLAND EMPIRE, AND AUTHORIZING OPERATION NORTH AMERICAN RESOLVE FOR IMMEDIATE JUDICIAL BRANCH CONFIRMATION
                     </h3>
                     <div class="space-y-3 text-sm text-slate-800 leading-relaxed">
-                        <p><strong>PREAMBLE:</strong> Pursuant to Article XVI, Section 1 and Article VI, Section 3 of the Constitution of the Republic of Merovana, I, <strong>ALEXIS DEJESUS</strong>, President of the Republic of Merovana and Supreme Commander of National Defense, do hereby issue and promulgate this Sovereign Constitutional Proclamation declaring a formal state of war between the Republic of Merovana and the Clatland Empire and authorizing <strong>Operation North American Resolve</strong>.</p>
-                        <p class="font-serif italic text-state-navy font-semibold pt-2">Ratified by the Supreme Court of the Republic of Merovana (Chief Justice Porter Wall, Associate Justice Kane French, Associate Justice Cesley Dodds).</p>
+                        <p><strong>PREAMBLE:</strong> Pursuant to Article XVI, Section 1 and Article VI, Section 3 of the Constitution of the Republic of Merovana, I, <strong>AETREYU WASHINGTON</strong>, President of the Republic of Merovana and Supreme Commander of National Defense, do hereby issue and promulgate this Sovereign Constitutional Proclamation declaring a formal state of war between the Republic of Merovana and the Clatland Empire and authorizing <strong>Operation North American Resolve</strong>.</p>
+                        <p class="font-serif italic text-state-navy font-semibold pt-2">Ratified by the Supreme Court of the Republic of Merovana (Chief Justice Porter Wall, Associate Justice Kane French, Associate Justice Crelay Dodds).</p>
                     </div>
                 </article>
             </div>
@@ -1109,11 +1489,11 @@
                         </div>
                         <div class="flex justify-between gap-2 border-t border-slate-200 pt-2.5">
                             <dt class="font-semibold text-slate-600">Seat of Government</dt>
-                            <dd class="font-semibold text-slate-900 text-right">Liberty House • District of Bazandia</dd>
+                            <dd class="font-semibold text-slate-900 text-right">Liberty House &bull; District of Bazandia</dd>
                         </div>
                         <div class="flex justify-between gap-2 border-t border-slate-200 pt-2.5">
                             <dt class="font-semibold text-slate-600">Executive Head</dt>
-                            <dd class="font-semibold text-slate-900 text-right">President Alexis R. Dejesus</dd>
+                            <dd class="font-semibold text-slate-900 text-right">President Aetreyu Washington</dd>
                         </div>
                         <div class="flex justify-between gap-2 border-t border-slate-200 pt-2.5">
                             <dt class="font-semibold text-slate-600">Constitution Re-Ratified</dt>
@@ -1135,31 +1515,31 @@
             <div class="max-w-3xl mb-12">
                 <div class="flex items-center space-x-3 mb-3">
                     <span class="h-1 w-10 bg-state-crimson"></span>
-                    <span class="text-xs font-bold uppercase tracking-[0.2em] text-state-crimson">The Executive & Branches</span>
+                    <span class="text-xs font-bold uppercase tracking-[0.2em] text-state-crimson">The Executive &amp; Branches</span>
                 </div>
                 <h2 class="font-serif text-3xl sm:text-4xl font-bold text-state-navy mb-4">
-                    Executive Leadership & Constitutional Officers
+                    Executive Leadership &amp; Constitutional Officers
                 </h2>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
                 <div class="searchable-item bg-state-stone border border-stone-200 border-t-4 border-t-state-crimson p-7">
-                    <span class="text-xs font-bold uppercase tracking-widest text-state-crimson">Head of State & Chief Executive</span>
-                    <h3 class="font-serif text-xl font-bold text-state-navy mt-2">Alexis R. Dejesus</h3>
+                    <span class="text-xs font-bold uppercase tracking-widest text-state-crimson">Head of State &amp; Chief Executive</span>
+                    <h3 class="font-serif text-xl font-bold text-state-navy mt-2">Aetreyu Washington</h3>
                     <p class="text-xs font-bold uppercase tracking-wider text-slate-500 mt-0.5 mb-3">President of the Republic of Merovana</p>
                     <p class="text-sm text-slate-700 leading-relaxed">Supreme Commander of National Defense, issuer of Presidential Decrees and Constitutional Proclamations, and chief steward of national sovereignty.</p>
                 </div>
 
                 <div class="searchable-item bg-state-stone border border-stone-200 border-t-4 border-t-state-navyMid p-7">
-                    <span class="text-xs font-bold uppercase tracking-widest text-state-navyMid">Chief Diplomat & Second-in-Command</span>
-                    <h3 class="font-serif text-xl font-bold text-state-navy mt-2">Vice President Jai</h3>
-                    <p class="text-xs font-bold uppercase tracking-wider text-slate-500 mt-0.5 mb-3">Vice President & Chief of Diplomacy</p>
+                    <span class="text-xs font-bold uppercase tracking-widest text-state-navyMid">Chief Diplomat &amp; Second-in-Command</span>
+                    <h3 class="font-serif text-xl font-bold text-state-navy mt-2">Vice President Jay</h3>
+                    <p class="text-xs font-bold uppercase tracking-wider text-slate-500 mt-0.5 mb-3">Vice President &amp; Chief of Diplomacy</p>
                     <p class="text-sm text-slate-700 leading-relaxed">Leads international diplomacy, bilateral negotiations, treaty implementation, and cabinet coordination under Article IX of the Constitution.</p>
                 </div>
 
                 <div class="searchable-item bg-state-stone border border-stone-200 border-t-4 border-t-state-gold p-7">
                     <span class="text-xs font-bold uppercase tracking-widest text-state-gold">Supreme Judicial Bench</span>
-                    <h3 class="font-serif text-xl font-bold text-state-navy mt-2">Chief Justice Porter & Bench</h3>
+                    <h3 class="font-serif text-xl font-bold text-state-navy mt-2">Chief Justice Porter &amp; Bench</h3>
                     <p class="text-xs font-bold uppercase tracking-wider text-slate-500 mt-0.5 mb-3">Supreme Court of Merovana</p>
                     <p class="text-sm text-slate-700 leading-relaxed">Exercises independent judicial review over decrees, constitutional proclamations, and regional directives alongside Associate Justices under Article VI.</p>
                 </div>
@@ -1173,10 +1553,10 @@
             <div class="max-w-3xl mb-12">
                 <div class="flex items-center space-x-3 mb-3">
                     <span class="h-1 w-10 bg-state-crimson"></span>
-                    <span class="text-xs font-bold uppercase tracking-[0.2em] text-state-crimson">Article III • Executive Administration</span>
+                    <span class="text-xs font-bold uppercase tracking-[0.2em] text-state-crimson">Article III &bull; Executive Administration</span>
                 </div>
                 <h2 class="font-serif text-3xl sm:text-4xl font-bold text-state-navy mb-4">
-                    Cabinet & Executive Departments
+                    Cabinet &amp; Executive Departments
                 </h2>
             </div>
 
@@ -1213,7 +1593,7 @@
                 </div>
                 <div class="searchable-item bg-white border border-stone-200 p-6 border-t-4 border-t-state-gold">
                     <span class="text-[11px] font-bold uppercase tracking-widest text-state-gold">Suburban Development, and Tourism</span>
-                    <h3 class="font-serif text-lg font-bold text-state-navy mt-1 mb-2">Secretary of Suburban Development & Tourism</h3>
+                    <h3 class="font-serif text-lg font-bold text-state-navy mt-1 mb-2">Secretary of Suburban Development &amp; Tourism</h3>
                     <p class="text-sm text-slate-700 leading-relaxed">Infrastructure planning, housing standards, urban development, and the promotion and management of national tourism and territories.</p>
                 </div>
                 <div class="searchable-item bg-white border border-stone-200 p-6 border-t-4 border-t-state-gold">
@@ -1241,37 +1621,37 @@
             <div class="max-w-3xl mb-12">
                 <div class="flex items-center space-x-3 mb-3">
                     <span class="h-1 w-10 bg-state-crimson"></span>
-                    <span class="text-xs font-bold uppercase tracking-[0.2em] text-state-crimson">Public Gazette & Statutory Code</span>
+                    <span class="text-xs font-bold uppercase tracking-[0.2em] text-state-crimson">Public Gazette &amp; Statutory Code</span>
                 </div>
                 <h2 class="font-serif text-3xl sm:text-4xl font-bold text-state-navy mb-4">
-                    Presidential Actions & Ratified Laws
+                    Presidential Actions &amp; Ratified Laws
                 </h2>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
                 <article class="searchable-item bg-state-stone border border-stone-200 p-7 flex flex-col justify-between">
                     <div>
-                        <span class="text-xs font-bold uppercase tracking-widest text-state-crimson">Supreme Charter • Amended & Re-Ratified Nov 24, 2026</span>
+                        <span class="text-xs font-bold uppercase tracking-widest text-state-crimson">Supreme Charter &bull; Amended &amp; Re-Ratified Nov 24, 2026</span>
                         <h3 class="font-serif text-xl font-bold text-state-navy mt-2 mb-3">Constitution of the Republic of Merovana</h3>
                         <p class="text-sm text-slate-700 leading-relaxed mb-5">
                             Establishes the separation of powers across the Executive Branch, Judicial Branch, Council of State, and House of Citizens, alongside the unalterable Bill of Rights (Article XI) and Sovereign Integrity (Article XII).
                         </p>
                     </div>
                     <a href="#constitution" class="self-start text-xs font-bold uppercase tracking-widest text-state-crimson hover:text-state-navy underline underline-offset-4">
-                        Read Full Constitutional Charter →
+                        Read Full Constitutional Charter &rarr;
                     </a>
                 </article>
 
                 <article class="searchable-item bg-state-stone border border-stone-200 p-7 flex flex-col justify-between">
                     <div>
-                        <span class="text-xs font-bold uppercase tracking-widest text-state-gold">Statutory Code • Merovanian Municipal Laws (MML)</span>
+                        <span class="text-xs font-bold uppercase tracking-widest text-state-gold">Statutory Code &bull; Merovanian Municipal Laws (MML)</span>
                         <h3 class="font-serif text-xl font-bold text-state-navy mt-2 mb-3">Merovanian Municipal Laws (Articles I–IX)</h3>
                         <p class="text-sm text-slate-700 leading-relaxed mb-5">
                             Codifies MML statutes governing citizenship, civil rights, elections, judicial and criminal law, healthcare, environment, economy, transit, security, and military defense.
                         </p>
                     </div>
                     <a href="#laws" class="self-start text-xs font-bold uppercase tracking-widest text-state-crimson hover:text-state-navy underline underline-offset-4">
-                        Browse Merovanian Municipal Laws →
+                        Browse Merovanian Municipal Laws &rarr;
                     </a>
                 </article>
             </div>
@@ -1284,7 +1664,7 @@
             <div class="bg-white border border-stone-300 border-t-4 border-t-state-crimson p-8 sm:p-12 shadow-xs">
                 <div class="text-center mb-8">
                     <span class="text-xs font-bold uppercase tracking-[0.22em] text-state-crimson">Executive Correspondence Desk</span>
-                    <h2 class="font-serif text-3xl font-bold text-state-navy mt-2">Write to the President & Administration</h2>
+                    <h2 class="font-serif text-3xl font-bold text-state-navy mt-2">Write to the President &amp; Administration</h2>
                     <p class="text-sm text-slate-600 mt-2 max-w-xl mx-auto">
                         Submit official inquiries, diplomatic correspondence, or citizen petitions directly to <span class="font-mono text-state-navy font-semibold">merovaniannation@gmail.com</span>.
                     </p>
@@ -1300,10 +1680,10 @@
                             <label for="sender-topic" class="block text-xs font-bold uppercase tracking-wider text-state-navy mb-1.5">Correspondence Category</label>
                             <select id="sender-topic" class="w-full px-3.5 py-2.5 border border-stone-300 bg-state-stone text-sm focus:outline-none focus:border-state-crimson">
                                 <option>Office of the President — General Inquiry</option>
-                                <option>Press & Statements Verification</option>
+                                <option>Press &amp; Statements Verification</option>
                                 <option>Office of the Vice President — Diplomatic Affairs</option>
-                                <option>Department of Citizen Affairs — Voter & Civic Registry</option>
-                                <option>Department of Justice & Public Safety</option>
+                                <option>Department of Citizen Affairs — Voter &amp; Civic Registry</option>
+                                <option>Department of Justice &amp; Public Safety</option>
                             </select>
                         </div>
                     </div>
@@ -1328,40 +1708,113 @@
             <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-stone-700">
                 <div>
                     <p class="font-serif text-lg font-bold text-white uppercase tracking-wider">Republic of Merovana</p>
-                    <p class="text-xs text-amber-300 uppercase tracking-widest mt-1">Liberty House • District of Bazandia</p>
+                    <p class="text-xs text-amber-300 uppercase tracking-widest mt-1">Liberty House &bull; District of Bazandia</p>
                     <p class="text-xs text-stone-400 mt-3 leading-relaxed">
-                        Official digital archive of the Executive Office, Cabinet Departments, Merovanian Municipal Laws, and Presidential Statements of the Republic of Merovana.
+                        Official digital archive of the Executive Office, Cabinet Departments, National History, Merovanian Municipal Laws, and Presidential Statements of the Republic of Merovana.
                     </p>
                 </div>
                 <div>
                     <p class="text-xs font-bold uppercase tracking-widest text-white mb-3">Quick Navigation</p>
                     <ul class="space-y-2 text-xs">
                         <li><a href="#bulletins" class="hover:text-amber-300 transition">Briefing Room</a></li>
+                        <li><a href="#history" class="hover:text-amber-300 transition">National History (1:0–2:5)</a></li>
                         <li><a href="#constitution" class="hover:text-amber-300 transition">Constitution of Merovana</a></li>
                         <li><a href="#laws" class="hover:text-amber-300 transition">Merovanian Municipal Laws (MML)</a></li>
                         <li><a href="#statements" class="hover:text-amber-300 transition">Official Statements</a></li>
                         <li><a href="#proclamations" class="hover:text-amber-300 transition">Constitutional Proclamations</a></li>
-                        <li><a href="#departments" class="hover:text-amber-300 transition">Cabinet & Executive Departments</a></li>
+                        <li><a href="#departments" class="hover:text-amber-300 transition">Cabinet &amp; Executive Departments</a></li>
                     </ul>
                 </div>
                 <div>
                     <p class="text-xs font-bold uppercase tracking-widest text-white mb-3">Official Registry</p>
                     <p class="text-xs text-stone-400 leading-relaxed">
                         Direct Correspondence: <span class="font-mono text-stone-200">merovaniannation@gmail.com</span><br>
-                        Originally Ratified: March 25th, 2026<br>
-                        Amended & Re-Ratified: November 24th, 2026<br>
-                        President: Alexis R. Dejesus
+                        Seat of Government: Liberty House, District of Bazandia<br>
+                        President: Aetreyu Washington
                     </p>
                 </div>
             </div>
             <div class="pt-6 flex flex-wrap items-center justify-between gap-4 text-xs text-stone-400">
-                <p>© 2026 Government of the Republic of Merovana. All Sovereign Rights Reserved.</p>
+                <p>&copy; 2026 Government of the Republic of Merovana. All Sovereign Rights Reserved.</p>
                 <p>Published by the Office of the Press Secretary</p>
             </div>
         </div>
     </footer>
 
     <script>
+        // Meriden, CT Live Clock, Preview Drawer, Tabs & Sync
+        const meridenClockEl = document.getElementById('meriden-live-clock');
+        const meridenDrawerClockEl = document.getElementById('meriden-drawer-clock');
+        const meridenSyncStatusEl = document.getElementById('meriden-sync-status');
+        const meridenToggleBtn = document.getElementById('meriden-preview-toggle');
+        const meridenDrawer = document.getElementById('meriden-live-drawer');
+        const meridenRefreshBtn = document.getElementById('meriden-refresh-btn');
+        const meridenTabBtns = document.querySelectorAll('.meriden-tab-btn');
+        const meridenTabPanels = document.querySelectorAll('.meriden-tab-panel');
+
+        function updateMeridenClock() {
+            const now = new Date();
+            const dayPart = new Intl.DateTimeFormat('en-US', {
+                timeZone: 'America/New_York',
+                weekday: 'short',
+                month: 'short',
+                day: 'numeric'
+            }).format(now);
+            const timePart = new Intl.DateTimeFormat('en-US', {
+                timeZone: 'America/New_York',
+                hour: 'numeric',
+                minute: '2-digit',
+                second: '2-digit',
+                hour12: true,
+                timeZoneName: 'short'
+            }).format(now);
+            const shortTime = new Intl.DateTimeFormat('en-US', {
+                timeZone: 'America/New_York',
+                hour: 'numeric',
+                minute: '2-digit',
+                hour12: true,
+                timeZoneName: 'short'
+            }).format(now);
+
+            if (meridenClockEl) meridenClockEl.textContent = `${dayPart} • ${shortTime}`;
+            if (meridenDrawerClockEl) meridenDrawerClockEl.textContent = timePart;
+            if (meridenSyncStatusEl) meridenSyncStatusEl.textContent = `Synced: ${dayPart}, ${now.getFullYear()} • ${timePart}`;
+        }
+
+        updateMeridenClock();
+        setInterval(updateMeridenClock, 1000);
+
+        if (meridenToggleBtn && meridenDrawer) {
+            meridenToggleBtn.addEventListener('click', () => {
+                const isHidden = meridenDrawer.classList.toggle('hidden');
+                meridenToggleBtn.setAttribute('aria-expanded', String(!isHidden));
+                meridenToggleBtn.textContent = isHidden ? 'Expand Live Feed' : 'Hide Live Feed';
+            });
+        }
+
+        if (meridenRefreshBtn) {
+            meridenRefreshBtn.addEventListener('click', () => {
+                updateMeridenClock();
+                meridenRefreshBtn.textContent = 'Synced';
+                setTimeout(() => { meridenRefreshBtn.textContent = 'Sync'; }, 1200);
+            });
+        }
+
+        meridenTabBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const targetTab = btn.getAttribute('data-meriden-tab');
+                meridenTabBtns.forEach(b => {
+                    b.classList.remove('bg-state-crimson', 'text-white');
+                    b.classList.add('bg-white', 'text-state-navy', 'border', 'border-stone-300');
+                });
+                btn.classList.add('bg-state-crimson', 'text-white');
+                btn.classList.remove('bg-white', 'text-state-navy', 'border', 'border-stone-300');
+                meridenTabPanels.forEach(panel => {
+                    panel.classList.toggle('hidden', panel.getAttribute('data-meriden-panel') !== targetTab);
+                });
+            });
+        });
+
         // Verification Drawer Toggle
         const verifyBtn = document.getElementById('gov-verify-btn');
         const verifyPanel = document.getElementById('gov-verify-panel');
@@ -1399,6 +1852,25 @@
                 });
             });
         }
+
+        // History Era Filtering
+        const histFilterBtns = document.querySelectorAll('.hist-filter-btn');
+        const histChapterCards = document.querySelectorAll('.hist-chapter-card');
+        histFilterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const filter = btn.getAttribute('data-hist-filter');
+                histFilterBtns.forEach(b => {
+                    b.classList.remove('bg-state-crimson', 'text-white');
+                    b.classList.add('bg-white', 'text-state-navy', 'border', 'border-stone-300');
+                });
+                btn.classList.add('bg-state-crimson', 'text-white');
+                btn.classList.remove('bg-white', 'text-state-navy', 'border', 'border-stone-300');
+                histChapterCards.forEach(card => {
+                    const era = card.getAttribute('data-hist-era');
+                    card.style.display = (filter === 'all' || era === filter) ? '' : 'none';
+                });
+            });
+        });
 
         // MML Article Filtering
         const mmlFilterBtns = document.querySelectorAll('.mml-filter-btn');
@@ -1480,7 +1952,7 @@
                 const message = document.getElementById('sender-message').value;
                 const subject = encodeURIComponent(`[Merovana Portal] ${topic} — From ${name}`);
                 const body = encodeURIComponent(`From: ${name}\nDepartment/Topic: ${topic}\n\n${message}`);
-                window.location.href = `mailto:merovaniannation@gmail.com?subject=subject&body={body}`;
+                window.location.href = `mailto:merovaniannation@gmail.com?subject=${subject}&body=${body}`;
             });
         }
     </script>
