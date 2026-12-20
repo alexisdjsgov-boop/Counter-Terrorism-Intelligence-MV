@@ -102,6 +102,8 @@
                     <span class="text-stone-300">&bull;</span>
                     <a href="#laws" class="hover:text-state-crimson transition">Municipal Laws (MML)</a>
                     <span class="text-stone-300">&bull;</span>
+                    <a href="#secretaries" class="hover:text-state-crimson transition">Secretaries</a>
+                    <span class="text-stone-300">&bull;</span>
                     <a href="#departments" class="hover:text-state-crimson transition">The Cabinet</a>
                     <span class="text-stone-300">&bull;</span>
                     <a href="#citizen-portal" class="hover:text-state-crimson transition">Write to the President</a>
@@ -154,28 +156,31 @@
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="flex items-center justify-center">
                     <nav class="hidden md:flex items-center space-x-1 lg:space-x-2" aria-label="Primary Government Navigation">
-                        <a href="#about-merovana" class="px-3.5 lg:px-4 py-3.5 text-xs font-bold uppercase tracking-[0.15em] text-state-crimson border-b-2 border-state-crimson hover:bg-state-stone transition">
+                        <a href="#about-merovana" class="px-3 lg:px-3.5 py-3.5 text-xs font-bold uppercase tracking-[0.15em] text-state-crimson border-b-2 border-state-crimson hover:bg-state-stone transition">
                             The Administration
                         </a>
-                        <a href="#history" class="px-3.5 lg:px-4 py-3.5 text-xs font-bold uppercase tracking-[0.15em] text-state-navy border-b-2 border-transparent hover:text-state-crimson hover:border-state-crimson hover:bg-state-stone transition">
+                        <a href="#history" class="px-3 lg:px-3.5 py-3.5 text-xs font-bold uppercase tracking-[0.15em] text-state-navy border-b-2 border-transparent hover:text-state-crimson hover:border-state-crimson hover:bg-state-stone transition">
                             History
                         </a>
-                        <a href="#constitution" class="px-3.5 lg:px-4 py-3.5 text-xs font-bold uppercase tracking-[0.15em] text-state-navy border-b-2 border-transparent hover:text-state-crimson hover:border-state-crimson hover:bg-state-stone transition">
+                        <a href="#constitution" class="px-3 lg:px-3.5 py-3.5 text-xs font-bold uppercase tracking-[0.15em] text-state-navy border-b-2 border-transparent hover:text-state-crimson hover:border-state-crimson hover:bg-state-stone transition">
                             Constitution
                         </a>
-                        <a href="#laws" class="px-3.5 lg:px-4 py-3.5 text-xs font-bold uppercase tracking-[0.15em] text-state-navy border-b-2 border-transparent hover:text-state-crimson hover:border-state-crimson hover:bg-state-stone transition">
+                        <a href="#laws" class="px-3 lg:px-3.5 py-3.5 text-xs font-bold uppercase tracking-[0.15em] text-state-navy border-b-2 border-transparent hover:text-state-crimson hover:border-state-crimson hover:bg-state-stone transition">
                             Laws (MML)
                         </a>
-                        <a href="#statements" class="px-3.5 lg:px-4 py-3.5 text-xs font-bold uppercase tracking-[0.15em] text-state-navy border-b-2 border-transparent hover:text-state-crimson hover:border-state-crimson hover:bg-state-stone transition">
+                        <a href="#statements" class="px-3 lg:px-3.5 py-3.5 text-xs font-bold uppercase tracking-[0.15em] text-state-navy border-b-2 border-transparent hover:text-state-crimson hover:border-state-crimson hover:bg-state-stone transition">
                             Statements
                         </a>
-                        <a href="#proclamations" class="px-3.5 lg:px-4 py-3.5 text-xs font-bold uppercase tracking-[0.15em] text-state-navy border-b-2 border-transparent hover:text-state-crimson hover:border-state-crimson hover:bg-state-stone transition">
+                        <a href="#proclamations" class="px-3 lg:px-3.5 py-3.5 text-xs font-bold uppercase tracking-[0.15em] text-state-navy border-b-2 border-transparent hover:text-state-crimson hover:border-state-crimson hover:bg-state-stone transition">
                             Proclamations
                         </a>
-                        <a href="#departments" class="px-3.5 lg:px-4 py-3.5 text-xs font-bold uppercase tracking-[0.15em] text-state-navy border-b-2 border-transparent hover:text-state-crimson hover:border-state-crimson hover:bg-state-stone transition">
+                        <a href="#secretaries" class="px-3 lg:px-3.5 py-3.5 text-xs font-bold uppercase tracking-[0.15em] text-state-navy border-b-2 border-transparent hover:text-state-crimson hover:border-state-crimson hover:bg-state-stone transition">
+                            Secretaries
+                        </a>
+                        <a href="#departments" class="px-3 lg:px-3.5 py-3.5 text-xs font-bold uppercase tracking-[0.15em] text-state-navy border-b-2 border-transparent hover:text-state-crimson hover:border-state-crimson hover:bg-state-stone transition">
                             Cabinet &amp; Ministries
                         </a>
-                        <a href="#citizen-portal" class="px-3.5 lg:px-4 py-3.5 text-xs font-bold uppercase tracking-[0.15em] text-state-navy border-b-2 border-transparent hover:text-state-crimson hover:border-state-crimson hover:bg-state-stone transition">
+                        <a href="#citizen-portal" class="px-3 lg:px-3.5 py-3.5 text-xs font-bold uppercase tracking-[0.15em] text-state-navy border-b-2 border-transparent hover:text-state-crimson hover:border-state-crimson hover:bg-state-stone transition">
                             Get Involved
                         </a>
                     </nav>
@@ -296,6 +301,7 @@
                 <a href="#laws" class="mobile-link block px-3 py-2.5 text-xs font-bold uppercase tracking-widest text-state-navy hover:text-state-crimson hover:bg-white">Merovanian Municipal Laws (MML)</a>
                 <a href="#statements" class="mobile-link block px-3 py-2.5 text-xs font-bold uppercase tracking-widest text-state-navy hover:text-state-crimson hover:bg-white">Official Statements</a>
                 <a href="#proclamations" class="mobile-link block px-3 py-2.5 text-xs font-bold uppercase tracking-widest text-state-navy hover:text-state-crimson hover:bg-white">Constitutional Proclamations</a>
+                <a href="#secretaries" class="mobile-link block px-3 py-2.5 text-xs font-bold uppercase tracking-widest text-state-navy hover:text-state-crimson hover:bg-white">Secretaries</a>
                 <a href="#departments" class="mobile-link block px-3 py-2.5 text-xs font-bold uppercase tracking-widest text-state-navy hover:text-state-crimson hover:bg-white">Cabinet &amp; Ministries</a>
                 <a href="#citizen-portal" class="mobile-link block px-3 py-2.5 text-xs font-bold uppercase tracking-widest text-state-navy hover:text-state-crimson hover:bg-white">Get Involved</a>
             </div>
@@ -1253,7 +1259,7 @@
             <div class="flex flex-wrap items-center justify-between gap-4 pb-6 mb-10 border-b border-stone-200">
                 <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Filter Presidential Statements">
                     <button type="button" data-stmt-filter="all" class="stmt-filter-btn px-4 py-2 text-xs font-bold uppercase tracking-wider bg-state-crimson text-white transition">
-                        All Statements (9)
+                        All Statements (15)
                     </button>
                     <button type="button" data-stmt-filter="security" class="stmt-filter-btn px-4 py-2 text-xs font-bold uppercase tracking-wider bg-state-stone text-state-navy border border-stone-300 hover:border-state-crimson transition">
                         National Security &amp; Defense
@@ -1271,6 +1277,25 @@
             </div>
 
             <div class="space-y-10" id="statements-list">
+                <article id="stmt-clatland-marcus-dec13" data-stmt-category="foreign" class="statement-card searchable-item bg-state-stone/60 border border-stone-200 p-6 sm:p-10 shadow-2xs">
+                    <div class="flex flex-wrap items-center gap-2 mb-2">
+                        <span class="px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-widest bg-state-crimson text-white">Executive Statement</span>
+                        <span class="text-xs font-bold uppercase tracking-wider text-slate-600">December 13th, 2026</span>
+                    </div>
+                    <h3 class="font-serif text-xl sm:text-2xl font-bold text-state-navy uppercase tracking-wide leading-snug mb-4">
+                        RESPONSE TO THE LEADER OF CLATLAND (MARCUS) &amp; SOVEREIGNTY RECORD
+                    </h3>
+                    <div class="space-y-3.5 text-sm sm:text-base text-slate-800 leading-relaxed">
+                        <p>Hello people—President of Merovana here. It has been brought to my attention that the Leader of Clatland, Marcus, has made another statement regarding our micronation.</p>
+                        <p>First, I’d like to address the claim that we tear communities apart by turning them into “colonies” without rights. We are not imperialist like Clatland; in fact, we have never been truly imperialist. We have always given our territories the right to secede, establish their own government, and form their own militia, reaching a level of freedom the Clatlandian government cannot match. Unlike them, we have actually stood up for our micronation’s mainland and the safety around it in front of the City Council—something Clatland hasn't done in a room of real government officials.</p>
+                        <p>Second, Clatland claims to support free sovereignty across North American micronations, yet its actions say otherwise. If Marcus wants democracy in this community as much as he claims, he should free his territories and admit that Pleasant Hill, Missouri, isn’t his—especially with our General of Armies stationed near the community.</p>
+                        <p>A message to Marcus, Leader of Clatland: If you want to claim I’m not doing well, look at the facts. Two of your allies turned against you to join our side, and you keep putting out statements to defend yourself from last month’s allegations—which doesn’t change the fact that you spread CSAM material and are being investigated by authorities. When you’re held accountable for your crimes, that’s when we’ll truly have the last laugh. Until then, we continue the fight.</p>
+                        <p>And if you want to attack us after our diplomacy, look at how Clatland actually handles it: rushed treaties, violence, and harassment. When we tried to help a micronation that didn’t want to be under Clatland’s rule, you resorted to bullying and inciting violence to pull it back in.</p>
+                        <p>The leader of Clatland is also neurologically challenged, which may explain his behavior and his responses to these situations. For these reasons, Marcus should resign and never seek micronational office again. He leads with serious flaws, and we’re working to dismantle that impact before it spreads any further.</p>
+                    </div>
+                    <p class="mt-5 font-serif italic text-base sm:text-lg text-state-navy font-semibold">President Aetreyu Washington</p>
+                </article>
+
                 <article id="stmt-school-officials" data-stmt-category="domestic" class="statement-card searchable-item bg-state-stone/60 border border-stone-200 p-6 sm:p-10 shadow-2xs">
                     <div class="flex flex-wrap items-center gap-2 mb-2">
                         <span class="px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-widest bg-state-navyMid text-white">Executive Statement</span>
@@ -1289,6 +1314,38 @@
                         <p>I'll also keep on continuing to protect our children, allies, friends, myself, and the disadvantaged. My focus is right back where it belongs: on my education, my responsibilities, and moving forward.</p>
                     </div>
                     <p class="mt-5 font-serif italic text-base sm:text-lg text-state-navy font-semibold">President Aetreyu Washington</p>
+                </article>
+
+                <!-- Instant Statement: November 11, 2026 -->
+                <article id="stmt-veterans-day-nov11" data-stmt-category="domestic" class="statement-card searchable-item bg-state-stone/60 border border-stone-200 p-6 sm:p-10 shadow-2xs">
+                    <div class="flex flex-wrap items-center gap-2 mb-2">
+                        <span class="px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-widest bg-state-navyMid text-white">For Immediate Release &bull; Instant Statement</span>
+                        <span class="text-xs font-bold uppercase tracking-wider text-slate-600">November 11, 2026</span>
+                    </div>
+                    <h3 class="font-serif text-xl sm:text-2xl font-bold text-state-navy uppercase tracking-wide leading-snug mb-4">
+                        INSTANT STATEMENT FROM THE OFFICE OF THE PRESIDENT
+                    </h3>
+                    <div class="space-y-3.5 text-sm sm:text-base text-slate-800 leading-relaxed">
+                        <p>To the Merovanian and American People, today is another day. But not just another day, as today is Veterans Day. From the Revolutionary War, War of 1812, WW1, WW2, War of Terror, all away up to now, The War of Iran. We ought to give every single soldier our deepest gratitude for not only serving its nation with unwavering commitment, but also its people. Today, I'll be drafting legislation establishing U.S Veterans Day as a Federal Holiday for Merovana. That's all I have for you all, have a good day off today people.</p>
+                    </div>
+                    <p class="mt-5 font-serif italic text-base sm:text-lg text-state-navy font-semibold">President Alexis R. Dejesus</p>
+                    <p class="mt-1 text-xs italic text-slate-500">(Retrieved and translated from the Merovanian Community Discord Server)</p>
+                </article>
+
+                <!-- Instant Statement: November 8, 2026 -->
+                <article id="stmt-meriden-ice-nov08" data-stmt-category="security" class="statement-card searchable-item bg-state-stone/60 border border-stone-200 p-6 sm:p-10 shadow-2xs">
+                    <div class="flex flex-wrap items-center gap-2 mb-2">
+                        <span class="px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-widest bg-state-crimson text-white">For Immediate Release &bull; Instant Statement</span>
+                        <span class="text-xs font-bold uppercase tracking-wider text-slate-600">November 8, 2026</span>
+                    </div>
+                    <h3 class="font-serif text-xl sm:text-2xl font-bold text-state-navy uppercase tracking-wide leading-snug mb-4">
+                        INSTANT STATEMENT FROM THE OFFICE OF THE PRESIDENT
+                    </h3>
+                    <div class="space-y-3.5 text-sm sm:text-base text-slate-800 leading-relaxed">
+                        <p><strong>MERIDEN, CT —</strong> The Executive Office is actively monitoring reports regarding an incident involving U.S. Immigration and Customs Enforcement (ICE) suspected to have occurred within the area of where Merovana resides in, four days ago. The administration is conducting a thorough review of the facts surrounding this matter. A comprehensive official statement will be delivered tomorrow outlining the findings and the administration's official response.</p>
+                    </div>
+                    <p class="mt-5 font-serif italic text-base sm:text-lg text-state-navy font-semibold">President Alexis R. Dejesus</p>
+                    <p class="mt-1 text-xs italic text-slate-500">(Retrieved and translated from the Merovanian Community Discord Server)</p>
                 </article>
 
                 <article id="stmt-north-american-resolve" data-stmt-category="security" class="statement-card searchable-item bg-state-stone/60 border border-stone-200 p-6 sm:p-10 shadow-2xs">
@@ -1322,6 +1379,38 @@
                         <p>In alignment with Merovanian Municipal Law and the Residents of America and Australia Act (R.O.A.A.A.), STRU will maintain strict inter-agency coordination protocols with local host-nation authorities during multi-agency emergency operations, missing persons investigations, and immediate life-safety calls. By maintaining complete compliance with R.O.A.A.A., STRU's operational reach will remain strictly focused on registered Merovanian citizens, state assets, and designated sovereign properties, guaranteeing zero legal overreach while ensuring peak tactical preparedness. Through these decisive structural measures, the Republic of Merovana converts solemn reflection into concrete, lasting security for our sovereign nation.</p>
                     </div>
                     <p class="mt-5 font-serif italic text-base sm:text-lg text-state-navy font-semibold">President Aetreyu Washington</p>
+                </article>
+
+                <!-- Instant Statement: October 16, 2026 -->
+                <article id="stmt-silver-rail-oct16" data-stmt-category="security" class="statement-card searchable-item bg-state-stone/60 border border-stone-200 p-6 sm:p-10 shadow-2xs">
+                    <div class="flex flex-wrap items-center gap-2 mb-2">
+                        <span class="px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-widest bg-state-crimson text-white">For Immediate Release &bull; Instant Statement</span>
+                        <span class="text-xs font-bold uppercase tracking-wider text-slate-600">October 16, 2026</span>
+                    </div>
+                    <h3 class="font-serif text-xl sm:text-2xl font-bold text-state-navy uppercase tracking-wide leading-snug mb-4">
+                        INSTANT STATEMENT FROM THE OFFICE OF THE PRESIDENT
+                    </h3>
+                    <div class="space-y-3.5 text-sm sm:text-base text-slate-800 leading-relaxed">
+                        <p>Hello everyone. Despite today being my birthday, <strong>I want to take a moment to honor the families whom lost their loved ones during yesterday's school shooting in Silver Rail Elementary School, Bend, Oregon.</strong> Too often, our nation (America) gets made fun of for the stereotype of school shootings. I find it disgusting, and I condemn each and every single part of it. Later on, ill make a longer statement about this, provide more information regarding the situation, and how we will move forward regarding this tragedy.</p>
+                    </div>
+                    <p class="mt-5 font-serif italic text-base sm:text-lg text-state-navy font-semibold">President Alexis R. Dejesus</p>
+                    <p class="mt-1 text-xs italic text-slate-500">(Retrieved and translated from the Merovanian Community Discord Server)</p>
+                </article>
+
+                <!-- Instant Statement: October 7, 2026 -->
+                <article id="stmt-mayor-ymca-oct07" data-stmt-category="domestic" class="statement-card searchable-item bg-state-stone/60 border border-stone-200 p-6 sm:p-10 shadow-2xs">
+                    <div class="flex flex-wrap items-center gap-2 mb-2">
+                        <span class="px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-widest bg-state-navyMid text-white">For Immediate Release &bull; Instant Statement</span>
+                        <span class="text-xs font-bold uppercase tracking-wider text-slate-600">October 7, 2026</span>
+                    </div>
+                    <h3 class="font-serif text-xl sm:text-2xl font-bold text-state-navy uppercase tracking-wide leading-snug mb-4">
+                        INSTANT STATEMENT FROM THE OFFICE OF THE PRESIDENT
+                    </h3>
+                    <div class="space-y-3.5 text-sm sm:text-base text-slate-800 leading-relaxed">
+                        <p>I've been given the opportunity to work with my city's mayor. In 2027, I'll also have the opportunity to do YMCA Mock Government. Obviously, on days when I'm super busy, Vice President Jay will take charge. I will be giving the Vice President a list of people whom I think, personally, will serve as a great Acting VP whenever Jay takes the presidency temporarily. This does not mean I will discontinue Merovana, as we've come too far to stop now.</p>
+                    </div>
+                    <p class="mt-5 font-serif italic text-base sm:text-lg text-state-navy font-semibold">President Alexis R. Dejesus</p>
+                    <p class="mt-1 text-xs italic text-slate-500">(Retrieved and translated from the Merovanian Community Discord Server)</p>
                 </article>
 
                 <article id="stmt-tribal-reservations" data-stmt-category="domestic" class="statement-card searchable-item bg-state-stone/60 border border-stone-200 p-6 sm:p-10 shadow-2xs">
@@ -1421,6 +1510,24 @@
                     </div>
                     <p class="mt-4 text-xs font-bold uppercase tracking-wider text-state-crimson underline">Merovanian Presidential Elections 2025 Voting Records</p>
                     <p class="mt-3 font-serif italic text-base sm:text-lg text-state-navy font-semibold">President Aetreyu Washington</p>
+                </article>
+
+                <!-- Presidential Article: Truth. Background. Analysis. (AI & ADHD) -->
+                <article id="stmt-article-ai-adhd" data-stmt-category="domestic" class="statement-card searchable-item bg-state-stone/60 border border-stone-200 border-l-4 border-l-state-gold p-6 sm:p-10 shadow-2xs">
+                    <div class="flex flex-wrap items-center gap-2 mb-2">
+                        <span class="px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-widest bg-state-gold text-white">Presidential Article</span>
+                        <span class="text-xs font-bold uppercase tracking-wider text-slate-600">Articles Written by the President of Merovana</span>
+                    </div>
+                    <h3 class="font-serif text-xl sm:text-2xl font-bold text-state-navy uppercase tracking-wide leading-snug mb-2">
+                        TRUTH. BACKGROUND. ANALYSIS.
+                    </h3>
+                    <p class="text-xs sm:text-sm italic text-slate-600 mb-5">
+                        The purpose of this section is to give the Merovanian people a broader perspective on my thought process, and to explain the reasoning behind decisions that may be perceived negatively.
+                    </p>
+                    <div class="space-y-3.5 text-sm sm:text-base text-slate-800 leading-relaxed">
+                        <p>For a while, many criticize my use of Artificial Intelligence for our great nation. It was a couple of months back when I made legislation limiting the President's Office (alongside Congress and other Offices') use of it. It established that only man or woman, not a robot nor artificial intelligence, can serve ANY governmental office. Also, this bill made it to where every signature that's used to sign a bill must be the President's signature or it is void. Logos are created by humans, history is told by humans, flags are designed by humans, and so on. I find it an exaggeration whenever another micronational leader points out that I "use AI to make everything for my country." If this was so today, I would not be in Office as of now. A majority of my AI use is just fixing up my horrendous spelling and grammar errors. It's not that I feel lazy, nor just tell an online bot to make a statement for me regarding an issue, it's that as President, I am expected to act professionally. I'd rather be accused of using AI 100 times over than leave my writing to the people now, and generations, to be embarrassed by it. I don't need to be looked up to for my spelling, I need to be looked up to for my efforts. I also do not need to be looked up to as a leader who cannot read properly. That is what matters to me the most. Whenever I do ask the AI to just fix up spelling, it completely changes up the words, so I just go for it. I really only ever wanted to fix my spelling, I didn't care about my vocabulary. This whole thing truly sounds like a confession, exposing myself, but in reality people deserve to know their leader and their intent. If I'm being honest, I find it disappointing every day. I really do look forward to educating myself more to being able to form together coherent paragraphs, without having to pause, stutter, or ask the AI to dumb it down for me. But it just so happens that I have Attention-deficit/hyperactivity disorder (ADHD), never been known to the public before, but now you all know. "How does ADHD correlate with using AI?" you might be wondering. A lot, at least for me. According to multiple studies, it's been found that ADHD can significantly affect a person's ability to read, primarily by impairing reading comprehension, sustained focus, and processing speed rather than their ability to recognize individual words. While ADHD is not a learning disability itself, its impact on executive functioning makes longer, like dense, complex texts much harder to navigate. So if you run any writing of mine, regardless if it's a bill, statement, or letter, it's most likely been proofread by AI. Even during micronational meetings and outside of micronations, even talking to myself, I start to lose focus. While I am a very open-minded person, the patterns have led me into believing that it can be my ADHD kicking in. Ironically, despite all the use of AI, the people who criticize us for such an assistive tool, rather than a general decision maker, are the same people leading a nation less advanced than Merovana. It's true.</p>
+                    </div>
+                    <p class="mt-5 font-serif italic text-base sm:text-lg text-state-navy font-semibold">President Alexis R. Dejesus</p>
                 </article>
             </div>
         </div>
@@ -1547,6 +1654,88 @@
         </div>
     </section>
 
+    <!-- SECRETARIES & CABINET ROSTER -->
+    <section id="secretaries" class="py-16 sm:py-20 bg-white border-b border-stone-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 mb-10 border-b border-stone-200">
+                <div>
+                    <div class="flex items-center space-x-3 mb-2">
+                        <span class="h-1 w-10 bg-state-crimson"></span>
+                        <span class="text-xs font-bold uppercase tracking-[0.2em] text-state-crimson">Executive Roster</span>
+                    </div>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-state-navy">
+                        Secretaries of the Republic
+                    </h2>
+                    <p class="text-sm text-slate-600 mt-2">
+                        Appointed and acting department heads serving the Executive Office at Liberty House.
+                    </p>
+                </div>
+                <span class="text-xs font-bold uppercase tracking-widest text-state-gold">
+                    3 Active Listings
+                </span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <article class="searchable-item bg-state-stone border border-stone-200 border-t-4 border-t-state-navyMid p-7 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="text-[11px] font-bold uppercase tracking-widest text-state-navyMid">Secretary</span>
+                            <span class="px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-widest bg-blue-900 text-white">Democrat</span>
+                        </div>
+                        <h3 class="font-serif text-2xl font-bold text-state-navy">McKinley</h3>
+                        <p class="text-xs font-bold uppercase tracking-wider text-slate-600 mt-1 mb-4">
+                            Secretary of Education
+                        </p>
+                        <p class="text-sm text-slate-700 leading-relaxed">
+                            Leads civic instruction, academic standards, youth leadership initiatives, and historical preservation across the Republic.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-3 border-t border-stone-200 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                        Department of Education
+                    </div>
+                </article>
+
+                <article class="searchable-item bg-state-stone border border-stone-200 border-t-4 border-t-state-gold p-7 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="text-[11px] font-bold uppercase tracking-widest text-state-gold">Acting Secretary</span>
+                            <span class="px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-widest bg-blue-900 text-white">Democrat</span>
+                        </div>
+                        <h3 class="font-serif text-2xl font-bold text-state-navy">Eric</h3>
+                        <p class="text-xs font-bold uppercase tracking-wider text-slate-600 mt-1 mb-4">
+                            Acting Secretary of Finance &amp; Investment
+                        </p>
+                        <p class="text-sm text-slate-700 leading-relaxed">
+                            Oversees treasury operations, fiscal strategy, investment coordination, and budgetary execution in an acting capacity.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-3 border-t border-stone-200 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                        Finance &amp; Investment Portfolio
+                    </div>
+                </article>
+
+                <article class="searchable-item bg-state-stone border border-stone-200 border-t-4 border-t-state-crimson p-7 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="text-[11px] font-bold uppercase tracking-widest text-state-crimson">Secretary</span>
+                            <span class="px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-widest bg-state-navy text-amber-300">Independent</span>
+                        </div>
+                        <h3 class="font-serif text-2xl font-bold text-state-navy">Wolfenstein</h3>
+                        <p class="text-xs font-bold uppercase tracking-wider text-slate-600 mt-1 mb-4">
+                            Secretary of National Security
+                        </p>
+                        <p class="text-sm text-slate-700 leading-relaxed">
+                            Directs border integrity, threat response, customs coordination, and public safety advisories under executive command.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-3 border-t border-stone-200 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                        Department of National Security
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
     <!-- 6. Cabinet & Executive Departments (All 10 Article III Departments) -->
     <section id="departments" class="py-16 sm:py-20 bg-state-stone border-b border-slate-200">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -1573,17 +1762,17 @@
                 </div>
                 <div class="searchable-item bg-white border border-stone-200 p-6 border-t-4 border-t-state-gold">
                     <span class="text-[11px] font-bold uppercase tracking-widest text-state-gold">Department of Finance</span>
-                    <h3 class="font-serif text-lg font-bold text-state-navy mt-1 mb-2">Secretary of Finance</h3>
+                    <h3 class="font-serif text-lg font-bold text-state-navy mt-1 mb-2">Acting Sec. Eric (Democrat)</h3>
                     <p class="text-sm text-slate-700 leading-relaxed">Managing the national treasury, economic strategy, tax/fee policies, and budgetary allocations.</p>
                 </div>
                 <div class="searchable-item bg-white border border-stone-200 p-6 border-t-4 border-t-state-navyMid">
                     <span class="text-[11px] font-bold uppercase tracking-widest text-state-navyMid">Department of National Security</span>
-                    <h3 class="font-serif text-lg font-bold text-state-navy mt-1 mb-2">Secretary of National Security</h3>
+                    <h3 class="font-serif text-lg font-bold text-state-navy mt-1 mb-2">Sec. Wolfenstein (Independent)</h3>
                     <p class="text-sm text-slate-700 leading-relaxed">Under the direct operational command of the President for border integrity, territorial defense, customs enforcement, public safety, and domestic disaster response.</p>
                 </div>
                 <div class="searchable-item bg-white border border-stone-200 p-6 border-t-4 border-t-state-navyMid">
                     <span class="text-[11px] font-bold uppercase tracking-widest text-state-navyMid">Department of Education</span>
-                    <h3 class="font-serif text-lg font-bold text-state-navy mt-1 mb-2">Secretary of Education</h3>
+                    <h3 class="font-serif text-lg font-bold text-state-navy mt-1 mb-2">Sec. McKinley (Democrat)</h3>
                     <p class="text-sm text-slate-700 leading-relaxed">Civic instruction, youth leadership, academic standards, historical preservation, and public educational programs.</p>
                 </div>
                 <div class="searchable-item bg-white border border-stone-200 p-6 border-t-4 border-t-state-navyMid">
@@ -1722,6 +1911,7 @@
                         <li><a href="#laws" class="hover:text-amber-300 transition">Merovanian Municipal Laws (MML)</a></li>
                         <li><a href="#statements" class="hover:text-amber-300 transition">Official Statements</a></li>
                         <li><a href="#proclamations" class="hover:text-amber-300 transition">Constitutional Proclamations</a></li>
+                        <li><a href="#secretaries" class="hover:text-amber-300 transition">Secretaries of the Republic</a></li>
                         <li><a href="#departments" class="hover:text-amber-300 transition">Cabinet &amp; Executive Departments</a></li>
                     </ul>
                 </div>
