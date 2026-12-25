@@ -1,2150 +1,5477 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Republic of Merovana | Official National Government Portal</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Libre Baskerville / Merriweather & Source Sans 3 -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Merriweather:wght@400;700;900&family=Source+Sans+3:ital,wght@0,300;0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
-    <!-- Tailwind Theme Configuration mirroring official sovereign civic palette -->
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        state: {
-                            navy: '#1F1414',
-                            navyMid: '#7F1D1D',
-                            navyLight: '#991B1B',
-                            crimson: '#B91C1C',
-                            crimsonBright: '#DC2626',
-                            gold: '#9A6B26',
-                            goldLight: '#C59B27',
-                            stone: '#FAF8F5',
-                            stoneDark: '#F2EFE9',
-                            ink: '#1A1A1A',
-                        }
-                    },
-                    fontFamily: {
-                        sans: ['"Source Sans 3"', 'system-ui', '-apple-system', 'sans-serif'],
-                        serif: ['"Libre Baskerville"', 'Merriweather', 'Georgia', 'serif'],
-                    }
-                }
+    <title>MCIA // Personnel Portal &amp; Operations Console</title>
+    <style>
+        /* =====================================================================
+           1. RESET & DESIGN TOKENS (SELF-CONTAINED NATIVE CSS)
+           ===================================================================== */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --bg-canvas: #090d16;
+            --bg-surface: #0f172a;
+            --bg-subtle: #1e293b;
+            --bg-navy: #060a12;
+            --border-light: #1e293b;
+            --border-mid: #334155;
+            --text-primary: #f8fafc;
+            --text-secondary: #cbd5e1;
+            --text-muted: #94a3b8;
+            --accent-blue: #0ea5e9;
+            --accent-blue-bright: #38bdf8;
+            --accent-blue-hover: #0284c7;
+            --accent-blue-soft: rgba(14, 165, 233, 0.14);
+            --status-green: #10b981;
+            --status-green-bg: rgba(16, 185, 129, 0.14);
+            --status-green-border: rgba(16, 185, 129, 0.35);
+            --status-amber: #f59e0b;
+            --status-amber-bg: rgba(245, 158, 11, 0.14);
+            --status-amber-border: rgba(245, 158, 11, 0.35);
+            --status-red: #ef4444;
+            --status-red-bg: rgba(239, 68, 68, 0.14);
+            --status-red-border: rgba(239, 68, 68, 0.35);
+            --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+            --radius-sm: 6px;
+            --radius-md: 8px;
+            --radius-lg: 12px;
+            --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+            --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.38);
+            --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.5);
+            --signin-grad-top: #0b1120;
+            --signin-grad-bot: #060a12;
+            --globe-stage-bg: radial-gradient(circle at 30% 25%, #172554 0%, #090d16 70%, #020617 100%);
+        }
+
+        html[data-theme="light"] {
+            --bg-canvas: #f8fafc;
+            --bg-surface: #ffffff;
+            --bg-subtle: #f1f5f9;
+            --bg-navy: #0f172a;
+            --border-light: #e2e8f0;
+            --border-mid: #cbd5e1;
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --text-muted: #64748b;
+            --accent-blue: #1e3a8a;
+            --accent-blue-bright: #2563eb;
+            --accent-blue-hover: #1d4ed8;
+            --accent-blue-soft: #eff6ff;
+            --status-green: #059669;
+            --status-green-bg: #ecfdf5;
+            --status-green-border: #a7f3d0;
+            --status-amber: #b45309;
+            --status-amber-bg: #fffbeb;
+            --status-amber-border: #fde68a;
+            --status-red: #dc2626;
+            --status-red-bg: #fef2f2;
+            --status-red-border: #fecaca;
+            --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+            --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+            --shadow-lg: 0 12px 32px rgba(15, 23, 42, 0.14);
+            --signin-grad-top: #f1f5f9;
+            --signin-grad-bot: #f8fafc;
+            --globe-stage-bg: radial-gradient(circle at 30% 25%, #dbeafe 0%, #93c5fd 65%, #3b82f6 100%);
+        }
+
+        html.compact-mode .card {
+            padding: 16px;
+            margin-bottom: 16px;
+        }
+
+        html.compact-mode .report-item {
+            padding: 14px;
+            margin-bottom: 12px;
+        }
+
+        html, body {
+            min-height: 100%;
+            background-color: var(--bg-canvas);
+            color: var(--text-primary);
+            font-family: var(--font-sans);
+            font-size: 15px;
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        a {
+            color: var(--accent-blue-bright);
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        button, input, select, textarea {
+            font-family: inherit;
+            font-size: inherit;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .mono {
+            font-family: var(--font-mono);
+        }
+
+        /* =====================================================================
+           2. TOP AGENCY & CONSTITUTIONAL ARCHIVE BANNERS
+           ===================================================================== */
+        .agency-top-bar {
+            background-color: #090d16;
+            color: #f8fafc;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            padding: 6px 16px;
+            text-align: center;
+            border-bottom: 1px solid #1e293b;
+        }
+
+        .dev-notice-bar {
+            background-color: #1e293b;
+            color: #cbd5e1;
+            font-size: 12px;
+            padding: 8px 16px;
+            text-align: center;
+            border-bottom: 1px solid #334155;
+        }
+
+        .dev-notice-bar strong {
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        .dev-notice-bar a {
+            color: #93c5fd;
+            text-decoration: underline;
+        }
+
+        /* =====================================================================
+           3. SIGN-IN, CREATE ACCOUNT & LOCKOUT VIEW (#signin-view)
+           ===================================================================== */
+        #signin-view {
+            min-height: calc(100vh - 68px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 24px 16px 56px;
+            background: linear-gradient(180deg, var(--signin-grad-top) 0%, var(--signin-grad-bot) 100%);
+        }
+
+        .signin-card {
+            width: 100%;
+            max-width: 540px;
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-light);
+            border-top: 4px solid var(--accent-blue);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg);
+            padding: 28px 26px;
+        }
+
+        .lockout-card {
+            border-top-color: var(--status-red);
+            border-color: var(--status-red-border);
+        }
+
+        .signin-header {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding-bottom: 18px;
+            margin-bottom: 18px;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .mcia-emblem {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            background-color: var(--bg-navy);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 12px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .signin-agency-label {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--accent-blue);
+            margin-bottom: 4px;
+        }
+
+        .signin-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text-primary);
+            line-height: 1.25;
+        }
+
+        .signin-subtitle {
+            font-size: 13px;
+            color: var(--text-secondary);
+            margin-top: 4px;
+        }
+
+        .auth-mode-switch {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+            background-color: var(--bg-subtle);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-md);
+            padding: 4px;
+            margin-bottom: 18px;
+        }
+
+        .auth-mode-btn {
+            border: none;
+            background: transparent;
+            color: var(--text-secondary);
+            font-size: 13px;
+            font-weight: 600;
+            padding: 8px 12px;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: background-color 0.15s ease, color 0.15s ease;
+        }
+
+        .auth-mode-btn.active {
+            background-color: var(--bg-surface);
+            color: var(--accent-blue);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .form-group {
+            margin-bottom: 14px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 6px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 10px 12px;
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-mid);
+            border-radius: var(--radius-md);
+            color: var(--text-primary);
+            font-size: 14px;
+            transition: border-color 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--accent-blue-bright);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+        }
+
+        .form-control::placeholder {
+            color: #94a3b8;
+        }
+
+        .pin-input-wrap {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .pin-input-wrap .form-control {
+            padding-right: 68px;
+            font-family: var(--font-mono);
+            letter-spacing: 0.04em;
+        }
+
+        .pin-toggle-btn {
+            position: absolute;
+            right: 8px;
+            background: var(--bg-subtle);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-sm);
+            color: var(--text-secondary);
+            font-size: 11px;
+            font-weight: 600;
+            padding: 4px 8px;
+            cursor: pointer;
+        }
+
+        .pin-toggle-btn:hover {
+            background: var(--border-mid);
+            color: var(--text-primary);
+        }
+
+        .form-helper {
+            display: block;
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: 5px;
+        }
+
+        .checkbox-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 16px;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .checkbox-row input[type="checkbox"] {
+            width: 16px;
+            height: 16px;
+            accent-color: var(--accent-blue-bright);
+            cursor: pointer;
+        }
+
+        .checkbox-row span {
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        .error-banner {
+            background-color: var(--status-red-bg);
+            border: 1px solid var(--status-red-border);
+            color: var(--status-red);
+            border-radius: var(--radius-md);
+            padding: 10px 12px;
+            font-size: 13px;
+            font-weight: 500;
+            margin-bottom: 14px;
+        }
+
+        .success-banner {
+            background-color: var(--status-green-bg);
+            border: 1px solid var(--status-green-border);
+            color: var(--status-green);
+            border-radius: var(--radius-md);
+            padding: 12px 14px;
+            font-size: 13px;
+            font-weight: 500;
+            margin-bottom: 14px;
+        }
+
+        .status-lookup-box {
+            margin-top: 16px;
+            padding: 14px;
+            background-color: var(--bg-canvas);
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-light);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 10px 16px;
+            border-radius: var(--radius-md);
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            border: 1px solid transparent;
+            transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+            text-decoration: none !important;
+        }
+
+        .btn-primary {
+            background-color: var(--accent-blue);
+            color: #ffffff;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent-blue-hover);
+        }
+
+        .btn-secondary {
+            background-color: var(--bg-surface);
+            color: var(--text-primary);
+            border-color: var(--border-mid);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--bg-subtle);
+        }
+
+        .btn-ghost {
+            background-color: transparent;
+            color: var(--text-secondary);
+            border-color: transparent;
+        }
+
+        .btn-ghost:hover {
+            background-color: var(--bg-subtle);
+            color: var(--text-primary);
+        }
+
+        .btn-success {
+            background-color: var(--status-green);
+            color: #ffffff;
+        }
+
+        .btn-success:hover {
+            background-color: #047857;
+        }
+
+        .btn-danger-outline {
+            background-color: var(--bg-surface);
+            color: var(--status-red);
+            border-color: var(--status-red-border);
+        }
+
+        .btn-danger-outline:hover {
+            background-color: var(--status-red-bg);
+        }
+
+        .btn-sm {
+            padding: 6px 12px;
+            font-size: 12px;
+        }
+
+        .btn-full {
+            width: 100%;
+            padding: 11px 16px;
+        }
+
+        .signin-footer {
+            margin-top: 18px;
+            padding-top: 14px;
+            border-top: 1px solid var(--border-light);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            text-align: center;
+        }
+
+        .link-btn {
+            background: none;
+            border: none;
+            color: var(--accent-blue-bright);
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            padding: 2px 4px;
+        }
+
+        .link-btn:hover {
+            text-decoration: underline;
+        }
+
+        .signin-disclaimer {
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        /* =====================================================================
+           4. AUTHENTICATED WORKSPACE (#app-view)
+           ===================================================================== */
+        #app-view {
+            display: none;
+            min-height: calc(100vh - 68px);
+            flex-direction: column;
+        }
+
+        .app-header {
+            background-color: var(--bg-navy);
+            color: #ffffff;
+            border-bottom: 1px solid #1e293b;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .header-top {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            padding: 16px 0;
+        }
+
+        .brand-block {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background-color: #1e293b;
+            border: 1px solid #334155;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #93c5fd;
+            flex-shrink: 0;
+        }
+
+        .brand-title {
+            font-size: 16px;
+            font-weight: 700;
+            letter-spacing: 0.01em;
+            color: #ffffff;
+        }
+
+        .brand-sub {
+            font-size: 12px;
+            color: #94a3b8;
+        }
+
+        .header-controls {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .officer-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background-color: #1e293b;
+            border: 1px solid #334155;
+            border-radius: var(--radius-md);
+            padding: 6px 12px;
+            font-size: 12px;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: #10b981;
+            flex-shrink: 0;
+        }
+
+        .officer-name-text {
+            font-weight: 600;
+            color: #ffffff;
+        }
+
+        .officer-div-text {
+            color: #93c5fd;
+            font-family: var(--font-mono);
+            font-size: 11px;
+        }
+
+        .header-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            background-color: #1e293b;
+            border: 1px solid #334155;
+            color: #e2e8f0;
+            border-radius: var(--radius-md);
+            padding: 6px 12px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.15s ease;
+        }
+
+        .header-btn:hover {
+            background-color: #334155;
+            color: #ffffff;
+        }
+
+        .utc-badge {
+            background-color: #020617;
+            border: 1px solid #1e293b;
+            border-radius: var(--radius-md);
+            padding: 6px 10px;
+            font-family: var(--font-mono);
+            font-size: 12px;
+            color: #cbd5e1;
+        }
+
+        .nav-tabs {
+            display: flex;
+            gap: 4px;
+            overflow-x: auto;
+            border-top: 1px solid #1e293b;
+            padding-top: 8px;
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: none;
+            border-bottom: 3px solid transparent;
+            color: #94a3b8;
+            font-size: 13px;
+            font-weight: 600;
+            padding: 10px 14px;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: color 0.15s ease, border-color 0.15s ease;
+        }
+
+        .tab-btn:hover {
+            color: #ffffff;
+        }
+
+        .tab-btn.active {
+            color: #ffffff;
+            border-bottom-color: #3b82f6;
+        }
+
+        .workspace-main {
+            flex: 1;
+            padding: 26px 0 56px;
+        }
+
+        .card {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+
+        .card-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 16px;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .card-kicker {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--accent-blue);
+            margin-bottom: 4px;
+        }
+
+        .card-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .card-desc {
+            font-size: 13px;
+            color: var(--text-secondary);
+            margin-top: 4px;
+            max-width: 780px;
+        }
+
+        .btn-group {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .two-col-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 24px;
+        }
+
+        @media (min-width: 960px) {
+            .two-col-grid {
+                grid-template-columns: 400px 1fr;
+                align-items: start;
             }
-        };
-    </script>
+            .globe-layout-grid {
+                grid-template-columns: 1.45fr 1fr;
+                align-items: start;
+            }
+        }
+
+        .form-row-2 {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+
+        @media (min-width: 560px) {
+            .form-row-2 {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        /* OSIRIS Layer Checkboxes */
+        .layers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+            gap: 10px;
+            margin: 16px 0 20px;
+        }
+
+        .layer-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 10px 12px;
+            background-color: var(--bg-canvas);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: border-color 0.15s ease, background-color 0.15s ease;
+        }
+
+        .layer-item:hover {
+            border-color: var(--border-mid);
+            background-color: var(--bg-subtle);
+        }
+
+        .layer-item input[type="checkbox"] {
+            margin-top: 3px;
+            accent-color: var(--accent-blue);
+            cursor: pointer;
+        }
+
+        .layer-code {
+            display: block;
+            font-family: var(--font-mono);
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .layer-domain {
+            display: block;
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        .url-bar-box {
+            background-color: var(--bg-subtle);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-md);
+            padding: 14px;
+        }
+
+        .url-bar-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 8px;
+        }
+
+        .url-bar-row input {
+            flex: 1;
+            min-width: 240px;
+            font-family: var(--font-mono);
+            font-size: 12px;
+            background-color: var(--bg-surface);
+        }
+
+        .iframe-wrap {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-light);
+        }
+
+        .iframe-notice {
+            background-color: var(--status-amber-bg);
+            border: 1px solid var(--status-amber-border);
+            color: var(--status-amber);
+            border-radius: var(--radius-md);
+            padding: 10px 14px;
+            font-size: 12px;
+            margin-bottom: 12px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .osiris-iframe {
+            width: 100%;
+            height: 520px;
+            border: 1px solid var(--border-mid);
+            border-radius: var(--radius-md);
+            background-color: #0f172a;
+        }
+
+        /* 3D Globe Canvas, Callout & Inspector */
+        .globe-stage-wrap {
+            position: relative;
+            background: var(--globe-stage-bg);
+            border: 1px solid var(--border-mid);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            min-height: 460px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #globe-canvas {
+            width: 100%;
+            height: 470px;
+            display: block;
+            cursor: grab;
+            touch-action: none;
+        }
+
+        #globe-canvas.dragging {
+            cursor: grabbing;
+        }
+
+        .globe-hud-top {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            right: 12px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            pointer-events: none;
+        }
+
+        .globe-hud-pill {
+            background-color: rgba(15, 23, 42, 0.86);
+            border: 1px solid rgba(148, 163, 184, 0.25);
+            color: #e2e8f0;
+            font-family: var(--font-mono);
+            font-size: 11px;
+            padding: 5px 10px;
+            border-radius: 999px;
+            backdrop-filter: blur(4px);
+        }
+
+        .globe-pinned-callout {
+            position: absolute;
+            top: 52px;
+            right: 12px;
+            z-index: 10;
+            width: 260px;
+            max-width: calc(100% - 24px);
+            background-color: rgba(15, 23, 42, 0.94);
+            border: 1px solid rgba(96, 165, 250, 0.45);
+            border-radius: var(--radius-md);
+            padding: 12px;
+            color: #f8fafc;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .globe-hud-bottom {
+            position: absolute;
+            bottom: 12px;
+            left: 12px;
+            right: 12px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            pointer-events: none;
+        }
+
+        .globe-legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            background-color: rgba(15, 23, 42, 0.86);
+            border: 1px solid rgba(148, 163, 184, 0.22);
+            padding: 6px 12px;
+            border-radius: var(--radius-md);
+            font-size: 11px;
+            color: #cbd5e1;
+        }
+
+        .legend-dot {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            margin-right: 5px;
+        }
+
+        .globe-tooltip {
+            position: fixed;
+            z-index: 150;
+            pointer-events: none;
+            background-color: rgba(15, 23, 42, 0.96);
+            color: #ffffff;
+            border: 1px solid #334155;
+            border-radius: var(--radius-md);
+            padding: 8px 12px;
+            font-size: 12px;
+            box-shadow: var(--shadow-lg);
+            max-width: 270px;
+        }
+
+        .event-feed-list {
+            max-height: 280px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .event-row-item {
+            text-align: left;
+            width: 100%;
+            background-color: var(--bg-canvas);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-md);
+            padding: 10px 12px;
+            cursor: pointer;
+            transition: border-color 0.15s ease, background-color 0.15s ease;
+        }
+
+        .event-row-item:hover, .event-row-item.selected {
+            border-color: var(--accent-blue-bright);
+            background-color: var(--accent-blue-soft);
+        }
+
+        .inspector-box {
+            background-color: var(--bg-canvas);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-md);
+            padding: 16px;
+        }
+
+        /* Badges & Status */
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 3px 8px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 600;
+            border: 1px solid transparent;
+        }
+
+        .badge-blue {
+            background-color: var(--accent-blue-soft);
+            color: var(--accent-blue);
+            border-color: #bfdbfe;
+        }
+
+        .badge-slate {
+            background-color: var(--bg-subtle);
+            color: var(--text-secondary);
+            border-color: var(--border-light);
+        }
+
+        .badge-synced {
+            background-color: var(--status-green-bg);
+            color: var(--status-green);
+            border-color: var(--status-green-border);
+        }
+
+        .badge-pending {
+            background-color: var(--status-amber-bg);
+            color: var(--status-amber);
+            border-color: var(--status-amber-border);
+        }
+
+        .badge-failed {
+            background-color: var(--status-red-bg);
+            color: var(--status-red);
+            border-color: var(--status-red-border);
+        }
+
+        .report-item {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            padding: 20px;
+            margin-bottom: 16px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .report-item-top {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 12px;
+            padding-bottom: 12px;
+            margin-bottom: 12px;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .report-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-top: 8px;
+        }
+
+        .report-summary-box {
+            background-color: var(--bg-subtle);
+            border-left: 3px solid var(--accent-blue);
+            padding: 8px 12px;
+            font-size: 13px;
+            color: var(--text-primary);
+            margin-bottom: 12px;
+            border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+        }
+
+        .report-body {
+            font-size: 14px;
+            color: var(--text-secondary);
+            white-space: pre-line;
+            line-height: 1.6;
+        }
+
+        .report-footer {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-top: 14px;
+            padding-top: 12px;
+            border-top: 1px solid var(--border-light);
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .empty-state {
+            background-color: var(--bg-surface);
+            border: 1px dashed var(--border-mid);
+            border-radius: var(--radius-lg);
+            padding: 40px 24px;
+            text-align: center;
+        }
+
+        .empty-state-title {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 4px;
+        }
+
+        .empty-state-sub {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .table-wrap {
+            width: 100%;
+            overflow-x: auto;
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-md);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 13px;
+        }
+
+        thead {
+            background-color: var(--bg-subtle);
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        th {
+            padding: 10px 14px;
+            font-weight: 600;
+            color: var(--text-primary);
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 10px 14px;
+            border-bottom: 1px solid var(--border-light);
+            color: var(--text-secondary);
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        tbody tr:hover {
+            background-color: var(--bg-subtle);
+        }
+
+        .code-block {
+            background-color: #0f172a;
+            color: #e2e8f0;
+            font-family: var(--font-mono);
+            font-size: 12px;
+            line-height: 1.55;
+            padding: 16px;
+            border-radius: var(--radius-md);
+            overflow-x: auto;
+            white-space: pre;
+        }
+
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            background-color: rgba(15, 23, 42, 0.65);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            overflow-y: auto;
+        }
+
+        .modal-card {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg);
+            width: 100%;
+            max-width: 700px;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 24px 28px;
+        }
+
+        .toast-stack {
+            position: fixed;
+            bottom: 44px;
+            right: 20px;
+            z-index: 200;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            pointer-events: none;
+        }
+
+        .toast-item {
+            background-color: var(--bg-navy);
+            color: #ffffff;
+            border-left: 4px solid #3b82f6;
+            padding: 10px 16px;
+            border-radius: var(--radius-md);
+            font-size: 13px;
+            font-weight: 500;
+            box-shadow: var(--shadow-md);
+        }
+
+        .toast-item.success {
+            border-left-color: #10b981;
+        }
+
+        .toast-item.warn {
+            border-left-color: #f59e0b;
+        }
+
+        .wire-strip {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-light);
+        }
+
+        .wire-strip-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+            margin-top: 12px;
+        }
+
+        @media (min-width: 820px) {
+            .wire-strip-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .wire-mini-card {
+            background-color: var(--bg-canvas);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-md);
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .wire-mini-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text-primary);
+            line-height: 1.35;
+        }
+
+        .badge-agency-dhs {
+            background-color: rgba(37, 99, 235, 0.14);
+            color: #60a5fa;
+            border-color: rgba(96, 165, 250, 0.35);
+        }
+
+        html[data-theme="light"] .badge-agency-dhs {
+            background-color: #eff6ff;
+            color: #1d4ed8;
+            border-color: #bfdbfe;
+        }
+
+        .badge-agency-fbi {
+            background-color: rgba(16, 185, 129, 0.14);
+            color: #34d399;
+            border-color: rgba(52, 211, 153, 0.35);
+        }
+
+        html[data-theme="light"] .badge-agency-fbi {
+            background-color: #f0fdf4;
+            color: #15803d;
+            border-color: #bbf7d0;
+        }
+
+        .badge-agency-cia {
+            background-color: rgba(139, 92, 246, 0.15);
+            color: #c4b5fd;
+            border-color: rgba(196, 181, 253, 0.35);
+        }
+
+        html[data-theme="light"] .badge-agency-cia {
+            background-color: #faf5ff;
+            color: #6d28d9;
+            border-color: #ddd6fe;
+        }
+
+        .badge-agency-ic {
+            background-color: rgba(249, 115, 22, 0.15);
+            color: #fdba74;
+            border-color: rgba(253, 186, 116, 0.35);
+        }
+
+        html[data-theme="light"] .badge-agency-ic {
+            background-color: #fff7ed;
+            color: #c2410c;
+            border-color: #fed7aa;
+        }
+
+        .feed-health-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+
+        .portal-cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        .portal-launch-card {
+            background-color: var(--bg-canvas);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-md);
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .app-footer {
+            background-color: var(--bg-surface);
+            border-top: 1px solid var(--border-light);
+            padding: 16px 0 42px;
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .footer-inner {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        #action-readout {
+            position: fixed;
+            bottom: 10px;
+            left: 12px;
+            z-index: 180;
+            background-color: rgba(15, 23, 42, 0.9);
+            color: #cbd5e1;
+            border: 1px solid #334155;
+            border-radius: var(--radius-sm);
+            padding: 4px 10px;
+            font-family: var(--font-mono);
+            font-size: 11px;
+            pointer-events: none;
+            box-shadow: var(--shadow-sm);
+            max-width: calc(100vw - 24px);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+    </style>
 </head>
-<body class="bg-white text-state-ink font-sans antialiased">
+<body>
 
-    <!-- 1. Official White House-Style Sovereign Verification Banner -->
-    <div class="bg-state-stoneDark text-slate-800 text-xs border-b border-stone-300/80">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-wrap items-center justify-between py-2 gap-2">
-                <div class="flex items-center space-x-2">
-                    <svg class="w-4 h-3 shrink-0 shadow-xs" viewBox="0 0 24 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                        <rect width="24" height="16" fill="#450A0A"/>
-                        <rect y="5.5" width="24" height="5" fill="#B91C1C"/>
-                        <path d="M12 2.5L13.4 6.2L17.3 6.5L14.3 9L15.2 12.8L12 10.7L8.8 12.8L9.7 9L6.7 6.5L10.6 6.2L12 2.5Z" fill="#FBBF24"/>
+    <!-- Top Agency Banner -->
+    <div class="agency-top-bar">
+        MEROVANIAN CENTRAL INTELLIGENCE AGENCY (MCIA) // INDEPENDENT OF THE DEPARTMENT OF NATIONAL SECURITY
+    </div>
+
+    <!-- Constitutional & Legacy Archive Notice Banner -->
+    <div class="dev-notice-bar">
+        <strong>REPUBLIC OF MEROVANA CONSTITUTIONAL RECORDS:</strong> 46 active proclamations &bull; Legacy archive at
+        <a href="https://sites.google.com/view/merovana/home" target="_blank" rel="noopener noreferrer">sites.google.com/view/merovana/home</a>
+    </div>
+
+    <!-- Toast Stack -->
+    <div id="toast-stack" class="toast-stack" aria-live="polite"></div>
+
+    <!-- Subtle Bottom-Left Action Readout -->
+    <div id="action-readout" aria-live="polite">ACTION: READY // PORTAL INITIALIZED</div>
+
+    <!-- 3D Globe Hover Tooltip -->
+    <div id="globe-tooltip" class="globe-tooltip hidden"></div>
+
+    <!-- =====================================================================
+         1. PRE-AUTH GATE: SIGN-IN, CREATE ACCOUNT & LOCKOUT (#signin-view)
+         ===================================================================== -->
+    <main id="signin-view">
+        <!-- Lockout View (Shown Only When 5 / 5 Failed Attempts Occur) -->
+        <div id="lockout-view" class="signin-card lockout-card hidden" role="alert" aria-live="assertive">
+            <div class="signin-header">
+                <div class="mcia-emblem" style="background-color:#991b1b;" aria-hidden="true">
+                    <svg width="26" height="26" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01M5.07 19h13.86c1.54 0 2.5-1.67 1.73-3L13.73 4c-.77-1.33-2.69-1.33-3.46 0L3.34 16c-.77 1.33.19 3 1.73 3z"/>
                     </svg>
-                    <span class="font-normal text-slate-700">An official website of the <strong class="font-semibold text-slate-900">Executive Office &amp; Government of the Republic of Merovana</strong></span>
                 </div>
-                <button id="gov-verify-btn" type="button" aria-expanded="false" aria-controls="gov-verify-panel" class="inline-flex items-center space-x-1 text-state-navyMid hover:text-state-crimson font-semibold underline underline-offset-4 focus:outline-none focus:ring-2 focus:ring-state-navyMid rounded px-1.5 py-0.5 transition">
-                    <span>Here’s how you know</span>
-                    <svg id="gov-verify-chevron" class="w-3.5 h-3.5 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                <div class="signin-agency-label" style="color:var(--status-red);">Terminal Lockout</div>
+                <h1 class="signin-title">5 / 5 Failed Sign-In Attempts</h1>
+                <p class="signin-subtitle">Sign-in attempts on this terminal have reached 5 of 5.</p>
+            </div>
+
+            <div class="error-banner" style="margin-bottom:14px;">
+                <div><strong>Event Logged:</strong> <span class="mono">PERMANENT_LOCKOUT_5_OF_5</span></div>
+                <div id="lockout-timestamp" class="mono" style="font-size:11px; margin-top:4px;"></div>
+                <div id="lockout-last-id" class="mono" style="font-size:11px; margin-top:2px;"></div>
+            </div>
+
+            <button type="button" id="reset-lockout-btn" class="btn btn-secondary btn-full" onclick="resetLockoutCounter()">
+                Reset Attempt Counter
+            </button>
+
+            <div class="signin-footer">
+                <span class="signin-disclaimer">Republic of Merovana Constitutional Records (46 active proclamations) &bull; <a href="https://sites.google.com/view/merovana/home" target="_blank" rel="noopener noreferrer">Legacy Archive</a></span>
+            </div>
+        </div>
+
+        <!-- Active Sign-In & Create Account Card -->
+        <div id="auth-card" class="signin-card">
+            <div class="signin-header">
+                <div class="mcia-emblem" aria-hidden="true">
+                    <svg width="26" height="26" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 2L4 5.5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5.5L12 2z"/>
+                        <circle cx="12" cy="11.5" r="2.6" stroke-width="1.8"/>
                     </svg>
+                </div>
+                <div class="signin-agency-label">Merovanian Central Intelligence Agency</div>
+                <h1 class="signin-title">MCIA Personnel Access</h1>
+                <p class="signin-subtitle">Operations, Micronation Tracker &amp; Intelligence Portal</p>
+            </div>
+
+            <!-- Mode Switcher -->
+            <div class="auth-mode-switch" role="tablist">
+                <button type="button" id="mode-signin-btn" class="auth-mode-btn active" onclick="switchAuthMode('signin')">Officer Sign-In</button>
+                <button type="button" id="mode-register-btn" class="auth-mode-btn" onclick="switchAuthMode('register')">Create Account</button>
+            </div>
+
+            <!-- MODE A: OFFICER SIGN-IN FORM -->
+            <form id="signin-form" novalidate onsubmit="return handleSignInSubmit(event)">
+                <div id="signin-error" class="error-banner hidden" role="alert"></div>
+
+                <div class="form-group">
+                    <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
+                        <label for="login-id" class="form-label" style="margin:0;">Officer ID / Handle</label>
+                        <button type="button" id="fill-mcia01-btn" class="link-btn" onclick="fillMcia01Credentials()">Fill MCIA-01</button>
+                    </div>
+                    <input type="text" id="login-id" class="form-control mono" placeholder="MCIA-01" autocomplete="username">
+                </div>
+
+                <div class="form-group">
+                    <label for="login-pass" class="form-label">Passcode</label>
+                    <div class="pin-input-wrap">
+                        <input type="password" id="login-pass" class="form-control" placeholder="Enter passcode" autocomplete="current-password">
+                        <button type="button" id="toggle-pass-btn" class="pin-toggle-btn" aria-pressed="false">Show</button>
+                    </div>
+                </div>
+
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
+                    <label class="checkbox-row" style="margin:0;">
+                        <input type="checkbox" id="remember-session" checked>
+                        <span>Remember session on this device</span>
+                    </label>
+                </div>
+
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:16px;">
+                    <span id="attempt-counter-label" class="mono" style="font-size:11px; color:var(--text-muted);">Failed attempts: 0 / 5</span>
+                    <button type="button" id="reset-lockout-card-btn" class="link-btn" onclick="resetLockoutCounter()">Reset Lockout Counter</button>
+                </div>
+
+                <button type="submit" id="signin-btn" class="btn btn-primary btn-full">
+                    Sign In to Portal
                 </button>
+            </form>
+
+            <!-- MODE B: CREATE ACCOUNT (PENDING_APPROVAL WITH PROOF OF MCIA SERVICE) -->
+            <form id="register-form" class="hidden" novalidate onsubmit="return handleRegisterSubmit(event)">
+                <div id="reg-error" class="error-banner hidden" role="alert"></div>
+                <div id="reg-success" class="success-banner hidden" role="status"></div>
+
+                <div class="form-row-2">
+                    <div class="form-group">
+                        <label for="reg-name" class="form-label">Full Name</label>
+                        <input type="text" id="reg-name" class="form-control" placeholder="e.g., Agent K. Vance">
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-handle" class="form-label">Officer ID / Handle</label>
+                        <input type="text" id="reg-handle" class="form-control mono" placeholder="e.g., OFFICER-19">
+                    </div>
+                </div>
+
+                <div class="form-row-2">
+                    <div class="form-group">
+                        <label for="reg-division" class="form-label">Rank / Role</label>
+                        <select id="reg-division" class="form-control">
+                            <option value="Intelligence Analyst">Intelligence Analyst</option>
+                            <option value="Field Operations Officer">Field Operations Officer</option>
+                            <option value="OSINT & Geospatial Officer">OSINT &amp; Geospatial Officer</option>
+                            <option value="Proclamation & Legal Counsel">Proclamation &amp; Legal Counsel</option>
+                            <option value="Senior Directorate Officer">Senior Directorate Officer</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-service-type" class="form-label">MCIA Service Assignment</label>
+                        <select id="reg-service-type" class="form-control">
+                            <option value="Active Duty MCIA Service">Active Duty MCIA Service</option>
+                            <option value="Field / Liaison Assignment">Field / Liaison Assignment</option>
+                            <option value="Geospatial & Wire Analysis">Geospatial &amp; Wire Analysis</option>
+                            <option value="Constitutional & Legal Review">Constitutional &amp; Legal Review</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="reg-ref" class="form-label">Credential / Order Reference ID</label>
+                    <input type="text" id="reg-ref" class="form-control mono" placeholder="e.g., ORD-2026-046 / CRED-882">
+                </div>
+
+                <div class="form-group">
+                    <label for="reg-proof" class="form-label">Service Proof</label>
+                    <textarea id="reg-proof" class="form-control" rows="3" placeholder="MCIA unit, assignment history, authorizing order ID, and service verification details..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="reg-file" class="form-label">Service Proof Attachment (Optional)</label>
+                    <input type="file" id="reg-file" class="form-control" style="padding:7px 10px; font-size:12px;" onchange="handleProofFileSelect(event)">
+                    <span id="reg-file-label" class="form-helper">Text, document, or image verification file via FileReader.</span>
+                </div>
+
+                <div class="form-row-2">
+                    <div class="form-group">
+                        <label for="reg-pass" class="form-label">Create Passcode (4+ chars)</label>
+                        <div class="pin-input-wrap">
+                            <input type="password" id="reg-pass" class="form-control mono" placeholder="Min 4 characters">
+                            <button type="button" id="toggle-reg-pass-btn" class="pin-toggle-btn" aria-pressed="false">Show</button>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-pass-confirm" class="form-label">Confirm Passcode</label>
+                        <input type="password" id="reg-pass-confirm" class="form-control mono" placeholder="Re-enter passcode">
+                    </div>
+                </div>
+
+                <button type="submit" id="register-btn" class="btn btn-primary btn-full">
+                    Submit Account (PENDING_APPROVAL)
+                </button>
+
+                <!-- Application Status Lookup Box -->
+                <div class="status-lookup-box">
+                    <label for="status-lookup-input" class="form-label" style="font-size:12px; margin-bottom:6px;">Application Status Lookup</label>
+                    <div style="display:flex; gap:8px;">
+                        <input type="text" id="status-lookup-input" class="form-control mono" style="font-size:12px; padding:8px 10px;" placeholder="Enter Officer ID / Handle">
+                        <button type="button" id="status-lookup-btn" class="btn btn-secondary btn-sm" onclick="checkApplicationStatus()">Check Status</button>
+                    </div>
+                    <div id="status-lookup-result" class="form-helper" style="margin-top:8px;">Look up <span class="mono">PENDING_APPROVAL</span>, <span class="mono">APPROVED</span>, or <span class="mono">REJECTED</span> status.</div>
+                </div>
+            </form>
+
+            <div class="signin-footer">
+                <button type="button" id="signin-sheets-btn" class="link-btn" onclick="openSheetsModal()">
+                    Google Sheets Sync
+                </button>
+                <span class="signin-disclaimer">MCIA &bull; Independent of the Department of National Security &bull; <a href="https://sites.google.com/view/merovana/home" target="_blank" rel="noopener noreferrer">Legacy Archive</a></span>
+            </div>
+        </div>
+    </main>
+
+    <!-- =====================================================================
+         2. MAIN AUTHENTICATED WORKSPACE (#app-view)
+         ===================================================================== -->
+    <div id="app-view">
+        <header class="app-header">
+            <div class="container">
+                <div class="header-top">
+                    <div class="brand-block">
+                        <div class="brand-icon" aria-hidden="true">
+                            <svg width="22" height="22" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 2L4 5.5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5.5L12 2z"/>
+                                <circle cx="12" cy="11.5" r="2.5" stroke-width="1.8"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="brand-title">MEROVANIAN CENTRAL INTELLIGENCE AGENCY (MCIA)</div>
+                            <div class="brand-sub">Independent of Department of National Security &bull; 46 Active Proclamations</div>
+                        </div>
+                    </div>
+
+                    <div class="header-controls">
+                        <div class="officer-pill">
+                            <span class="status-dot"></span>
+                            <span id="hdr-officer-id" class="mono" style="color:#93c5fd; font-weight:700;">MCIA-01</span>
+                            <span style="color:#475569;">&bull;</span>
+                            <span id="hdr-officer-name" class="officer-name-text">Officer</span>
+                            <span style="color:#475569;">|</span>
+                            <span id="hdr-officer-role" class="officer-div-text">Role</span>
+                        </div>
+
+                        <button type="button" id="open-sheets-btn" class="header-btn" onclick="openSheetsModal()" title="Configure Google Sheets Webhook">
+                            <span id="hdr-sync-dot" class="status-dot" style="background-color:#64748b;"></span>
+                            <span>Google Sheets:</span>
+                            <span id="hdr-sync-text" class="mono" style="color:#94a3b8;">Not Configured</span>
+                        </button>
+
+                        <button type="button" class="header-btn theme-toggle-btn" onclick="toggleThemeMode()">Theme: Dark</button>
+
+                        <button type="button" id="open-settings-btn" class="header-btn" onclick="openSettingsModal()">Settings</button>
+
+                        <div class="utc-badge" id="utc-clock">--:--:--Z</div>
+
+                        <button type="button" id="signout-btn" class="header-btn" onclick="handleSignOut()">
+                            Sign Out
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 6 Clean Workspace Tabs -->
+                <nav class="nav-tabs" aria-label="Primary Workspace Sections">
+                    <button type="button" id="tab-btn-ops" class="tab-btn active" data-target="panel-ops" onclick="switchTab('panel-ops')">1. Operations &amp; 3D Globe</button>
+                    <button type="button" id="tab-btn-micronations" class="tab-btn" data-target="panel-micronations" onclick="switchTab('panel-micronations')">2. Micronation Tracker &amp; Resources</button>
+                    <button type="button" id="tab-btn-wire" class="tab-btn" data-target="panel-wire" onclick="switchTab('panel-wire')">3. External Intel Wire</button>
+                    <button type="button" id="tab-btn-reports" class="tab-btn" data-target="panel-reports" onclick="switchTab('panel-reports')">4. Intelligence Reports &amp; Briefings</button>
+                    <button type="button" id="tab-btn-approvals" class="tab-btn" data-target="panel-approvals" onclick="switchTab('panel-approvals')">5. MCIA-01 Console (<span id="pending-approvals-badge">0</span>)</button>
+                    <button type="button" id="tab-btn-audit" class="tab-btn" data-target="panel-audit" onclick="switchTab('panel-audit')">6. Access Audit Log</button>
+                </nav>
+            </div>
+        </header>
+
+        <main class="workspace-main">
+            <div class="container">
+
+                <!-- ===========================================================
+                     TAB 1: OPERATIONS & 3D GLOBE + OSIRIS 14-LAYER TERMINAL
+                     =========================================================== -->
+                <section id="panel-ops" class="tab-panel">
+                    <!-- 3D Global Event & Micronation Globe -->
+                    <div class="card">
+                        <div class="card-header">
+                            <div>
+                                <div class="card-kicker">Spherical Telemetry &amp; Micronation Plotting</div>
+                                <h2 class="card-title">3D Global Event &amp; Telemetry Globe</h2>
+                                <p class="card-desc">
+                                    Drag to orbit, scroll or use zoom buttons to scale, toggle auto-rotation and country labels, and click any marker to inspect or cite in an MCIA report.
+                                </p>
+                            </div>
+                            <div class="btn-group">
+                                <button type="button" id="globe-rot-btn" class="btn btn-primary btn-sm" onclick="toggleGlobeRotation()">Auto-Rotate: ON</button>
+                                <button type="button" id="globe-labels-btn" class="btn btn-secondary btn-sm" onclick="toggleGlobeLabels()">Country Labels: ON</button>
+                                <button type="button" id="globe-news-btn" class="btn btn-primary btn-sm" onclick="toggleGlobeNewsOverlay()">News Overlays: ON</button>
+                                <button type="button" id="globe-zoom-in-btn" class="btn btn-secondary btn-sm" onclick="zoomGlobe(1.18)">Zoom +</button>
+                                <button type="button" id="globe-zoom-out-btn" class="btn btn-secondary btn-sm" onclick="zoomGlobe(0.85)">Zoom &minus;</button>
+                                <button type="button" id="globe-reset-btn" class="btn btn-secondary btn-sm" onclick="resetGlobeView()">Reset View</button>
+                                <button type="button" id="globe-sync-btn" class="btn btn-secondary btn-sm" onclick="refreshGlobeTelemetry(true)">Sync Live Events</button>
+                            </div>
+                        </div>
+
+                        <div class="two-col-grid globe-layout-grid">
+                            <!-- Left: 3D Earth Canvas with Opaque Country Polygons & Callout -->
+                            <div class="globe-stage-wrap">
+                                <div class="globe-hud-top">
+                                    <span class="globe-hud-pill" id="globe-coord-hud">CAM 0.0° / 0.0° • ZOOM 1.00x</span>
+                                    <span class="globe-hud-pill" id="globe-count-hud">0 GLOBAL NODES</span>
+                                </div>
+
+                                <div id="globe-pinned-callout" class="globe-pinned-callout">
+                                    <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:4px;">
+                                        <span id="callout-category" class="mono" style="font-size:10px; font-weight:700; color:#93c5fd;">NODE ACTIVE</span>
+                                        <span id="callout-coords" class="mono" style="font-size:10px; color:#94a3b8;">0.0°, 0.0°</span>
+                                    </div>
+                                    <div id="callout-title" style="font-size:13px; font-weight:700; color:#ffffff; margin-bottom:4px;">Global Telemetry Node</div>
+                                    <div id="callout-detail" style="font-size:11px; color:#cbd5e1; line-height:1.45; margin-bottom:8px;">Click any marker on the globe to inspect location details.</div>
+                                    <button type="button" class="btn btn-primary btn-sm" style="width:100%; padding:5px 10px; font-size:11px;" onclick="citeSelectedGlobeEvent()">Cite in MCIA Report</button>
+                                </div>
+
+                                <canvas id="globe-canvas"></canvas>
+
+                                <div class="globe-hud-bottom">
+                                    <div class="globe-legend">
+                                        <span><i class="legend-dot" style="background:#ef4444;"></i>Security / Incident</span>
+                                        <span><i class="legend-dot" style="background:#38bdf8;"></i>Maritime / Cable</span>
+                                        <span><i class="legend-dot" style="background:#f59e0b;"></i>Seismic / Alert</span>
+                                        <span><i class="legend-dot" style="background:#10b981;"></i>Micronation Marker</span>
+                                        <span><i class="legend-dot" style="background:#fb7185;"></i>Global &amp; Micronation News</span>
+                                    </div>
+                                    <span class="globe-hud-pill">Drag to Orbit &bull; Click Marker for Callout</span>
+                                </div>
+                            </div>
+
+                            <!-- Right: Event Inspector + Global Event & News Feed -->
+                            <div style="display:flex; flex-direction:column; gap:18px;">
+                                <div class="inspector-box">
+                                    <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+                                        <span class="card-kicker" style="margin:0;">Global Event, News &amp; Marker Inspector</span>
+                                        <span id="inspector-badge" class="badge badge-blue mono">ACTIVE</span>
+                                    </div>
+                                    <h3 id="inspector-title" style="font-size:16px; font-weight:700; color:var(--text-primary);">Select a Marker</h3>
+                                    <p id="inspector-meta" class="mono" style="font-size:11px; color:var(--text-muted); margin:4px 0 10px;">Coordinates &amp; Timestamp</p>
+                                    <p id="inspector-summary" style="font-size:13px; color:var(--text-secondary); margin-bottom:10px;">Click any marker on the 3D globe or select an entry from the feed below.</p>
+                                    <div id="inspector-situation" class="report-summary-box" style="margin-bottom:14px; font-size:12px;">Location notes and coordinates appear here when a marker is selected.</div>
+                                    <div class="btn-group">
+                                        <button type="button" id="cite-globe-event-btn" class="btn btn-primary btn-sm" onclick="citeSelectedGlobeEvent()">Cite in MCIA Report</button>
+                                        <a id="open-osiris-globe-btn" href="https://www.osirisai.live/?layers=global_incidents,maritime,earthquakes,cables" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Open in OSIRIS &#8599;</a>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+                                        <span class="form-label" style="margin:0;">Globe News &amp; Telemetry Feed (<span id="globe-feed-count">0</span>)</span>
+                                        <select id="globe-category-filter" class="form-control" style="width:auto; padding:5px 10px; font-size:12px;" onchange="renderGlobeFeedList()">
+                                            <option value="ALL">All Globe Layers</option>
+                                            <option value="NEWS_ALL">All News Overlays</option>
+                                            <option value="Geopolitics & Diplomacy">Geopolitics &amp; Diplomacy</option>
+                                            <option value="Micronation Summits & News">Micronation Summits &amp; News</option>
+                                            <option value="Security & Policy">Security &amp; Policy</option>
+                                            <option value="Security">Security / Incident</option>
+                                            <option value="Maritime">Maritime / Cable</option>
+                                            <option value="Seismic">Seismic / Alert</option>
+                                            <option value="Micronation">Micronation Marker</option>
+                                        </select>
+                                    </div>
+                                    <div id="globe-event-feed" class="event-feed-list"></div>
+                                </div>
+
+                                <details class="url-bar-box">
+                                    <summary class="form-label" style="cursor:pointer; margin:0; font-size:12px;">+ Pin Custom News / Field Bulletin onto 3D Globe</summary>
+                                    <div style="margin-top:12px;">
+                                        <div class="form-group" style="margin-bottom:8px;">
+                                            <input type="text" id="gn-headline" class="form-control" placeholder="News headline (e.g., Summit Communique Signed)">
+                                        </div>
+                                        <div class="form-row-2" style="margin-bottom:8px;">
+                                            <select id="gn-category" class="form-control">
+                                                <option value="Geopolitics & Diplomacy">Geopolitics &amp; Diplomacy</option>
+                                                <option value="Micronation Summits & News">Micronation Summits &amp; News</option>
+                                                <option value="Security & Policy">Security &amp; Policy</option>
+                                            </select>
+                                            <input type="text" id="gn-source" class="form-control" placeholder="Region / Source (e.g., Brussels / Reuters)">
+                                        </div>
+                                        <div class="form-row-2" style="margin-bottom:8px;">
+                                            <input type="number" step="any" id="gn-lat" class="form-control mono" placeholder="Latitude (-90 to 90)">
+                                            <input type="number" step="any" id="gn-lon" class="form-control mono" placeholder="Longitude (-180 to 180)">
+                                        </div>
+                                        <div class="form-group" style="margin-bottom:8px;">
+                                            <textarea id="gn-summary" class="form-control" rows="2" placeholder="Brief summary of the dispatch..."></textarea>
+                                        </div>
+                                        <button type="button" class="btn btn-primary btn-sm" onclick="addCustomGlobeNews()">Plot News on 3D Globe</button>
+                                    </div>
+                                </details>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- OSIRIS 14-Layer Terminal Configurator -->
+                    <div class="card">
+                        <div class="card-header">
+                            <div>
+                                <div class="card-kicker">Real-Time Geospatial &amp; Telemetry Feed</div>
+                                <h2 class="card-title">OSIRIS Live OSINT Terminal (14 Layers)</h2>
+                                <p class="card-desc">
+                                    Configure and launch the 14-layer global OSINT interface (<span class="mono">osirisai.live</span>) across maritime AIS, orbital satellites, public CCTV nodes, submarine cables, global incidents, and atmospheric overlays.
+                                </p>
+                            </div>
+                            <div class="btn-group">
+                                <a id="launch-14-btn" href="https://www.osirisai.live/?layers=maritime,satellites,cctv,cctv_previews,live_news,earthquakes,global_incidents,day_night,cables,sdk_sea,sdk_air,sdk_naval,wind_controls,rain_controls" target="_blank" rel="noopener noreferrer" class="btn btn-primary" onclick="recordAction('LAUNCHED 14-LAYER OSIRIS LIVE MAP')">
+                                    Launch OSIRIS Live Map (14 Layers) &#8599;
+                                </a>
+                                <button type="button" id="toggle-preview-btn" class="btn btn-secondary" onclick="toggleOsirisPreview()">
+                                    Toggle Embedded Viewport
+                                </button>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px;">
+                                <span class="form-label" style="margin:0;">Layer Builder &amp; Mission Presets</span>
+                                <span class="badge badge-blue mono" id="active-layer-badge">14 / 14 Layers Active</span>
+                            </div>
+
+                            <div class="btn-group">
+                                <button type="button" class="btn btn-primary btn-sm preset-btn" data-preset="full" onclick="applyOsirisPreset('full', this)">Command Full 14-Layer</button>
+                                <button type="button" class="btn btn-secondary btn-sm preset-btn" data-preset="maritime" onclick="applyOsirisPreset('maritime', this)">Maritime &amp; Naval</button>
+                                <button type="button" class="btn btn-secondary btn-sm preset-btn" data-preset="air" onclick="applyOsirisPreset('air', this)">Air &amp; Satellite</button>
+                                <button type="button" class="btn btn-secondary btn-sm preset-btn" data-preset="incidents" onclick="applyOsirisPreset('incidents', this)">Global Incidents &amp; News</button>
+                                <button type="button" class="btn btn-ghost btn-sm preset-btn" data-preset="clear" onclick="applyOsirisPreset('clear', this)">Clear All</button>
+                            </div>
+                        </div>
+
+                        <div id="layers-grid" class="layers-grid"></div>
+
+                        <div class="url-bar-box">
+                            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                                <label for="osiris-url-output" class="form-label" style="margin:0; font-size:12px;">Configured OSIRIS Endpoint URL</label>
+                                <span id="layer-load-note" class="mono" style="font-size:11px; color:var(--text-muted);">14 layers enabled</span>
+                            </div>
+                            <div class="url-bar-row">
+                                <input type="text" id="osiris-url-output" class="form-control" readonly>
+                                <button type="button" id="copy-osiris-url-btn" class="btn btn-secondary btn-sm" onclick="copyOsirisUrl()">Copy URL</button>
+                                <a id="open-custom-osiris-btn" href="https://www.osirisai.live/?layers=maritime,satellites,cctv,cctv_previews,live_news,earthquakes,global_incidents,day_night,cables,sdk_sea,sdk_air,sdk_naval,wind_controls,rain_controls" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" onclick="recordAction('OPENED CONFIGURED OSIRIS URL')">Open Configured Feed &#8599;</a>
+                            </div>
+                        </div>
+
+                        <div id="embedded-preview-wrap" class="iframe-wrap hidden">
+                            <div class="iframe-notice">
+                                <span>If <span class="mono">osirisai.live</span> blocks embedded frames in your browser or sandbox, open it directly in a new tab.</span>
+                                <a id="iframe-fallback-link" href="https://www.osirisai.live/?layers=maritime,satellites,cctv,cctv_previews,live_news,earthquakes,global_incidents,day_night,cables,sdk_sea,sdk_air,sdk_naval,wind_controls,rain_controls" target="_blank" rel="noopener noreferrer" style="font-weight:600; color:var(--status-amber);">Open in New Tab &#8599;</a>
+                            </div>
+                            <iframe id="osiris-iframe" class="osiris-iframe" title="OSIRIS Live Viewport" loading="lazy" referrerpolicy="no-referrer"></iframe>
+                        </div>
+
+                        <!-- Compact Live External Intel Wire Summary Strip -->
+                        <div class="wire-strip">
+                            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
+                                <div>
+                                    <span class="card-kicker" style="display:block; margin-bottom:2px;">Live Open-Source Agency Bulletins</span>
+                                    <strong style="font-size:14px; color:var(--text-primary);">External Intel Wire Summary Strip</strong>
+                                </div>
+                                <div class="btn-group">
+                                    <button type="button" id="strip-refresh-wire-btn" class="btn btn-secondary btn-sm" onclick="loadAllWireFeeds(true)">Refresh Wire</button>
+                                    <button type="button" id="strip-open-wire-tab-btn" class="btn btn-primary btn-sm" onclick="switchTab('panel-wire')">Open Full Intel Wire &rarr;</button>
+                                </div>
+                            </div>
+                            <div id="wire-strip-grid" class="wire-strip-grid">
+                                <div class="wire-mini-card">
+                                    <span class="mono" style="font-size:11px; color:var(--text-muted);">Loading external wire bulletins...</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ===========================================================
+                     TAB 2: MICRONATION TRACKER & RESOURCE DIRECTORY
+                     =========================================================== -->
+                <section id="panel-micronations" class="tab-panel hidden">
+                    <div class="two-col-grid">
+                        <!-- Left: Add / Track Micronation -->
+                        <div class="card">
+                            <div class="card-header">
+                                <div>
+                                    <div class="card-kicker">Micronation Registry</div>
+                                    <h2 class="card-title">Track Micronation</h2>
+                                    <p class="card-desc">Record micronation profiles, coordinates, status, and notes, and plot them onto the 3D globe.</p>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="mn-name" class="form-label">Micronation Name</label>
+                                <input type="text" id="mn-name" class="form-control" placeholder="e.g., Republic of Molossia">
+                            </div>
+
+                            <div class="form-row-2">
+                                <div class="form-group">
+                                    <label for="mn-status" class="form-label">Status</label>
+                                    <select id="mn-status" class="form-control">
+                                        <option value="Active">Active</option>
+                                        <option value="Inactive">Inactive</option>
+                                        <option value="Dissolved">Dissolved</option>
+                                        <option value="Observing">Observing</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="mn-founded" class="form-label">Founded / Year</label>
+                                    <input type="text" id="mn-founded" class="form-control mono" placeholder="e.g., 1977">
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="mn-location" class="form-label">Real-World Location / Region</label>
+                                <input type="text" id="mn-location" class="form-control" placeholder="e.g., Dayton, Nevada, USA">
+                            </div>
+
+                            <div class="form-row-2">
+                                <div class="form-group">
+                                    <label for="mn-lat" class="form-label">Latitude (-90 to 90)</label>
+                                    <input type="number" step="any" id="mn-lat" class="form-control mono" placeholder="39.24">
+                                </div>
+                                <div class="form-group">
+                                    <label for="mn-lon" class="form-label">Longitude (-180 to 180)</label>
+                                    <input type="number" step="any" id="mn-lon" class="form-control mono" placeholder="-119.53">
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="mn-notes" class="form-label">Notes &amp; References</label>
+                                <textarea id="mn-notes" class="form-control" rows="3" placeholder="Governance model, diplomatic ties, wiki/archive links, or research notes..."></textarea>
+                            </div>
+
+                            <div id="mn-form-error" class="error-banner hidden"></div>
+
+                            <button type="button" id="add-micronation-btn" class="btn btn-primary btn-full" onclick="addMicronationEntry()">
+                                Save &amp; Track Micronation
+                            </button>
+                        </div>
+
+                        <!-- Right: Tracked Micronations List + Resource Directory -->
+                        <div style="display:flex; flex-direction:column; gap:24px;">
+                            <div class="card" style="margin-bottom:0;">
+                                <div class="card-header" style="margin-bottom:14px;">
+                                    <div>
+                                        <div class="card-kicker">Tracked Entities (<span id="mn-total-count">0</span>)</div>
+                                        <h2 class="card-title">Micronation Tracker</h2>
+                                    </div>
+                                </div>
+
+                                <div class="form-row-2" style="margin-bottom:16px;">
+                                    <input type="search" id="mn-search-input" class="form-control" placeholder="Search name, location, or notes..." oninput="renderMicronations()">
+                                    <select id="mn-status-filter" class="form-control" onchange="renderMicronations()">
+                                        <option value="ALL">All Statuses</option>
+                                        <option value="Active">Active</option>
+                                        <option value="Inactive">Inactive</option>
+                                        <option value="Dissolved">Dissolved</option>
+                                        <option value="Observing">Observing</option>
+                                    </select>
+                                </div>
+
+                                <div id="micronations-list"></div>
+                            </div>
+
+                            <div class="card" style="margin-bottom:0;">
+                                <div class="card-header" style="margin-bottom:14px;">
+                                    <div>
+                                        <div class="card-kicker">Open References &amp; Directories</div>
+                                        <h2 class="card-title">Micronation Resource Directory</h2>
+                                        <p class="card-desc">Public wikis, lists, archives, and indexes for researching micronations.</p>
+                                    </div>
+                                </div>
+
+                                <div class="btn-group" style="margin-bottom:14px;" id="res-category-filters">
+                                    <button type="button" class="btn btn-primary btn-sm res-filter-btn" data-cat="ALL" onclick="setResourceCategory('ALL', this)">All Resources</button>
+                                    <button type="button" class="btn btn-secondary btn-sm res-filter-btn" data-cat="Wikis & Lists" onclick="setResourceCategory('Wikis & Lists', this)">Wikis &amp; Lists</button>
+                                    <button type="button" class="btn btn-secondary btn-sm res-filter-btn" data-cat="Archives" onclick="setResourceCategory('Archives', this)">Archives</button>
+                                    <button type="button" class="btn btn-secondary btn-sm res-filter-btn" data-cat="Directories" onclick="setResourceCategory('Directories', this)">Directories</button>
+                                </div>
+
+                                <div id="resources-list" class="portal-cards-grid" style="margin-top:0; margin-bottom:18px;"></div>
+
+                                <div class="url-bar-box">
+                                    <div class="form-label" style="font-size:12px; margin-bottom:8px;">Add Custom Research Resource</div>
+                                    <div class="form-row-2" style="margin-bottom:8px;">
+                                        <input type="text" id="res-title-input" class="form-control" placeholder="Resource title">
+                                        <select id="res-cat-input" class="form-control">
+                                            <option value="Wikis & Lists">Wikis &amp; Lists</option>
+                                            <option value="Archives">Archives</option>
+                                            <option value="Directories">Directories</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-row-2" style="margin-bottom:8px;">
+                                        <input type="url" id="res-url-input" class="form-control mono" style="font-size:12px;" placeholder="https://...">
+                                        <input type="text" id="res-desc-input" class="form-control" placeholder="Short description">
+                                    </div>
+                                    <button type="button" class="btn btn-secondary btn-sm" onclick="addCustomResource()">Add Resource</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ===========================================================
+                     TAB 3: EXTERNAL INTEL WIRE
+                     =========================================================== -->
+                <section id="panel-wire" class="tab-panel hidden">
+                    <div class="card">
+                        <div class="card-header">
+                            <div>
+                                <div class="card-kicker">Official Open-Source Advisories &amp; Press Releases</div>
+                                <h2 class="card-title">External Intelligence Wire</h2>
+                                <p class="card-desc">
+                                    Filterable open-source bulletins and advisories with one-click push into the Intelligence Reports &amp; Briefings composer.
+                                </p>
+                            </div>
+                            <div class="btn-group">
+                                <span id="wire-last-updated" class="badge badge-slate mono">Syncing feeds...</span>
+                                <button type="button" id="refresh-wire-btn" class="btn btn-primary btn-sm" onclick="loadAllWireFeeds(true)">Refresh Live Feeds</button>
+                            </div>
+                        </div>
+
+                        <div id="wire-health-row" class="feed-health-row"></div>
+
+                        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;">
+                            <div class="btn-group" id="wire-agency-filters">
+                                <button type="button" class="btn btn-primary btn-sm wire-filter-btn" data-agency="ALL" onclick="setWireAgencyFilter('ALL', this)">All Sources</button>
+                                <button type="button" class="btn btn-secondary btn-sm wire-filter-btn" data-agency="DHS / CISA" onclick="setWireAgencyFilter('DHS / CISA', this)">DHS / CISA</button>
+                                <button type="button" class="btn btn-secondary btn-sm wire-filter-btn" data-agency="FBI" onclick="setWireAgencyFilter('FBI', this)">FBI</button>
+                                <button type="button" class="btn btn-secondary btn-sm wire-filter-btn" data-agency="CIA" onclick="setWireAgencyFilter('CIA', this)">CIA</button>
+                                <button type="button" class="btn btn-secondary btn-sm wire-filter-btn" data-agency="NSA / ODNI" onclick="setWireAgencyFilter('NSA / ODNI', this)">NSA / ODNI</button>
+                                <button type="button" class="btn btn-secondary btn-sm wire-filter-btn" data-agency="STATE / UN" onclick="setWireAgencyFilter('STATE / UN', this)">STATE / UN</button>
+                            </div>
+                            <div style="flex:1; min-width:240px; max-width:360px;">
+                                <input type="search" id="wire-search-input" class="form-control" placeholder="Filter bulletins by keyword, CVE, or topic..." oninput="renderWireItems()">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="wire-items-container"></div>
+
+                    <div class="card">
+                        <div class="card-header" style="margin-bottom:8px;">
+                            <div>
+                                <div class="card-kicker">Direct Official Channels</div>
+                                <h3 class="card-title">Primary Open-Source Reference Channels</h3>
+                            </div>
+                        </div>
+                        <div class="portal-cards-grid">
+                            <div class="portal-launch-card">
+                                <div>
+                                    <span class="badge badge-agency-dhs">DHS / NTAS</span>
+                                    <div style="font-weight:700; font-size:14px; margin-top:6px;">National Terrorism Advisory System</div>
+                                    <p style="font-size:12px; color:var(--text-secondary); margin-top:4px;">Public threat bulletins and advisories.</p>
+                                </div>
+                                <a href="https://www.dhs.gov/national-terrorism-advisory-system" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Open DHS NTAS &#8599;</a>
+                            </div>
+                            <div class="portal-launch-card">
+                                <div>
+                                    <span class="badge badge-agency-dhs">CISA</span>
+                                    <div style="font-weight:700; font-size:14px; margin-top:6px;">Cybersecurity Advisories &amp; KEV</div>
+                                    <p style="font-size:12px; color:var(--text-secondary); margin-top:4px;">Vulnerability bulletins and Known Exploited Vulnerabilities.</p>
+                                </div>
+                                <a href="https://www.cisa.gov/news-events/cybersecurity-advisories" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Open CISA Alerts &#8599;</a>
+                            </div>
+                            <div class="portal-launch-card">
+                                <div>
+                                    <span class="badge badge-agency-fbi">FBI</span>
+                                    <div style="font-weight:700; font-size:14px; margin-top:6px;">FBI National Press Releases</div>
+                                    <p style="font-size:12px; color:var(--text-secondary); margin-top:4px;">Public law enforcement and counterintelligence releases.</p>
+                                </div>
+                                <a href="https://www.fbi.gov/news/press-releases" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Open FBI Newsroom &#8599;</a>
+                            </div>
+                            <div class="portal-launch-card">
+                                <div>
+                                    <span class="badge badge-agency-cia">CIA</span>
+                                    <div style="font-weight:700; font-size:14px; margin-top:6px;">CIA Newsroom &amp; Reading Room</div>
+                                    <p style="font-size:12px; color:var(--text-secondary); margin-top:4px;">Public statements and archival reading room entries.</p>
+                                </div>
+                                <a href="https://www.cia.gov/stories/view-all/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Open CIA Stories &#8599;</a>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ===========================================================
+                     TAB 4: INTELLIGENCE REPORTS & BRIEFINGS
+                     =========================================================== -->
+                <section id="panel-reports" class="tab-panel hidden">
+                    <div class="two-col-grid">
+                        <div class="card">
+                            <div class="card-header">
+                                <div>
+                                    <div class="card-kicker">Structured Filing</div>
+                                    <h2 class="card-title">New Intelligence Report</h2>
+                                    <p class="card-desc">Stamps your officer identity and syncs to <span class="mono">Intelligence_Reports</span> when a Google Sheets webhook is configured.</p>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="rep-subject" class="form-label">Subject</label>
+                                <input type="text" id="rep-subject" class="form-control" placeholder="e.g., North Atlantic AIS Vessel Deviation">
+                            </div>
+
+                            <div class="form-row-2">
+                                <div class="form-group">
+                                    <label for="rep-class" class="form-label">Classification</label>
+                                    <select id="rep-class" class="form-control">
+                                        <option value="UNCLASSIFIED">UNCLASSIFIED</option>
+                                        <option value="INTERNAL / MCIA USE">INTERNAL / MCIA USE</option>
+                                        <option value="RESTRICTED">RESTRICTED</option>
+                                        <option value="CONFIDENTIAL">CONFIDENTIAL</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="rep-layer" class="form-label">Primary OSIRIS Layer</label>
+                                    <select id="rep-layer" class="form-control mono" style="font-size:12px;">
+                                        <option value="Full 14-Layer Feed">Full 14-Layer Feed</option>
+                                        <option value="maritime">maritime</option>
+                                        <option value="satellites">satellites</option>
+                                        <option value="cctv / cctv_previews">cctv / cctv_previews</option>
+                                        <option value="live_news">live_news</option>
+                                        <option value="earthquakes">earthquakes</option>
+                                        <option value="global_incidents">global_incidents</option>
+                                        <option value="cables">cables</option>
+                                        <option value="sdk_sea / sdk_naval">sdk_sea / sdk_naval</option>
+                                        <option value="sdk_air">sdk_air</option>
+                                        <option value="External / Non-OSIRIS">External / Non-OSIRIS</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="rep-summary" class="form-label">Executive Summary</label>
+                                <input type="text" id="rep-summary" class="form-control" placeholder="Concise summary for index &amp; spreadsheet...">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="rep-assessment" class="form-label">Detailed Assessment</label>
+                                <textarea id="rep-assessment" class="form-control" rows="5" placeholder="Document verified observations, coordinates, timestamps, and source context..."></textarea>
+                            </div>
+
+                            <div id="rep-form-error" class="error-banner hidden"></div>
+
+                            <button type="button" id="submit-report-btn" class="btn btn-primary btn-full" onclick="handleReportSubmit()">
+                                Submit &amp; Sync Report
+                            </button>
+                        </div>
+
+                        <div>
+                            <div class="card">
+                                <div class="card-header" style="margin-bottom:14px;">
+                                    <div>
+                                        <div class="card-kicker">MCIA Registry</div>
+                                        <h2 class="card-title">Saved Briefings &amp; Intelligence Reports (<span id="reports-total">0</span>)</h2>
+                                    </div>
+                                    <div class="btn-group">
+                                        <button type="button" id="bulk-sync-reports-btn" class="btn btn-secondary btn-sm" onclick="syncAllPendingReports()">
+                                            Sync Pending (<span id="reports-pending-count">0</span>)
+                                        </button>
+                                        <button type="button" id="export-reports-md" class="btn btn-secondary btn-sm" onclick="exportReportsMarkdown()">Markdown</button>
+                                        <button type="button" id="export-reports-json" class="btn btn-secondary btn-sm" onclick="exportReportsJson()">JSON</button>
+                                    </div>
+                                </div>
+
+                                <div class="form-row-2">
+                                    <input type="search" id="report-filter-search" class="form-control" placeholder="Search subject, summary, officer, or assessment..." oninput="renderReports()">
+                                    <select id="report-filter-class" class="form-control" onchange="renderReports()">
+                                        <option value="ALL">All Classifications</option>
+                                        <option value="UNCLASSIFIED">UNCLASSIFIED</option>
+                                        <option value="INTERNAL / MCIA USE">INTERNAL / MCIA USE</option>
+                                        <option value="RESTRICTED">RESTRICTED</option>
+                                        <option value="CONFIDENTIAL">CONFIDENTIAL</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div id="reports-container"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ===========================================================
+                     TAB 5: MCIA-01 CONSOLE & APPROVALS
+                     =========================================================== -->
+                <section id="panel-approvals" class="tab-panel hidden">
+                    <div id="approvals-restricted-card" class="card hidden">
+                        <div class="card-header" style="margin-bottom:8px;">
+                            <div>
+                                <div class="card-kicker">Account Restriction</div>
+                                <h2 class="card-title">Restricted to <span class="mono">MCIA-01</span></h2>
+                                <p class="card-desc">
+                                    Account vetting and passcode rotation require signing in as <span class="mono">MCIA-01</span>.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="approvals-admin-panel" class="card">
+                        <div class="card-header">
+                            <div>
+                                <div class="card-kicker"><span class="mono">MCIA-01</span> Console</div>
+                                <h2 class="card-title">Account Approvals &amp; Credential Controls (<span id="approvals-count">0</span>)</h2>
+                                <p class="card-desc">
+                                    Review <span class="mono">PENDING_APPROVAL</span> accounts and rotate the <span class="mono">MCIA-01</span> passcode.
+                                </p>
+                            </div>
+                            <div class="btn-group">
+                                <button type="button" class="btn btn-secondary btn-sm" onclick="switchAuthMode('register'); handleSignOut();">Open Registration Form</button>
+                            </div>
+                        </div>
+
+                        <div class="url-bar-box" style="margin-bottom:20px;">
+                            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+                                <span class="form-label" style="margin:0; font-size:13px;"><span class="mono">MCIA-01</span> Passcode Rotation</span>
+                                <span class="badge badge-synced mono">ACTIVE CREDENTIAL</span>
+                            </div>
+                            <div class="form-row-2" style="margin-bottom:8px;">
+                                <input type="password" id="admin-new-pass" class="form-control mono" placeholder="New passcode (min 6 chars)">
+                                <input type="password" id="admin-confirm-pass" class="form-control mono" placeholder="Confirm new passcode">
+                            </div>
+                            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
+                                <span id="admin-rotate-status" class="mono" style="font-size:11px; color:var(--text-muted);">Ready</span>
+                                <button type="button" class="btn btn-primary btn-sm" onclick="rotateAdminPasscode()">Rotate Passcode</button>
+                            </div>
+                        </div>
+
+                        <div id="approvals-list-container"></div>
+                    </div>
+                </section>
+
+                <!-- ===========================================================
+                     TAB 6: ACCESS AUDIT LOG & GOOGLE SHEETS CODE.GS MODAL
+                     =========================================================== -->
+                <section id="panel-audit" class="tab-panel hidden">
+                    <div class="card">
+                        <div class="card-header">
+                            <div>
+                                <div class="card-kicker">Telemetry &amp; Spreadsheet Synchronization</div>
+                                <h2 class="card-title">Google Sheets Webhook &amp; <span class="mono">Code.gs</span> Setup</h2>
+                                <p class="card-desc">
+                                    Configure a Google Apps Script Web App (<span class="mono">/exec</span>) endpoint to append rows to <span class="mono">Access_Log</span> and <span class="mono">Intelligence_Reports</span>.
+                                </p>
+                            </div>
+                            <div class="btn-group">
+                                <button type="button" class="btn btn-primary btn-sm" onclick="openSheetsModal()">Configure Webhook &amp; Code.gs</button>
+                                <button type="button" class="btn btn-secondary btn-sm" onclick="testWebhookConnection()">Test Endpoint</button>
+                            </div>
+                        </div>
+
+                        <div class="url-bar-box" style="margin-bottom:14px;">
+                            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                                <span class="form-label" style="margin:0; font-size:12px;">Active Webhook Endpoint</span>
+                                <span id="audit-panel-webhook-status" class="badge badge-slate mono">Not Configured</span>
+                            </div>
+                            <div style="margin-top:8px; font-family:var(--font-mono); font-size:12px; color:var(--text-secondary); word-break:break-all;" id="audit-panel-webhook-url">No webhook URL configured.</div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <div>
+                                <div class="card-kicker">Session &amp; Security Log</div>
+                                <h2 class="card-title">Access Audit Log (<span id="audit-total">0</span>)</h2>
+                                <p class="card-desc">Records sign-in/out events, account decisions, passcode rotations, and <span class="mono">PERMANENT_LOCKOUT_5_OF_5</span> events.</p>
+                            </div>
+                            <div class="btn-group">
+                                <button type="button" id="bulk-sync-audit-btn" class="btn btn-secondary btn-sm" onclick="syncAllPendingAudit()">Retry Unsynced Entries</button>
+                                <button type="button" id="export-audit-csv" class="btn btn-secondary btn-sm" onclick="exportAuditCsv()">Export Audit CSV</button>
+                            </div>
+                        </div>
+
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Timestamp (UTC)</th>
+                                        <th>Officer ID / Name</th>
+                                        <th>Rank / Role</th>
+                                        <th>Action</th>
+                                        <th>Google Sheet Sync</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="audit-tbody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+
+        <footer class="app-footer">
+            <div class="container footer-inner">
+                <span>Merovanian Central Intelligence Agency (MCIA) &bull; Independent of Department of National Security &bull; 46 Active Proclamations</span>
+                <span class="mono">3D Globe &bull; Micronations &bull; OSIRIS 14-Layer &bull; Intel Wire &bull; Reports &bull; Audit Log</span>
+            </div>
+        </footer>
+    </div>
+
+    <!-- =====================================================================
+         3. SETTINGS MODAL (THEME, GLOBE OVERLAYS & UI PREFERENCES)
+         ===================================================================== -->
+    <div id="settings-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="settings-modal-title">
+        <div class="modal-card" style="max-width:540px;">
+            <div class="card-header">
+                <div>
+                    <div class="card-kicker">Portal &amp; Globe Preferences</div>
+                    <h2 id="settings-modal-title" class="card-title">Display &amp; Globe Settings</h2>
+                </div>
+                <button type="button" class="btn btn-ghost btn-sm" onclick="closeSettingsModal()" aria-label="Close settings">&#10005;</button>
             </div>
 
-            <div id="gov-verify-panel" class="hidden border-t border-slate-200 py-5 grid grid-cols-1 md:grid-cols-2 gap-6 text-slate-700">
-                <div class="flex items-start space-x-3.5">
-                    <div class="p-2.5 rounded-full bg-state-navyMid text-white shrink-0">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M8 14v3m4-3v3m4-3v3M3 21h18M3 10h18M3 7l9-4 9 4M4 10h16v11H4V10z"/>
-                        </svg>
-                    </div>
-                    <div>
-                        <p class="font-bold text-slate-900 mb-1">Official National Government Portal</p>
-                        <p class="text-slate-600 leading-relaxed">Published by the Executive Government of the Republic of Merovana to provide constitutional records, Merovanian Municipal Laws, national history, diplomatic registries, and citizen services.</p>
-                    </div>
+            <div class="form-group">
+                <span class="form-label">Appearance Theme</span>
+                <div class="auth-mode-switch" style="margin-bottom:6px;">
+                    <button type="button" id="set-theme-dark-btn" class="auth-mode-btn active" onclick="setThemeMode('dark')">Dark Mode (Tactical)</button>
+                    <button type="button" id="set-theme-light-btn" class="auth-mode-btn" onclick="setThemeMode('light')">Light Mode (Daylight)</button>
                 </div>
-                <div class="flex items-start space-x-3.5">
-                    <div class="p-2.5 rounded-full bg-emerald-800 text-white shrink-0">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
-                        </svg>
-                    </div>
-                    <div>
-                        <p class="font-bold text-slate-900 mb-1">Authenticated Civic &amp; Legal Records</p>
-                        <p class="text-slate-600 leading-relaxed">All proclamations, treaties, statutory codes, historical archives, and Merovanian Municipal Laws published here reflect ratified enactments and records of the Merovanian government.</p>
-                    </div>
-                </div>
+                <span class="form-helper">Updates portal surfaces and switches the 3D globe ocean, landmass, and label palette.</span>
+            </div>
+
+            <div class="form-group" style="border-top:1px solid var(--border-light); padding-top:14px;">
+                <span class="form-label">3D Globe Overlay Layers</span>
+                <label class="checkbox-row" style="margin-bottom:10px;">
+                    <input type="checkbox" id="pref-auto-rotate" checked onchange="updatePreferenceFromModal()">
+                    <span>Auto-Rotate 3D Globe when idle</span>
+                </label>
+                <label class="checkbox-row" style="margin-bottom:10px;">
+                    <input type="checkbox" id="pref-country-labels" checked onchange="updatePreferenceFromModal()">
+                    <span>Show Country &amp; Region Labels on Globe</span>
+                </label>
+                <label class="checkbox-row" style="margin-bottom:10px;">
+                    <input type="checkbox" id="pref-news-pins" checked onchange="updatePreferenceFromModal()">
+                    <span>Show Global &amp; Micronational News Pins on Globe</span>
+                </label>
+                <label class="checkbox-row" style="margin-bottom:0;">
+                    <input type="checkbox" id="pref-graticule" checked onchange="updatePreferenceFromModal()">
+                    <span>Show Latitude / Longitude Graticule Grid</span>
+                </label>
+            </div>
+
+            <div class="form-group" style="border-top:1px solid var(--border-light); padding-top:14px;">
+                <span class="form-label">Interface Density</span>
+                <label class="checkbox-row" style="margin-bottom:0;">
+                    <input type="checkbox" id="pref-compact-density" onchange="updatePreferenceFromModal()">
+                    <span>Compact card &amp; list spacing</span>
+                </label>
+            </div>
+
+            <div style="border-top:1px solid var(--border-light); padding-top:14px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                <button type="button" class="btn btn-danger-outline btn-sm" onclick="resetPortalPreferences()">Reset Preferences</button>
+                <button type="button" class="btn btn-primary btn-sm" onclick="closeSettingsModal()">Done</button>
             </div>
         </div>
     </div>
 
-    <!-- 2. White House-Style Centered Presidential Header & Classical Navigation -->
-    <header class="bg-white text-state-ink border-b border-stone-300">
-        <div class="border-b border-stone-200 bg-white">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-3">
-                <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] font-bold uppercase tracking-[0.14em] text-slate-600">
-                    <a href="#bulletins" class="hover:text-state-crimson transition">Briefing Room</a>
-                    <span class="text-stone-300">&bull;</span>
-                    <a href="#history" class="hover:text-state-crimson transition">National History</a>
-                    <span class="text-stone-300">&bull;</span>
-                    <a href="#statements" class="hover:text-state-crimson transition">Official Statements</a>
-                    <span class="text-stone-300">&bull;</span>
-                    <a href="#constitution" class="hover:text-state-crimson transition">Constitution</a>
-                    <span class="text-stone-300">&bull;</span>
-                    <a href="#laws" class="hover:text-state-crimson transition">Municipal Laws (MML)</a>
-                    <span class="text-stone-300">&bull;</span>
-                    <a href="#secretaries" class="hover:text-state-crimson transition">Secretaries</a>
-                    <span class="text-stone-300">&bull;</span>
-                    <a href="#departments" class="hover:text-state-crimson transition">The Cabinet</a>
-                    <span class="text-stone-300">&bull;</span>
-                    <a href="#citizen-portal" class="hover:text-state-crimson transition">Write to the President</a>
+    <!-- =====================================================================
+         4. GOOGLE SHEETS CONFIGURATION & CODE.GS MODAL (#sheets-modal)
+         ===================================================================== -->
+    <div id="sheets-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="sheets-modal-title">
+        <div class="modal-card">
+            <div class="card-header">
+                <div>
+                    <div class="card-kicker">Spreadsheet Integration</div>
+                    <h2 id="sheets-modal-title" class="card-title">Google Sheets Webhook &amp; <span class="mono">Code.gs</span> Setup</h2>
                 </div>
-
-                <div class="relative w-full sm:w-64 lg:w-72">
-                    <label for="site-search" class="sr-only">Search Merovanian laws, history, statements, bulletins, and ministries</label>
-                    <input type="search" id="site-search" placeholder="Search MML laws, history, constitution..." class="w-full pl-3 pr-9 py-1.5 rounded-none border border-stone-300 bg-state-stone text-slate-900 placeholder-slate-500 text-xs focus:outline-none focus:border-state-navyMid">
-                    <button type="button" id="search-clear-btn" aria-label="Search" class="absolute inset-y-0 right-0 px-2.5 flex items-center text-state-navyMid hover:text-state-crimson transition">
-                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
-                        </svg>
-                    </button>
-                </div>
-            </div>
-        </div>
-
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7 sm:py-9 text-center">
-            <a href="#" class="inline-flex flex-col items-center group focus:outline-none">
-                <div class="w-20 h-20 sm:w-24 sm:h-24 mb-3 flex items-center justify-center">
-                    <svg class="w-full h-full" viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Executive Crest of the Republic of Merovana">
-                        <circle cx="48" cy="48" r="45" fill="#FAF8F5" stroke="#9A6B26" stroke-width="1.5"/>
-                        <circle cx="48" cy="48" r="40" fill="#7F1D1D" stroke="#C59B27" stroke-width="1.4"/>
-                        <circle cx="48" cy="48" r="35" stroke="#FDE68A" stroke-width="0.7" stroke-dasharray="2 2"/>
-                        <path d="M24 39L48 25L72 39H24Z" fill="#FAF8F5" stroke="#C59B27" stroke-width="1.2"/>
-                        <rect x="27" y="39" width="42" height="3" fill="#C59B27"/>
-                        <rect x="29" y="42" width="3.2" height="17" fill="#FAF8F5"/>
-                        <rect x="36" y="42" width="3.2" height="17" fill="#FAF8F5"/>
-                        <rect x="43" y="42" width="3.2" height="17" fill="#FAF8F5"/>
-                        <rect x="50" y="42" width="3.2" height="17" fill="#FAF8F5"/>
-                        <rect x="57" y="42" width="3.2" height="17" fill="#FAF8F5"/>
-                        <rect x="64" y="42" width="3.2" height="17" fill="#FAF8F5"/>
-                        <rect x="25" y="59" width="46" height="3.5" fill="#FAF8F5"/>
-                        <rect x="22" y="62.5" width="52" height="3" fill="#C59B27"/>
-                        <path d="M48 29.5L49 32L51.6 32.2L49.6 33.8L50.2 36.3L48 34.9L45.8 36.3L46.4 33.8L44.4 32.2L47 32L48 29.5Z" fill="#991B1B"/>
-                    </svg>
-                </div>
-                <span class="text-[11px] font-bold uppercase tracking-[0.28em] text-state-crimson">
-                    Liberty House &bull; District of Bazandia
-                </span>
-                <span class="font-serif text-2xl sm:text-4xl lg:text-[42px] font-bold tracking-[0.06em] text-state-navy uppercase mt-1">
-                    The Republic of Merovana
-                </span>
-                <span class="mt-2 h-0.5 w-20 bg-state-crimson"></span>
-            </a>
-        </div>
-
-        <!-- Main Menu -->
-        <div class="border-t border-stone-200 bg-white">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="flex items-center justify-center">
-                    <nav class="hidden md:flex items-center space-x-1 lg:space-x-2" aria-label="Primary Government Navigation">
-                        <a href="#about-merovana" class="px-3 lg:px-3.5 py-3.5 text-xs font-bold uppercase tracking-[0.15em] text-state-crimson border-b-2 border-state-crimson hover:bg-state-stone transition">
-                            The Administration
-                        </a>
-                        <a href="#history" class="px-3 lg:px-3.5 py-3.5 text-xs font-bold uppercase tracking-[0.15em] text-state-navy border-b-2 border-transparent hover:text-state-crimson hover:border-state-crimson hover:bg-state-stone transition">
-                            History
-                        </a>
-                        <a href="#constitution" class="px-3 lg:px-3.5 py-3.5 text-xs font-bold uppercase tracking-[0.15em] text-state-navy border-b-2 border-transparent hover:text-state-crimson hover:border-state-crimson hover:bg-state-stone transition">
-                            Constitution
-                        </a>
-                        <a href="#laws" class="px-3 lg:px-3.5 py-3.5 text-xs font-bold uppercase tracking-[0.15em] text-state-navy border-b-2 border-transparent hover:text-state-crimson hover:border-state-crimson hover:bg-state-stone transition">
-                            Laws (MML)
-                        </a>
-                        <a href="#statements" class="px-3 lg:px-3.5 py-3.5 text-xs font-bold uppercase tracking-[0.15em] text-state-navy border-b-2 border-transparent hover:text-state-crimson hover:border-state-crimson hover:bg-state-stone transition">
-                            Statements
-                        </a>
-                        <a href="#proclamations" class="px-3 lg:px-3.5 py-3.5 text-xs font-bold uppercase tracking-[0.15em] text-state-navy border-b-2 border-transparent hover:text-state-crimson hover:border-state-crimson hover:bg-state-stone transition">
-                            Proclamations
-                        </a>
-                        <a href="#secretaries" class="px-3 lg:px-3.5 py-3.5 text-xs font-bold uppercase tracking-[0.15em] text-state-navy border-b-2 border-transparent hover:text-state-crimson hover:border-state-crimson hover:bg-state-stone transition">
-                            Secretaries
-                        </a>
-                        <a href="#departments" class="px-3 lg:px-3.5 py-3.5 text-xs font-bold uppercase tracking-[0.15em] text-state-navy border-b-2 border-transparent hover:text-state-crimson hover:border-state-crimson hover:bg-state-stone transition">
-                            Cabinet &amp; Ministries
-                        </a>
-                        <a href="#citizen-portal" class="px-3 lg:px-3.5 py-3.5 text-xs font-bold uppercase tracking-[0.15em] text-state-navy border-b-2 border-transparent hover:text-state-crimson hover:border-state-crimson hover:bg-state-stone transition">
-                            Get Involved
-                        </a>
-                    </nav>
-
-                    <div class="flex md:hidden items-center justify-between w-full py-2.5">
-                        <span class="text-xs font-bold uppercase tracking-widest text-state-crimson">Executive Menu</span>
-                        <button id="mobile-nav-btn" type="button" aria-expanded="false" aria-controls="mobile-nav-drawer" class="p-2 rounded text-state-navy hover:bg-state-stone focus:outline-none focus:ring-2 focus:ring-state-crimson">
-                            <span class="sr-only">Open navigation menu</span>
-                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
-                            </svg>
-                        </button>
-                    </div>
-                </div>
+                <button type="button" id="close-sheets-modal-btn" class="btn btn-ghost btn-sm" onclick="closeSheetsModal()" aria-label="Close modal">&#10005;</button>
             </div>
 
-            <!-- Live Preview Strip & Expandable Panel for Meriden, Connecticut -->
-            <div class="bg-state-navy text-white border-t border-stone-800">
-                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
-                    <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
-                        <span class="inline-flex items-center gap-1.5 font-bold uppercase tracking-widest text-amber-300 text-[11px]">
-                            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                            Meriden, CT Live Preview
-                        </span>
-                        <span class="text-stone-500">|</span>
-                        <span id="meriden-live-clock" class="font-mono text-stone-200">Sat, Dec 12 • 10:46 PM EST</span>
-                        <span class="text-stone-500">|</span>
-                        <span id="meriden-live-weather" class="font-semibold text-amber-200">29°F Clear • Wind S 1 mph</span>
-                        <span class="hidden sm:inline text-stone-500">|</span>
-                        <span class="hidden sm:inline text-stone-300">H: 47°F • L: 29°F</span>
-                    </div>
-
-                    <div class="flex items-center gap-2">
-                        <button type="button" id="meriden-preview-toggle" aria-expanded="false" aria-controls="meriden-live-drawer" class="px-2.5 py-1 bg-state-navyMid hover:bg-state-crimson text-[11px] font-bold uppercase tracking-wider text-white transition">
-                            Expand Live Feed
-                        </button>
-                        <button type="button" id="meriden-refresh-btn" title="Refresh local readout" class="px-2 py-1 border border-stone-600 hover:border-amber-300 text-[11px] font-bold uppercase tracking-wider text-stone-200 hover:text-amber-300 transition">
-                            Sync
-                        </button>
-                    </div>
-                </div>
-
-                <div id="meriden-live-drawer" class="hidden border-t border-stone-700 bg-state-stone text-state-ink">
-                    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-                        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-stone-200">
-                            <div class="flex flex-wrap gap-1.5" role="tablist" aria-label="Meriden Connecticut Live Preview Tabs">
-                                <button type="button" data-meriden-tab="weather" class="meriden-tab-btn px-3 py-1 text-[11px] font-bold uppercase tracking-wider bg-state-crimson text-white transition">Weather &amp; Clock</button>
-                                <button type="button" data-meriden-tab="news" class="meriden-tab-btn px-3 py-1 text-[11px] font-bold uppercase tracking-wider bg-white text-state-navy border border-stone-300 hover:border-state-crimson transition">Local Dispatches</button>
-                                <button type="button" data-meriden-tab="civic" class="meriden-tab-btn px-3 py-1 text-[11px] font-bold uppercase tracking-wider bg-white text-state-navy border border-stone-300 hover:border-state-crimson transition">City Hall &amp; KMMK</button>
-                            </div>
-                            <span id="meriden-sync-status" class="text-[11px] font-mono text-slate-600">Updated: Dec 12, 2026 • 10:46 PM EST</span>
-                        </div>
-
-                        <!-- Tab 1: Weather & Clock -->
-                        <div data-meriden-panel="weather" class="meriden-tab-panel grid grid-cols-1 md:grid-cols-4 gap-4 text-xs">
-                            <div class="bg-white border border-stone-200 p-3.5">
-                                <p class="text-[10px] font-bold uppercase tracking-widest text-state-crimson">Current Conditions</p>
-                                <p class="font-serif text-2xl font-bold text-state-navy mt-1">29°F <span class="font-sans text-sm font-semibold text-slate-700">Clear</span></p>
-                                <p class="text-slate-600 mt-1">Humidity: 79% • Precip: 0%</p>
-                            </div>
-                            <div class="bg-white border border-stone-200 p-3.5">
-                                <p class="text-[10px] font-bold uppercase tracking-widest text-state-navyMid">Today &amp; Tonight</p>
-                                <p class="font-bold text-state-navy text-sm mt-1">High 47°F / Low 29°F</p>
-                                <p class="text-slate-600 mt-1">Wind: 1 mph from South (daytime W 10 mph)</p>
-                            </div>
-                            <div class="bg-white border border-stone-200 p-3.5">
-                                <p class="text-[10px] font-bold uppercase tracking-widest text-state-gold">Upcoming Outlook</p>
-                                <p class="font-bold text-state-navy text-sm mt-1">Sun: 52°F / Mon: 61°F</p>
-                                <p class="text-slate-600 mt-1">Partly sunny Sun; heavy rain expected Mon (85%)</p>
-                            </div>
-                            <div class="bg-white border border-stone-200 p-3.5">
-                                <p class="text-[10px] font-bold uppercase tracking-widest text-slate-600">Meriden Local Time</p>
-                                <p id="meriden-drawer-clock" class="font-mono text-sm font-bold text-state-navy mt-1">10:46:00 PM EST</p>
-                                <p class="text-slate-600 mt-1">Meriden, CT • ZIP 06450 / 06451</p>
-                            </div>
-                        </div>
-
-                        <!-- Tab 2: Local Dispatches -->
-                        <div data-meriden-panel="news" class="meriden-tab-panel hidden grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-                            <div class="bg-white border border-stone-200 p-3.5">
-                                <span class="text-[10px] font-bold uppercase tracking-widest text-state-crimson">Local Police Report • Dec 11, 2026</span>
-                                <p class="font-bold text-state-navy text-sm mt-1">Arrests in South Vine Street Incident</p>
-                                <p class="text-slate-700 mt-1">Meriden police arrested two juveniles following a stabbing and attempted robbery on South Vine Street; investigation remains active.</p>
-                            </div>
-                            <div class="bg-white border border-stone-200 p-3.5">
-                                <span class="text-[10px] font-bold uppercase tracking-widest text-state-navyMid">Federal &amp; Local Enforcement • Dec 9, 2026</span>
-                                <p class="font-bold text-state-navy text-sm mt-1">Federal Charges Announced in Meriden Hotel Case</p>
-                                <p class="text-slate-700 mt-1">Federal and Meriden law enforcement reported charges tied to an investigation involving minor victims at local hotels.</p>
-                            </div>
-                        </div>
-
-                        <!-- Tab 3: City Hall & KMMK -->
-                        <div data-meriden-panel="civic" class="meriden-tab-panel hidden grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
-                            <div class="bg-white border border-stone-200 p-3.5">
-                                <span class="text-[10px] font-bold uppercase tracking-widest text-state-crimson">Municipal Calendar</span>
-                                <p class="font-bold text-state-navy text-sm mt-1">142 East Main Street, Meriden</p>
-                                <p class="text-slate-700 mt-1">City Council met Dec 7; Library Board of Trustees scheduled Mon, Dec 14, 2026; Civilian Police Review Board Thu, Dec 17, 2026.</p>
-                            </div>
-                            <div class="bg-white border border-stone-200 p-3.5">
-                                <span class="text-[10px] font-bold uppercase tracking-widest text-state-navyMid">Meriden Markham Airport (KMMK)</span>
-                                <p class="font-bold text-state-navy text-sm mt-1">Elev. 103 ft • 3 mi SW of Meriden</p>
-                                <p class="text-slate-700 mt-1">41°30′31″N 072°49′46″W • CTAF/UNICOM 123.05 • Runway 18/36 (3,100 ft)</p>
-                            </div>
-                            <div class="bg-white border border-stone-200 p-3.5">
-                                <span class="text-[10px] font-bold uppercase tracking-widest text-state-gold">Municipality Snapshot</span>
-                                <p class="font-bold text-state-navy text-sm mt-1">Pop. 60,545 • New Haven County</p>
-                                <p class="text-slate-700 mt-1">Central Connecticut corridor between Hartford and New Haven.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+            <div class="form-group">
+                <label for="webhook-url-input" class="form-label">Apps Script Web App URL (<span class="mono">/exec</span>)</label>
+                <input type="url" id="webhook-url-input" class="form-control mono" style="font-size:12px;" placeholder="https://script.google.com/macros/s/AKfycb.../exec">
+                <span class="form-helper">Deploy your Google Apps Script as a Web App (Execute as: <strong>Me</strong>, Who has access: <strong>Anyone</strong>) and paste the URL above.</span>
             </div>
 
-            <div id="mobile-nav-drawer" class="hidden md:hidden bg-state-stone border-t border-stone-200 px-4 py-3 space-y-1">
-                <a href="#about-merovana" class="mobile-link block px-3 py-2.5 text-xs font-bold uppercase tracking-widest text-state-crimson border-l-2 border-state-crimson bg-white">The Administration</a>
-                <a href="#history" class="mobile-link block px-3 py-2.5 text-xs font-bold uppercase tracking-widest text-state-navy hover:text-state-crimson hover:bg-white">National History (1:0–2:5)</a>
-                <a href="#constitution" class="mobile-link block px-3 py-2.5 text-xs font-bold uppercase tracking-widest text-state-navy hover:text-state-crimson hover:bg-white">Constitution of Merovana</a>
-                <a href="#laws" class="mobile-link block px-3 py-2.5 text-xs font-bold uppercase tracking-widest text-state-navy hover:text-state-crimson hover:bg-white">Merovanian Municipal Laws (MML)</a>
-                <a href="#statements" class="mobile-link block px-3 py-2.5 text-xs font-bold uppercase tracking-widest text-state-navy hover:text-state-crimson hover:bg-white">Official Statements</a>
-                <a href="#proclamations" class="mobile-link block px-3 py-2.5 text-xs font-bold uppercase tracking-widest text-state-navy hover:text-state-crimson hover:bg-white">Constitutional Proclamations</a>
-                <a href="#secretaries" class="mobile-link block px-3 py-2.5 text-xs font-bold uppercase tracking-widest text-state-navy hover:text-state-crimson hover:bg-white">Secretaries</a>
-                <a href="#departments" class="mobile-link block px-3 py-2.5 text-xs font-bold uppercase tracking-widest text-state-navy hover:text-state-crimson hover:bg-white">Cabinet &amp; Ministries</a>
-                <a href="#citizen-portal" class="mobile-link block px-3 py-2.5 text-xs font-bold uppercase tracking-widest text-state-navy hover:text-state-crimson hover:bg-white">Get Involved</a>
+            <div class="btn-group" style="margin-bottom:16px;">
+                <button type="button" id="save-webhook-btn" class="btn btn-primary btn-sm" onclick="saveWebhookUrl()">Save Webhook URL</button>
+                <button type="button" id="test-webhook-btn" class="btn btn-secondary btn-sm" onclick="testWebhookConnection()">Send Test Ping</button>
+                <button type="button" id="clear-webhook-btn" class="btn btn-ghost btn-sm" style="color:var(--status-red);" onclick="clearWebhookUrl()">Disconnect</button>
             </div>
-        </div>
-    </header>
 
-    <!-- Live Search Status Bar -->
-    <div id="search-status-bar" class="hidden bg-amber-50 border-b border-amber-200 py-3">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between text-sm">
-            <p class="text-slate-800">Filtering national records matching: <strong id="search-query-display" class="font-bold text-state-navy"></strong></p>
-            <button type="button" id="reset-search-btn" class="text-state-crimson font-semibold underline hover:text-state-crimsonBright">Clear Filter</button>
+            <div id="webhook-test-msg" class="hidden" style="padding:10px 12px; border-radius:var(--radius-md); font-size:12px; margin-bottom:16px;"></div>
+
+            <div style="border-top:1px solid var(--border-light); padding-top:16px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                    <span class="form-label" style="margin:0;">Google Apps Script Receiver (<span class="mono">Code.gs</span>)</span>
+                    <button type="button" id="copy-apps-script-btn" class="btn btn-secondary btn-sm" onclick="copyToClipboard(document.getElementById('apps-script-snippet').textContent, 'Apps Script Code.gs')">Copy Code.gs</button>
+                </div>
+                <pre id="apps-script-snippet" class="code-block">function doPost(e) {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var data = JSON.parse(e.postData.contents);
+
+  if (data.type === 'intelligence_report') {
+    var repSheet = ss.getSheetByName('Intelligence_Reports') || ss.insertSheet('Intelligence_Reports');
+    if (repSheet.getLastRow() === 0) {
+      repSheet.appendRow(['Report_ID','Timestamp','Officer_Name','Rank_Role','Classification','OSIRIS_Layers','Subject','Summary','Full_Report']);
+    }
+    repSheet.appendRow([
+      data.Report_ID, data.Timestamp, data.Officer_Name, data.Rank_Role,
+      data.Classification, data.OSIRIS_Layers, data.Subject, data.Summary, data.Full_Report
+    ]);
+  } else {
+    var logSheet = ss.getSheetByName('Access_Log') || ss.insertSheet('Access_Log');
+    if (logSheet.getLastRow() === 0) {
+      logSheet.appendRow(['Timestamp','Officer_Name','Rank_Role','Action']);
+    }
+    logSheet.appendRow([data.Timestamp, data.Officer_Name, data.Rank_Role, data.Action]);
+  }
+
+  return ContentService
+    .createTextOutput(JSON.stringify({ status: 'ok' }))
+    .setMimeType(ContentService.MimeType.JSON);
+}</pre>
+            </div>
         </div>
     </div>
-
-    <!-- 3. White House Briefing Room & Editorial Hero -->
-    <section id="bulletins" class="bg-state-stone border-b border-stone-200 py-12 sm:py-16">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-stretch">
-                <article class="searchable-item lg:col-span-8 bg-white border border-stone-200 border-t-4 border-t-state-crimson shadow-xs flex flex-col justify-between">
-                    <div class="relative bg-state-navyMid text-white px-7 sm:px-10 py-6 border-b border-stone-200 overflow-hidden">
-                        <div class="relative flex flex-wrap items-center justify-between gap-2">
-                            <span class="text-xs font-bold uppercase tracking-[0.22em] text-amber-300">
-                                Briefing Room &bull; Statements &amp; Releases
-                            </span>
-                            <span class="text-[11px] font-semibold uppercase tracking-widest text-rose-100">
-                                November 24, 2026
-                            </span>
-                        </div>
-                    </div>
-
-                    <div class="p-7 sm:p-10 lg:p-12 flex-grow flex flex-col justify-between">
-                        <div>
-                            <h1 class="font-serif text-3xl sm:text-4xl lg:text-[44px] font-bold text-state-navy leading-[1.18] mb-6">
-                                Governing for the People of the Republic of Merovana
-                            </h1>
-
-                            <p class="text-base sm:text-lg text-slate-700 leading-relaxed max-w-3xl mb-8">
-                                Dedicated to transparent constitutional governance, legislative integrity, civic participation, and peaceful international partnerships. Explore our National Historical Archives (Chapters 1:0–2:5), the Revised Executive &amp; Sovereign Charter (Re-Ratified November 24, 2026), the complete Merovanian Municipal Laws (MML) statutory code across Articles I–IX, presidential statements, and diplomatic initiatives of the Merovanian administration.
-                            </p>
-
-                            <div class="flex flex-wrap gap-3 mb-6">
-                                <a href="#history" class="inline-flex items-center px-6 py-3 bg-state-crimson text-white font-bold text-xs uppercase tracking-[0.16em] hover:bg-state-navyMid transition">
-                                    Read National History (1:0–2:5)
-                                </a>
-                                <a href="#constitution" class="inline-flex items-center px-6 py-3 bg-state-navy text-white font-bold text-xs uppercase tracking-[0.16em] hover:bg-state-navyMid transition">
-                                    Read Full Constitution
-                                </a>
-                                <a href="#laws" class="inline-flex items-center px-6 py-3 bg-white border border-state-navy text-state-navy font-bold text-xs uppercase tracking-[0.16em] hover:bg-state-stone transition">
-                                    Browse Municipal Laws (MML)
-                                </a>
-                            </div>
-                        </div>
-
-                        <div class="pt-6 border-t border-stone-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                            <div class="text-xs uppercase tracking-wider text-slate-500">
-                                <span class="font-bold text-state-navy">Office of the Press Secretary</span> &bull; Liberty House
-                            </div>
-                            <a href="#history" class="inline-flex items-center text-xs font-bold uppercase tracking-[0.15em] text-state-crimson hover:text-state-navy transition">
-                                <span>Explore Founding &amp; Second Republic Archives</span>
-                                <svg class="w-4 h-4 ml-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
-                                </svg>
-                            </a>
-                        </div>
-                    </div>
-                </article>
-
-                <aside class="lg:col-span-4 bg-white border border-stone-200 border-t-4 border-t-state-navyMid p-6 sm:p-8 flex flex-col justify-between shadow-xs">
-                    <div>
-                        <div class="flex items-center justify-between pb-3.5 mb-5 border-b border-stone-200">
-                            <h2 class="font-serif text-lg font-bold text-state-navy tracking-wide">
-                                Latest from the Briefing Room
-                            </h2>
-                            <span class="text-[11px] font-bold uppercase tracking-widest text-state-crimson">Gazette</span>
-                        </div>
-
-                        <div class="divide-y divide-stone-200">
-                            <article class="searchable-item py-4 first:pt-0">
-                                <div class="text-[11px] font-bold uppercase tracking-widest text-state-crimson mb-1">
-                                    National Archives &bull; Chapters 1:0–2:5
-                                </div>
-                                <h3 class="font-serif text-base font-bold text-state-navy leading-snug mb-2">
-                                    <a href="#history" class="text-left hover:text-state-crimson hover:underline">
-                                        History of the Republic of Merovana
-                                    </a>
-                                </h3>
-                                <p class="text-xs text-slate-600 leading-relaxed">
-                                    From founding on July 11, 2024 and the NMUA to Vice Presidents, state unifications, Great Reform, Clatland, Royalty, and the Second Republic.
-                                </p>
-                            </article>
-
-                            <article class="searchable-item py-4">
-                                <div class="text-[11px] font-bold uppercase tracking-widest text-state-gold mb-1">
-                                    Supreme Charter &bull; Nov 24, 2026
-                                </div>
-                                <h3 class="font-serif text-base font-bold text-state-navy leading-snug mb-2">
-                                    <a href="#constitution" class="text-left hover:text-state-crimson hover:underline">
-                                        Constitution of the Republic of Merovana — Amended &amp; Re-Ratified
-                                    </a>
-                                </h3>
-                                <p class="text-xs text-slate-600 leading-relaxed">
-                                    Revised Executive &amp; Sovereign Charter codified in full across Articles I–XVIII, signed by President Aetreyu Washington.
-                                </p>
-                            </article>
-
-                            <article class="searchable-item py-4 last:pb-0">
-                                <div class="text-[11px] font-bold uppercase tracking-widest text-state-navyMid mb-1">
-                                    Executive Statement &bull; Nov 16, 2026
-                                </div>
-                                <h3 class="font-serif text-base font-bold text-state-navy leading-snug mb-2">
-                                    <a href="#stmt-school-officials" class="text-left hover:text-state-crimson hover:underline">
-                                        Regarding the Situation Between the President of Merovana, and His School's Officials Today
-                                    </a>
-                                </h3>
-                                <p class="text-xs text-slate-600 leading-relaxed">
-                                    President Aetreyu Washington addresses a bad-faith report regarding past remarks, confirming full clearance and continued focus on education and duties.
-                                </p>
-                            </article>
-                        </div>
-                    </div>
-
-                    <div class="mt-6 pt-4 border-t border-stone-200">
-                        <a href="#statements" class="inline-flex items-center text-xs font-bold uppercase tracking-[0.15em] text-state-crimson hover:text-state-navy transition">
-                            <span>View All Official Statements</span>
-                            <svg class="w-4 h-4 ml-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
-                            </svg>
-                        </a>
-                    </div>
-                </aside>
-            </div>
-        </div>
-    </section>
-
-    <!-- NATIONAL HISTORICAL ARCHIVES (CHAPTERS 1:0 THROUGH 2:5) -->
-    <section id="history" class="py-16 sm:py-20 bg-white border-b border-stone-200">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="relative bg-state-navy text-white border-b-4 border-state-crimson mb-10 overflow-hidden shadow-sm">
-                <div class="relative px-8 py-12 sm:py-14 text-center flex flex-col items-center">
-                    <span class="text-[11px] font-bold uppercase tracking-[0.28em] text-amber-300 mb-2">
-                        Office of National Archives &bull; Liberty House • District of Bazandia
-                    </span>
-                    <h2 class="font-serif text-3xl sm:text-5xl font-bold tracking-tight text-white uppercase">
-                        History of Merovana
-                    </h2>
-                    <p class="mt-3 max-w-2xl text-xs sm:text-sm font-bold uppercase tracking-[0.18em] text-rose-200">
-                        Chapters 1:0 through 2:5 &bull; Founded July 11, 2024
-                    </p>
-                </div>
-            </div>
-
-            <!-- Chapter Filter Bar -->
-            <div class="bg-state-stone border border-stone-200 p-5 sm:p-6 mb-10 shadow-2xs">
-                <div class="flex flex-wrap items-center justify-between gap-3 pb-3 mb-3 border-b border-stone-200">
-                    <span class="text-xs font-bold uppercase tracking-[0.18em] text-state-crimson">Filter Historical Chapters</span>
-                    <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Chapters 1:0 – 2:5</span>
-                </div>
-                <div class="flex flex-wrap gap-2" role="tablist" aria-label="Filter Merovana National History">
-                    <button type="button" data-hist-filter="all" class="hist-filter-btn px-3.5 py-2 text-xs font-bold uppercase tracking-wider bg-state-crimson text-white transition">All Chapters (1:0–2:5)</button>
-                    <button type="button" data-hist-filter="founding" class="hist-filter-btn px-3.5 py-2 text-xs font-bold uppercase tracking-wider bg-white text-state-navy border border-stone-300 hover:border-state-crimson transition">Founding &amp; Gov (1:0–1:2)</button>
-                    <button type="button" data-hist-filter="leadership" class="hist-filter-btn px-3.5 py-2 text-xs font-bold uppercase tracking-wider bg-white text-state-navy border border-stone-300 hover:border-state-crimson transition">VPs &amp; NMUA (1:3–1:4)</button>
-                    <button type="button" data-hist-filter="states" class="hist-filter-btn px-3.5 py-2 text-xs font-bold uppercase tracking-wider bg-white text-state-navy border border-stone-300 hover:border-state-crimson transition">States, Reform &amp; Elections (1:5–1:7)</button>
-                    <button type="button" data-hist-filter="crown" class="hist-filter-btn px-3.5 py-2 text-xs font-bold uppercase tracking-wider bg-white text-state-navy border border-stone-300 hover:border-state-crimson transition">Clatland &amp; Royalty (1:8–1:9)</button>
-                    <button type="button" data-hist-filter="second" class="hist-filter-btn px-3.5 py-2 text-xs font-bold uppercase tracking-wider bg-white text-state-navy border border-stone-300 hover:border-state-crimson transition">Second Republic (2:0–2:5)</button>
-                </div>
-            </div>
-
-            <div class="space-y-8" id="history-chapters-list">
-
-                <!-- 1:0 -->
-                <article id="hist-1-0" data-hist-era="founding" class="hist-chapter-card searchable-item bg-state-stone/60 border border-stone-200 border-t-4 border-t-state-crimson p-6 sm:p-8 space-y-3 text-sm sm:text-base text-slate-800 leading-relaxed">
-                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-stone-200 pb-2">
-                        <span class="px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-widest bg-state-navy text-amber-300">1:0</span>
-                        <span class="text-xs font-bold uppercase tracking-wider text-slate-600">July 11, 2024</span>
-                    </div>
-                    <h3 class="font-serif text-xl sm:text-2xl font-bold text-state-navy uppercase">DISCOVERING A NEW NATION</h3>
-                    <p>A new Nation born on July 11th, 2024.</p>
-                    <p>The Nation/Micronation we live in today, Merovana, was first founded by First President Aetreyu Washington.</p>
-                    <p>What’s a Micronation? A Micronation is a self-proclaimed entity that claims to be an independent nation or state but lacks legal recognition from the international community or sovereign states. A micronation basically makes their own laws, international relations, and government, even if they are owned by an actual country. Some might say this is treason, an act of rebellion, etc. to the person's country. But President Aetreyu started Merovana off as the motivation for real change.</p>
-                </article>
-
-                <!-- 1:1 -->
-                <article id="hist-1-1" data-hist-era="founding" class="hist-chapter-card searchable-item bg-state-stone/60 border border-stone-200 border-t-4 border-t-state-navyMid p-6 sm:p-8 space-y-3 text-sm sm:text-base text-slate-800 leading-relaxed">
-                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-stone-200 pb-2">
-                        <span class="px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-widest bg-state-navy text-amber-300">1:1</span>
-                        <span class="text-xs font-bold uppercase tracking-wider text-slate-600">Allies &amp; Territories</span>
-                    </div>
-                    <h3 class="font-serif text-xl sm:text-2xl font-bold text-state-navy uppercase">OWNERSHIP AMONGST ALLIES, AND OTHERS</h3>
-                    <p>Ever since 2024, Merovana has been gaining attraction for their allies to join them as a territory. On July 24th, 2024, The President of the Republic Of Uba had asked The President if they can join. After that they became a territory. A day later, Uba was given sovereignty as wished.</p>
-                    <p>A few months later on October 17th, was when Merovana’s best ally Oriax united under Merovana as a state under a new agreement. December 2nd, they broke away from the Republic as they also wanted their sovereignty.</p>
-                    <p>President Aetreyu often thinks of this occurrence happening due to the decline of micronations over the years. “They leave because they lack the resources, inspiration, motivation, ideas and support to keep going. The very things a nation/Micronation fuels off of."</p>
-                    <p>You can all find other micronations who used to be their own independent micronations today that are still territories and states of Merovana such as Serdia, Ashveria, Alpanja, Lexington, and Sicea who all used to be Merovana’s allies at one point.</p>
-                </article>
-
-                <!-- 1:2 -->
-                <article id="hist-1-2" data-hist-era="founding" class="hist-chapter-card searchable-item bg-state-stone/60 border border-stone-200 border-t-4 border-t-state-gold p-6 sm:p-8 space-y-3 text-sm sm:text-base text-slate-800 leading-relaxed">
-                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-stone-200 pb-2">
-                        <span class="px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-widest bg-state-navy text-amber-300">1:2</span>
-                        <span class="text-xs font-bold uppercase tracking-wider text-slate-600">2024–2025</span>
-                    </div>
-                    <h3 class="font-serif text-xl sm:text-2xl font-bold text-state-navy uppercase">BUILDING MILITARY AND GOVERNMENT</h3>
-                    <p>Building a Government was not hard, but took a lot of work. Aetreyu didn’t let that stop him.</p>
-                    <p>September 22, 2024 Merovana has made two army training bases one in Indiana, one in Missouri. Indiana one is named: Fort Nervana, and Missouri one is named Fort Magerdale (Indiana Military Base Land Country Owner: Nacholand | Missouri: Lexington), then had another one in Falcon named Fort Haven, located in Colorado. This helps the Merovanian Government stabilize the American-wide Military.</p>
-                    <p>Allies were also important around this time. As of Today, Merovana has up to 20+ Allies, and around 85% of them are in an alliance called the NMUA which had been founded by Merovana, and Uba.</p>
-                    <p>During this time, many threats were either directed to Merovana, or its allies. Every war declared on an ally, the President never backed down to join in. No ally was left behind. But all the wars Merovana had been in were usually just threats between the allies and the enemies, and never a physical war.</p>
-                    <p>November 10th, the President delivered an RC Jet after buying it for $60 USD. The Merovanian Pentagon has now had its first Defense Mechanism. Till this day, the Merovanian Military relies on it, but the President is seeking to have extremely advanced military technology, and stronger military capabilities by the future!</p>
-                    <p>January 24th, 2025, President Aetreyu formed the Senate. Merovana’s biggest workforce of today. President Aetreyu often works for a balanced, fair senate.</p>
-                    <p>He then started working on the Constitution for Merovana which still today, the Constitution is often being worked on to create a better running country with Justice Stability.</p>
-                </article>
-
-                <!-- 1:3 -->
-                <article id="hist-1-3" data-hist-era="leadership" class="hist-chapter-card searchable-item bg-state-stone/60 border border-stone-200 border-t-4 border-t-state-crimson p-6 sm:p-8 space-y-4 text-sm sm:text-base text-slate-800 leading-relaxed">
-                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-stone-200 pb-2">
-                        <span class="px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-widest bg-state-navy text-amber-300">1:3</span>
-                        <span class="text-xs font-bold uppercase tracking-wider text-slate-600">Executive Office</span>
-                    </div>
-                    <h3 class="font-serif text-xl sm:text-2xl font-bold text-state-navy uppercase">VICE PRESIDENTS</h3>
-
-                    <div class="bg-white border border-stone-200 p-5 space-y-2">
-                        <h4 class="font-serif font-bold text-state-navy uppercase">VICE PRESIDENT ANGEL</h4>
-                        <p>Our first ever Vice President was Angel Lopez. Angel also had his own Micronation too named Oriax. Oriax is known to be Merovana’s best ally for both President Aetreyu and President Angel's friendship history (they were friends together before they knew about micronations), past deals, and leadership.</p>
-                        <p>He was even offered Secretary Of Air Force and he’s the first ever Secretary Of National Intelligence of Merovana ever.</p>
-                        <p>Angel then quit for a while and soon after became VP again! One day, news came to Vice President Angel that Azalea was offered the opportunity to become Vice President, and Angel was offered retirement to work on his own Micronation. He took up the opportunity, leaving the dedication finally at rest.</p>
-                    </div>
-
-                    <div class="bg-white border border-stone-200 p-5 space-y-2">
-                        <h4 class="font-serif font-bold text-state-navy uppercase">VICE PRESIDENT AZALEA</h4>
-                        <p>Mid 2023, President Aetreyu has met Azalea in a game named Roblox. Ever since then, they’ve been best friends.</p>
-                        <p>She was chosen out of nowhere to be VP, and was sworn in on December 4th, 2024.</p>
-                        <p>She also ran for the Democrat Party for the 2026 Merovana Elections as Party President.</p>
-                    </div>
-
-                    <div class="bg-white border border-stone-200 p-5 space-y-2">
-                        <h4 class="font-serif font-bold text-state-navy uppercase">VICE PRESIDENT BLAKE</h4>
-                        <p>Blake was an Emperor of the Micronation Satisia, a Senator, and the former Governor of Derby.</p>
-                        <p>He ran for Acting Vice President when President Aetreyu made Azalea temporary President. And overall Aetreyu had a lot of trust in Blake.</p>
-                        <p>One of the biggest things Blake has contributed as Governor is allowing 3 Tribal lands to be added in Derby in the near-future!</p>
-                    </div>
-
-                    <div class="bg-white border border-stone-200 p-5 space-y-2">
-                        <h4 class="font-serif font-bold text-state-navy uppercase">VICE PRESIDENT ADAN</h4>
-                        <p>Before Merovanian Elections, Adan was a Senator, and then Merovana’s first Merovanian Attorney, who defended the overall legality for Merovana. And throughout the whole time he was a Democrat.</p>
-                        <p>During the start of Merovana Presidential 2025 Elections, Adan was picked to be the current President at the time Aetreyu's running mate when Aetreyu ran for the Republican Party.</p>
-                        <p>He soon then retired and resigned his position as Vice President on October 5th, 2025. Focusing on his life outside of the media.</p>
-                    </div>
-
-                    <div class="bg-white border border-stone-200 p-5 space-y-2">
-                        <h4 class="font-serif font-bold text-state-navy uppercase">VICE PRESIDENT JOHNATHAN</h4>
-                        <p>On October 26th, 2024, President Aetreyu gave his friend a spot to become the second Governor of Greenlandia. Throughout being Governor, over the months Johnathan had proposed laws on Child Safety, Expansion, and overall Environment Protection, crucial for the state.</p>
-                        <p>On January 7th, 2025, Johnathan had run for the position of Victoria Islands Governor, while being able to be Governor of Greenlandia at the same time. It was even for one day, both states were controlled by him as Victoria Islands needed a temporary Governor. He went up against Secretary Of Pace on January 11th, but he didn’t win.</p>
-                        <p>On September 17th, for President Aetreyu’s Second Term, he was picked as Secretary of Defense. For 22 days, he served until later on former Vice President Adan resigned. He was then appointed to be Vice President and the Senate passed his appointment as VP. It wasn’t till October 9th till he had done his oath with the Chief Justice/President, and was deemed Vice President of Merovana.</p>
-                    </div>
-
-                    <div class="bg-white border border-stone-200 p-5 space-y-2">
-                        <h4 class="font-serif font-bold text-state-navy uppercase">VICE PRESIDENT JAY</h4>
-                        <p>Serving Vice President of the Republic of Merovana.</p>
-                    </div>
-                </article>
-
-                <!-- 1:4 -->
-                <article id="hist-1-4" data-hist-era="leadership" class="hist-chapter-card searchable-item bg-state-stone/60 border border-stone-200 border-t-4 border-t-state-navyMid p-6 sm:p-8 space-y-3 text-sm sm:text-base text-slate-800 leading-relaxed">
-                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-stone-200 pb-2">
-                        <span class="px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-widest bg-state-navy text-amber-300">1:4</span>
-                        <span class="text-xs font-bold uppercase tracking-wider text-slate-600">N.M.U.A. &amp; Freeland</span>
-                    </div>
-                    <h3 class="font-serif text-xl sm:text-2xl font-bold text-state-navy uppercase">FOUNDING AN ALLIANCE</h3>
-                    <p>On August 2nd, 2024, Merovana and Uba founded the alliance called the N.M.U.A (also known as the National Micronation Unity Alliance). This alliance offered protection amongst each other, connected, and brought leadership. Many people started joining in, and the group chat amongst all members was active! The group chat of the members averaged 6 people typing for every hour. This was truly the Golden start for the NMUA.</p>
-                    <p>Everyone was having fun, until micronations in the alliance started getting inactive, or kicked out.</p>
-                    <p>How did this all start? October 29th, 2024, Republic Of Shovia (former NMUA Member), was caught in the NMUA by Merovana and other members saying a racial slur along with the support of Kingdom Of Molensia. They then started another alliance against the NMUA (a rip-off of the NMUA) which they then left the NMUA for, leaving betrayal to the whole alliance. On November 18th, 2024, the betrayers of the NMUA declared war against the whole NMUA. Molensia alone declared war on the 16th.</p>
-                    <p>It didn’t take long for Molensia to then surrender, along with the M.G.C.A (the betrayers' alliance), 4 days later sending a non-aggression pact to the whole NMUA, forever. Only Merovana accepted it a year later on July 22nd, 2025. Merovana then accepted all apologies, and became allies again on November 22nd, 2024. On January 5th, 2025, Molensia was then taken back to the alliance, as his old alliance never worked out. “Molensia is now matured, and learned from his mistakes” a quote from President Aetreyu Washington.</p>
-
-                    <h4 class="font-serif font-bold text-state-navy uppercase pt-2">FREELAND</h4>
-                    <p>Freeland (Now known as The Republic of Norcadia), is a well-known NMUA member. Also an ally to the squad of Merovana, Serdia, and Almazia. During this time, Freeland was part of Merovana.</p>
-                    <p>On a random day, Freeland secretly allied another nation named Borialand to leave the allies. Freeland secretly underwent multiple operations to try to get independence from Merovana, and also take over Victoria Islands. He disguised as three different nations, Lepperland, Army Plastic Guy, and then Monarchy Of Zoflakia.</p>
-                    <p>Merovana President was a bit fishy about Freeland and Lepperland because as soon as Lepperland showed up as a new nation with 0 followers, Freeland had notified Merovana about such an invasion, but President Aetreyu had thought of it as nothing. It was soon when Freeland eventually gave up with the allies backing up Merovana. Then Freeland came back as Army Plastic Guy, to take over Victoria Islands this time which again, he soon gave up. Then he founded the Monarchy Of Zoflakia. Once again, Freeland was the first to notify Merovana of such an invasion. The President had caught on that the nation might have been Freeland behind fake accounts. And soon enough, Freeland admitted.</p>
-                    <p>Freeland eventually joined the allies again after Freeland was disrespected by Borialand for not replying to Boria's messages.</p>
-                </article>
-
-                <!-- 1:5 -->
-                <article id="hist-1-5" data-hist-era="states" class="hist-chapter-card searchable-item bg-state-stone/60 border border-stone-200 border-t-4 border-t-state-gold p-6 sm:p-8 space-y-3 text-sm sm:text-base text-slate-800 leading-relaxed">
-                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-stone-200 pb-2">
-                        <span class="px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-widest bg-state-navy text-amber-300">1:5</span>
-                        <span class="text-xs font-bold uppercase tracking-wider text-slate-600">States &amp; Megastate</span>
-                    </div>
-                    <h3 class="font-serif text-xl sm:text-2xl font-bold text-state-navy uppercase">UNIFICATION OF THE THREE ORIGINAL STATES</h3>
-                    <p>After the resignation of Governor of Derby Exotic, following on the Bazandia Governor being fired for inactivity, President Aetreyu was ready to unify Derby and Bazandia under Greenlandia because of constant resignations, and inactivity on August 17th, 2025. But before doing so, Senator Brayden, and Senator Alfonso were both given the opportunity to take on the next role as Governors. The day after, with yet no response by the two, President Aetreyu announced the official unification under Greenlandia, at Greenlandian Palace, creating a new Megastate called Greenlandian Territories.</p>
-
-                    <h4 class="font-serif font-bold text-state-navy uppercase pt-2">HISTORY OF GREENLANDIA</h4>
-                    <p>Greenlandia was founded as the 2nd State Of Merovana, with its capital located in Timber, Greenlandia, right in the middle of the last form of Greenlandia. Before there was a Congress, the first ever law of Greenlandia the President made was the No Littering Act. August 29th, 2025, Merovana faced its first civil war with issues of territorial claims with another micronation named Goozwalayleya. This happened near the capital of Greenlandia at the time, Timber. Although Merovana claimed the land first, Goozwalayleya still wanted a piece. On September 3rd, the civil war finally finished with the win of Merovana. There were zero casualties during this Civil War. The Governor at the time was a Merovanian Citizen named Keegan, who would soon give his micronation named Sicea away to Merovana, becoming the first Governor of two states in history. This title was soon to be claimed again as New Governor Johnathan had a debate with the Victoria Islands candidate to see who would govern over Victoria Islands in the first month of the new year. Johnathan was the only person in Merovanian history to be able to govern over two states at a time. But sadly, he lost the elections, making him lose the opportunity to become Governor of two of Merovana’s most influential states at the same time. An opportunity that would have also given him the title of most influential person in Merovana history. To this day, he’s still one of the most influential. Greenlandia also claims Mary Place, known to be the most beautiful city of all of Merovana! Greenlandia, was Merovana’s first popular state. During the royal times of Merovana, most of Mary Place had been made into a new National Park within Merovana.</p>
-
-                    <h4 class="font-serif font-bold text-state-navy uppercase pt-2">HISTORY OF BAZANDIA</h4>
-                    <p>Bazandia was always, and still is home to the Capital Of Merovana. Bazandia was the state with the most Governors. Home to the founded currency, Constitution, and many more that functions Merovana. The former politician, and Senator of the state Brayden, assisted former Governor, and Senator Exotic on fighting the Ice Cream Tariffs placed on the allies.</p>
-
-                    <h4 class="font-serif font-bold text-state-navy uppercase pt-2">HISTORY OF DERBY</h4>
-                    <p>On September 25th, 2024, the State of Derby was made, founded on a big open field. 13 days later, it had perished from the union, just to return again 26 days later on November 2nd. A state also founded off agriculture, and peace with its beautiful side view coming down the road from Bazandia. Also with beautiful homes that fill the landscape with multi-architecture. The state had its disappearance again due to the Employment Crisis for a Governor and Senators, but on February 28th, 2026, Derby was brought back.</p>
-                </article>
-
-                <!-- 1:6 -->
-                <article id="hist-1-6" data-hist-era="states" class="hist-chapter-card searchable-item bg-state-stone/60 border border-stone-200 border-t-4 border-t-state-crimson p-6 sm:p-8 space-y-3 text-sm sm:text-base text-slate-800 leading-relaxed">
-                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-stone-200 pb-2">
-                        <span class="px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-widest bg-state-navy text-amber-300">1:6</span>
-                        <span class="text-xs font-bold uppercase tracking-wider text-slate-600">Late 2025–2026</span>
-                    </div>
-                    <h3 class="font-serif text-xl sm:text-2xl font-bold text-state-navy uppercase">GREAT REFORM ERA</h3>
-                    <p>The Great Reform Era was a time period in Merovana between late 2025-2026. It was the time where the President of Merovana rebuilt the structure of the Merovanan Republic through LEOs, Judicial System, and Constitution. This was all to create a more modern, prosperous, democratic, and efficient system for Merovana.</p>
-                    <p>It kicked off with the introduction of LEOs by the President created to fix his own problems and make improvements. Laws were rebranded, redefined, replaced, and redeveloped; departments were added and removed.</p>
-                    <p>For example, Merovana as of February 17th, 2026, had a Department of Transportation and Travel, Department of Commerce, Department of Treasury, Department of Air Force, and Department of National Security. But unfortunately through a new LEO introduced the very same day, it all perished. Where did all the secretaries that were the last secretaries of those departments go?</p>
-                    <p>Fortunately, the LEO made new departments and offices to replace the one before such as the Department of Homeland Security, Merovanian Central Intelligence Agency, Department of Tourism, Department of Finance &amp; Investment, National Security Agency, and Office of Aerospace. With two new offices being integrated into Executive Departments, dividing Department of Transportation &amp; Travel into Department of Homeland Security and Department of Aerospace, integrating Department of Commerce and Department of Treasury, and the creation of a new Intelligence</p>
-                    <p>But most important of them all, is The Infrastructure, Security, and Territorial Integration Act. It ensured the creation of two new army bases for Merovana, Established two new Law Enforcement Agencies, Blocked enemies from broadcasting their media on Merovanian Services, and brought back the iconic state of Derby, known to be the state that disappears and comes back the most. While this might not be considered the most important LEO in Merovanian History, it’s seen as the most important of the Great Reform Era.</p>
-                </article>
-
-                <!-- 1:7 -->
-                <article id="hist-1-7" data-hist-era="states" class="hist-chapter-card searchable-item bg-state-stone/60 border border-stone-200 border-t-4 border-t-state-navyMid p-6 sm:p-8 space-y-3 text-sm sm:text-base text-slate-800 leading-relaxed">
-                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-stone-200 pb-2">
-                        <span class="px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-widest bg-state-navy text-amber-300">1:7</span>
-                        <span class="text-xs font-bold uppercase tracking-wider text-slate-600">Mid-2025</span>
-                    </div>
-                    <h3 class="font-serif text-xl sm:text-2xl font-bold text-state-navy uppercase">FIRST PRESIDENTIAL ELECTIONS</h3>
-                    <p>During Mid 2025, President of Merovana Aetreyu decided to run an election after an unsure decision to leave the Presidency or not. Four Parties ran in the race. Independent, Republican, Democrat, and Progressive.</p>
-                    <p>President Aetreyu ran The Republican Party with Adan, Exotic of Progressive ran with Bea, Pace of Independent ran with Johnathan, and Azalea of Democrat with Gavin. The Elections ran for a total of 3-4 months before ending with a victory for the Republicans Party, winning President Aetreyu a second term in Office.</p>
-                </article>
-
-                <!-- 1:8 -->
-                <article id="hist-1-8" data-hist-era="crown" class="hist-chapter-card searchable-item bg-state-stone/60 border border-stone-200 border-t-4 border-t-state-gold p-6 sm:p-8 space-y-3 text-sm sm:text-base text-slate-800 leading-relaxed">
-                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-stone-200 pb-2">
-                        <span class="px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-widest bg-state-navy text-amber-300">1:8</span>
-                        <span class="text-xs font-bold uppercase tracking-wider text-slate-600">February 2026</span>
-                    </div>
-                    <h3 class="font-serif text-xl sm:text-2xl font-bold text-state-navy uppercase">DOWN THE RED</h3>
-                    <p>At the start of February 2026, Merovana saw that a rebellion within a now-former ally, the Clatland Empire, was uprising. Merovana had offered Clatland to “civilize” Cloveland, and then give them back again once peace was ensured. But Clatland didn’t like this idea, but Merovana wanted peace.</p>
-                    <p>The breakaway state argued that under their rule, they were tortured and unfairly treated. This gave Merovana even more of a reason to protest for the rights of Cloveland, when the person in charge of Cloveland couldn’t speak for themselves. Clatland’s Emperor raised the bars by saying that he would still hold Cloveland under their rule, and forcibly.</p>
-                    <p>However, the MP of Cloveland easily left rule by leaving Head of Cloveland (perishing Cloveland as it had no MP to govern the land over), and rebranding as Alpanja, which is now a territory of Merovana today, marking Merovana’s first English claim. After weeks of conflict, Clatland had finally surrendered.</p>
-                </article>
-
-                <!-- 1:9 -->
-                <article id="hist-1-9" data-hist-era="crown" class="hist-chapter-card searchable-item bg-state-stone/60 border border-stone-200 border-t-4 border-t-state-crimson p-6 sm:p-8 space-y-3 text-sm sm:text-base text-slate-800 leading-relaxed">
-                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-stone-200 pb-2">
-                        <span class="px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-widest bg-state-navy text-amber-300">1:9</span>
-                        <span class="text-xs font-bold uppercase tracking-wider text-slate-600">March 9, 2026 (2 Weeks)</span>
-                    </div>
-                    <h3 class="font-serif text-xl sm:text-2xl font-bold text-state-navy uppercase">HIS MAJESTY’S ROYALTY OF MEROVANA</h3>
-                    <p>For 2 weeks during March 9th, the President of Merovana was crowned (by himself) King of Merovana, and that the Republic will be a Kingdom. A New Constitution was created, alongside the Congress rebranding into the National Assembly. The Kingdom was at rest, meaning not much had happened during the days of Royalty.</p>
-                    <p>But despite the lack of workforce and days, a lot of great things came out The Kingdom of Merovana. The King was able to create Royal Decrees establishing a new National Park inside of Mary's Place Greenlandia, Create a new Environmental Science-based University, and establish environmental protection laws for the Kingdom. Former Secretary of Aerospace, Bea, and Former Under Secretary of Wildlife, Blake, were princes of Merovana at the time.</p>
-                </article>
-
-                <!-- 2:0 -->
-                <article id="hist-2-0" data-hist-era="second" class="hist-chapter-card searchable-item bg-state-stone/60 border border-stone-200 border-t-4 border-t-state-navyMid p-6 sm:p-8 space-y-3 text-sm sm:text-base text-slate-800 leading-relaxed">
-                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-stone-200 pb-2">
-                        <span class="px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-widest bg-state-navy text-amber-300">2:0</span>
-                        <span class="text-xs font-bold uppercase tracking-wider text-slate-600">Second Republic</span>
-                    </div>
-                    <h3 class="font-serif text-xl sm:text-2xl font-bold text-state-navy uppercase">SECOND REPUBLIC OF MEROVANA</h3>
-                    <ul class="list-disc pl-6 space-y-1">
-                        <li>Months without Senate</li>
-                        <li>Merovana v. Bea</li>
-                        <li>Ghost Diplomat</li>
-                        <li>Project 2027</li>
-                        <li>Treason Amongst Us</li>
-                        <li>Return of Congress</li>
-                        <li>Election System</li>
-                    </ul>
-                </article>
-
-                <!-- 2:1 -->
-                <article id="hist-2-1" data-hist-era="second" class="hist-chapter-card searchable-item bg-state-stone/60 border border-stone-200 border-t-4 border-t-state-gold p-6 sm:p-8 space-y-2 text-sm sm:text-base text-slate-800 leading-relaxed">
-                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-stone-200 pb-2">
-                        <span class="px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-widest bg-state-navy text-amber-300">2:1</span>
-                        <span class="text-xs font-bold uppercase tracking-wider text-slate-600">National Symbols</span>
-                    </div>
-                    <h3 class="font-serif text-xl sm:text-2xl font-bold text-state-navy uppercase">THE FLAG OF MEROVANA AND A HONORABLE ANTHEM</h3>
-                </article>
-
-                <!-- 2:2 -->
-                <article id="hist-2-2" data-hist-era="second" class="hist-chapter-card searchable-item bg-state-stone/60 border border-stone-200 border-t-4 border-t-state-crimson p-6 sm:p-8 space-y-3 text-sm sm:text-base text-slate-800 leading-relaxed">
-                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-stone-200 pb-2">
-                        <span class="px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-widest bg-state-navy text-amber-300">2:2</span>
-                        <span class="text-xs font-bold uppercase tracking-wider text-slate-600">Legislative Chambers</span>
-                    </div>
-                    <h3 class="font-serif text-xl sm:text-2xl font-bold text-state-navy uppercase">THE AGE OF A NEW DEMOCRACY</h3>
-                    <ul class="list-disc pl-6 space-y-1">
-                        <li>House of Citizens</li>
-                        <li>Council of State</li>
-                    </ul>
-                </article>
-
-                <!-- 2:3 -->
-                <article id="hist-2-3" data-hist-era="second" class="hist-chapter-card searchable-item bg-state-stone/60 border border-stone-200 border-t-4 border-t-state-navyMid p-6 sm:p-8 space-y-2 text-sm sm:text-base text-slate-800 leading-relaxed">
-                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-stone-200 pb-2">
-                        <span class="px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-widest bg-state-navy text-amber-300">2:3</span>
-                        <span class="text-xs font-bold uppercase tracking-wider text-slate-600">Civic &amp; Workforce</span>
-                    </div>
-                    <h3 class="font-serif text-xl sm:text-2xl font-bold text-state-navy uppercase">THE LABOR AND POPULATION CRISIS</h3>
-                </article>
-
-                <!-- 2:4 -->
-                <article id="hist-2-4" data-hist-era="second" class="hist-chapter-card searchable-item bg-state-stone/60 border border-stone-200 border-t-4 border-t-state-gold p-6 sm:p-8 space-y-2 text-sm sm:text-base text-slate-800 leading-relaxed">
-                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-stone-200 pb-2">
-                        <span class="px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-widest bg-state-navy text-amber-300">2:4</span>
-                        <span class="text-xs font-bold uppercase tracking-wider text-slate-600">Defense</span>
-                    </div>
-                    <h3 class="font-serif text-xl sm:text-2xl font-bold text-state-navy uppercase">FOUNDATION OF MODERN FORCES</h3>
-                </article>
-
-                <!-- 2:5 -->
-                <article id="hist-2-5" data-hist-era="second" class="hist-chapter-card searchable-item bg-state-stone/60 border border-stone-200 border-t-4 border-t-state-crimson p-6 sm:p-8 space-y-2 text-sm sm:text-base text-slate-800 leading-relaxed">
-                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-stone-200 pb-2">
-                        <span class="px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-widest bg-state-navy text-amber-300">2:5</span>
-                        <span class="text-xs font-bold uppercase tracking-wider text-slate-600">Continental Conflict</span>
-                    </div>
-                    <h3 class="font-serif text-xl sm:text-2xl font-bold text-state-navy uppercase">THE WAR OF NORTH AMERICA</h3>
-                </article>
-
-            </div>
-        </div>
-    </section>
-
-    <!-- MEROVANIAN MUNICIPAL LAWS (MML) STATUTORY CODE -->
-    <section id="laws" class="py-16 sm:py-20 bg-state-stone border-b border-stone-200">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="relative bg-state-navy text-white border-b-4 border-state-crimson mb-10 overflow-hidden shadow-sm">
-                <div class="relative px-8 py-12 sm:py-14 text-center flex flex-col items-center">
-                    <span class="text-[11px] font-bold uppercase tracking-[0.28em] text-amber-300 mb-2">
-                        Statutory Code of the Republic &bull; Merovanian Municipal Laws (MML)
-                    </span>
-                    <h2 class="font-serif text-3xl sm:text-5xl font-bold tracking-tight text-white uppercase">
-                        Merovanian Municipal Laws
-                    </h2>
-                    <p class="mt-3 max-w-2xl text-xs sm:text-sm font-bold uppercase tracking-[0.18em] text-rose-200">
-                        Articles I through IX &bull; Liberty House &bull; District of Bazandia
-                    </p>
-                </div>
-            </div>
-
-            <!-- Article Filter Bar -->
-            <div class="bg-white border border-stone-200 p-5 sm:p-6 mb-10 shadow-2xs">
-                <div class="flex flex-wrap items-center justify-between gap-3 pb-3 mb-3 border-b border-stone-200">
-                    <span class="text-xs font-bold uppercase tracking-[0.18em] text-state-crimson">Filter Municipal Laws by Article</span>
-                    <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">9 Statutory Articles</span>
-                </div>
-                <div class="flex flex-wrap gap-2" role="tablist" aria-label="Filter Merovanian Municipal Laws by Article">
-                    <button type="button" data-mml-filter="all" class="mml-filter-btn px-3.5 py-2 text-xs font-bold uppercase tracking-wider bg-state-crimson text-white transition">All Articles (I–IX)</button>
-                    <button type="button" data-mml-filter="art-1" class="mml-filter-btn px-3.5 py-2 text-xs font-bold uppercase tracking-wider bg-state-stone text-state-navy border border-stone-300 hover:border-state-crimson transition">Art. I &bull; Citizenship &amp; Civil Rights</button>
-                    <button type="button" data-mml-filter="art-2" class="mml-filter-btn px-3.5 py-2 text-xs font-bold uppercase tracking-wider bg-state-stone text-state-navy border border-stone-300 hover:border-state-crimson transition">Art. II &bull; Government &amp; Elections</button>
-                    <button type="button" data-mml-filter="art-3" class="mml-filter-btn px-3.5 py-2 text-xs font-bold uppercase tracking-wider bg-state-stone text-state-navy border border-stone-300 hover:border-state-crimson transition">Art. III &bull; Judicial &amp; Criminal Code</button>
-                    <button type="button" data-mml-filter="art-4" class="mml-filter-btn px-3.5 py-2 text-xs font-bold uppercase tracking-wider bg-state-stone text-state-navy border border-stone-300 hover:border-state-crimson transition">Art. IV &bull; Healthcare &amp; Wellness</button>
-                    <button type="button" data-mml-filter="art-5" class="mml-filter-btn px-3.5 py-2 text-xs font-bold uppercase tracking-wider bg-state-stone text-state-navy border border-stone-300 hover:border-state-crimson transition">Art. V &bull; Environment &amp; Geography</button>
-                    <button type="button" data-mml-filter="art-6" class="mml-filter-btn px-3.5 py-2 text-xs font-bold uppercase tracking-wider bg-state-stone text-state-navy border border-stone-300 hover:border-state-crimson transition">Art. VI &bull; Economy &amp; Finance</button>
-                    <button type="button" data-mml-filter="art-7" class="mml-filter-btn px-3.5 py-2 text-xs font-bold uppercase tracking-wider bg-state-stone text-state-navy border border-stone-300 hover:border-state-crimson transition">Art. VII &bull; Infrastructure &amp; Transit</button>
-                    <button type="button" data-mml-filter="art-8" class="mml-filter-btn px-3.5 py-2 text-xs font-bold uppercase tracking-wider bg-state-stone text-state-navy border border-stone-300 hover:border-state-crimson transition">Art. VIII &bull; Security &amp; Media</button>
-                    <button type="button" data-mml-filter="art-9" class="mml-filter-btn px-3.5 py-2 text-xs font-bold uppercase tracking-wider bg-state-stone text-state-navy border border-stone-300 hover:border-state-crimson transition">Art. IX &bull; Military &amp; Defense</button>
-                </div>
-            </div>
-
-            <div class="space-y-8" id="mml-articles-list">
-                <!-- ARTICLE I -->
-                <article id="mml-art-1" data-mml-article="art-1" class="mml-article-card searchable-item bg-white border border-stone-200 border-t-4 border-t-state-crimson p-6 sm:p-8 space-y-2.5 text-sm sm:text-base text-slate-800 leading-relaxed">
-                    <h3 class="font-serif text-lg sm:text-xl font-bold text-state-navy uppercase border-b border-stone-200 pb-2 mb-4">ARTICLE I: CITIZENSHIP, CIVIL RIGHTS, AND PUBLIC ORDER</h3>
-                    <p><strong>MML 1:</strong> It is legal to change your legal name provided it is non-offensive and officially registered through the Department of Justice (DOJ).</p>
-                    <p><strong>MML 4:</strong> It is illegal for physical businesses under the Merovanian Business Registry to operate without three-gendered bathroom facilities (Female, Male, and Intersex).</p>
-                    <p><strong>MML 8:</strong> It is legal for citizens to receive a 50-day free trial from any digital software, streaming service, or online subscription they use, provided the platform is Merovanian-owned.</p>
-                    <p><strong>MML 9:</strong> It is illegal to impose wealth status requirements for any citizenship processes.</p>
-                    <p><strong>MML 11:</strong> It is illegal to conduct warrantless government phone surveillance; phone monitoring is restricted strictly to the DOJ, National Security, and the Merovanian Police Patrol acting upon a valid judicial warrant.</p>
-                    <p><strong>MML 17:</strong> It is illegal to burn or desecrate the Merovanian, American, or Almazian flags.</p>
-                    <p><strong>MML 18:</strong> This law establishes and authorizes the only private organizations permitted to operate: For-Profit, Non-Profit, Religious, Professional Associations, and Labor Unions.</p>
-                    <p><strong>MML 20:</strong> [Expunged / Superseded by unified military structure under MML 164–168.]</p>
-                    <p><strong>MML 21:</strong> It is illegal for any state agency to racially profile individuals for crimes or attacks.</p>
-                    <p><strong>MML 43:</strong> It is legal for the President to suspend a citizen's E-Residency or driving privileges for repeated traffic violations while preserving their foundational citizenship.</p>
-                    <p><strong>MML 47:</strong> It is illegal to discriminate in employment based on race, color, or gender.</p>
-                    <p><strong>MML 49:</strong> This law establishes universal human rights, ensuring strict legal equality where no individual is above the law.</p>
-                    <p><strong>MML 58:</strong> It is illegal to engage in discriminatory hiring practices across all labor sectors.</p>
-                    <p><strong>MML 61:</strong> It is legal for the federal government to grant necessary departments access to citizen background records strictly in accordance with their defined statutory duties and jurisdictions.</p>
-                    <p><strong>MML 68:</strong> This law establishes the official Merovanian calendar and designated national holidays.</p>
-                    <p><strong>MML 74:</strong> [Expunged / National Collar System repealed.]</p>
-                    <p><strong>MML 95:</strong> It is illegal for anyone other than biological human citizens to hold the office of the President, Senate seats, or judicial seats.</p>
-                    <p><strong>MML 97:</strong> It is illegal for artificial intelligence to design or author national history, anthems, and the flag.</p>
-                    <p><strong>MML 100:</strong> This law designates the "Nation Under Blood" flag as the sole legal ensign of the Republic.</p>
-                    <p><strong>MML 101:</strong> It is illegal for workers to remain in Merovana without maintaining valid employment and residency status.</p>
-                    <p><strong>MML 102:</strong> This law establishes age and medical mandates, permitting self-application at age 10 and physical residency at 18.</p>
-                    <p><strong>MML 106:</strong> It is illegal for unregistered persons to vote or hold representation rights until civic compliance is met.</p>
-                    <p><strong>MML 107:</strong> This law legally binds the eight amendments of the Merovanian Bill of Rights to the Constitution.</p>
-                    <p><strong>MML 108:</strong> This law establishes French, Spanish, and English as the official national languages of the Republic.</p>
-                    <p><strong>MML 125:</strong> This law establishes sole State Department authority over citizenship certificates, making unauthorized duplication illegal under penalty of passport revocation and public office suspension.</p>
-                    <p><strong>MML 126:</strong> It is illegal to hold membership in hate groups or white supremacist organizations, barring active members from state facilities, public office, and subsidized medical assistance.</p>
-                    <p><strong>MML 129:</strong> It is illegal to impersonate a government authority, punishable by the permanent forfeiture of citizenship, passports, and positions.</p>
-                    <p><strong>MML 197:</strong> It is illegal to operate ghost or unregistered digital aliases on national servers that do not match verified Department of State registry data.</p>
-                    <p><strong>MML 198:</strong> This law establishes the Public Speech and Assembly Decorum Act, protecting public testimony while penalizing the disruption of government proceedings.</p>
-                    <p><strong>MML 206:</strong> This law establishes the Digital Privacy and Child Protection Act, making it strictly illegal for any individual formally registered on a sex offender registry or convicted of crimes against minors to purchase, own, possess, wear, or operate smart glasses within the territorial jurisdiction of Merovana, carrying device confiscation, destruction, and high-level misdemeanor penalties.</p>
-                    <p><strong>MML 224:</strong> This law officially enshrines the elimination and dissolution of all three recognized tribal reservations in the State of Derby (the Taino, Aztec, and Comanche reservations) due to geographic misplacement, lack of regional cultural influence, and jurisdictional conflicts with civilian residential zones.</p>
-                    <p><strong>MML 225:</strong> This law codifies The Residents of America and Australia Act (R.O.A.A.A.), establishing that Merovanian statutory compliance and jurisdiction apply exclusively to voluntary citizens, making it strictly illegal to enforce M.V. laws on ordinary U.S. and Australian residents, and establishing that host-nation law enforcement retains absolute primary criminal jurisdiction.</p>
-                    <p><strong>MML 230:</strong> Biological Baseline Documentation: Mandates that all official Merovanian documents, Citizen Records, state databases, passports, and identification cards shall record and refer to citizens strictly by the biological gender assigned to them at birth, while preserving full civil rights and legal protections for transgender individuals.</p>
-                    <p><strong>MML 232:</strong> Biological Categorization in Sports: Strictly prohibits transgender women from participating in female athletic categories and transgender men from participating in male athletic categories across all state-sanctioned athletic leagues, competitions, and scholastic sports, determining all participation strictly by biological sex assigned at birth.</p>
-                    <p><strong>MML 233:</strong> Compliance and Enforcement Mandate: Establishes that any government official, department head, agency director, or sports league administrator found in violation of the Stop the Illusion Act provisions shall be subject to immediate administrative review, public censure, and the forfeiture of official office pursuant to the Attorney General.</p>
-                </article>
-
-                <!-- ARTICLE II -->
-                <article id="mml-art-2" data-mml-article="art-2" class="mml-article-card searchable-item bg-white border border-stone-200 border-t-4 border-t-state-navyMid p-6 sm:p-8 space-y-2.5 text-sm sm:text-base text-slate-800 leading-relaxed">
-                    <h3 class="font-serif text-lg sm:text-xl font-bold text-state-navy uppercase border-b border-stone-200 pb-2 mb-4">ARTICLE II: GOVERNMENT STRUCTURE, ELECTIONS, AND ADMINISTRATION</h3>
-                    <p><strong>MML 7:</strong> It is legal for the Senate to debate with only one senator present, but it is illegal to pass constitutional changes or bills without a strict quorum of two senators.</p>
-                    <p><strong>MML 16:</strong> It is illegal to abandon critical state sector employment without two weeks' notice.</p>
-                    <p><strong>MML 48:</strong> It is legal for the Senate to vote on constitutional amendments.</p>
-                    <p><strong>MML 51:</strong> It is illegal for the Senate to skip an annual vote to review the Constitution.</p>
-                    <p><strong>MML 52:</strong> It is illegal for the Senate to bypass an annual formal review of all laws of Merovana.</p>
-                    <p><strong>MML 57:</strong> This law establishes legislative integrity standards, requiring all Senate bills to strictly relate to their specific title and subject matter.</p>
-                    <p><strong>MML 90:</strong> This law establishes that "All of Congress" requirements are defined as a majority of members present and voting.</p>
-                    <p><strong>MML 96:</strong> This law establishes the Last Signature Rule, invalidating any law or executive order unless it bears the manual signature or digital authorization of the President.</p>
-                    <p><strong>MML 99:</strong> It is legal for the President to exercise standby authoritarian powers during emergencies involving national collapse, subject to the Bill of Rights.</p>
-                    <p><strong>MML 110:</strong> [Expunged / Superseded by MML 190.]</p>
-                    <p><strong>MML 122:</strong> [Expunged / Grand Capital of Cleopatra administrative renaming finalized.]</p>
-                    <p><strong>MML 127:</strong> This law establishes a 48-hour emergency campaign window during transitions, designating unfilled seats as active vacancies.</p>
-                    <p><strong>MML 145:</strong> It is illegal for residents to access any ballot or voting rights.</p>
-                    <p><strong>MML 146:</strong> This law establishes universal franchise protections, making voter interference strictly illegal.</p>
-                    <p><strong>MML 147:</strong> This law demilitarizes polling locations and establishes exclusive Judicial Branch chain of custody over official ballots.</p>
-                    <p><strong>MML 148:</strong> This law establishes the State Population Deficit Protocol, authorizing a Triumvirate reallocation committee consisting of the Governors of all states and territories and the Upholder of Citizenship (The President) to reallocate one consenting citizen to a state lacking the required resident signatures to elect a Governor.</p>
-                    <p><strong>MML 149:</strong> It is illegal to hold active government positions in external hostile nations or competing micronations.</p>
-                    <p><strong>MML 150:</strong> It is illegal to fail to resign from external posts within 48 hours of verified notice.</p>
-                    <p><strong>MML 151:</strong> It is illegal to retain immunity or avoid high treason indictments if failing to resign from competing posts.</p>
-                    <p><strong>MML 152:</strong> It is legal for the Supreme Court to assume En Banc trial jurisdiction over dual-office treason charges under a four-fifths voting threshold during legislative inactivity.</p>
-                    <p><strong>MML 177:</strong> This law establishes the official presidential line of succession.</p>
-                    <p><strong>MML 188:</strong> This law establishes official state seals and executive authentication procedures.</p>
-                    <p><strong>MML 190:</strong> This law establishes the Emergency Harmonization Act, subordinating standby authoritarian powers to the Bill of Rights and bodily autonomy.</p>
-                    <p><strong>MML 196:</strong> This law establishes statutory severability standards for omnibus legislation.</p>
-                    <p><strong>MML 199:</strong> This law establishes standards for legislative continuity and bill sponsorship.</p>
-                    <p><strong>MML 200:</strong> This law establishes municipal governance harmonization across the Republic.</p>
-                </article>
-
-                <!-- ARTICLE III -->
-                <article id="mml-art-3" data-mml-article="art-3" class="mml-article-card searchable-item bg-white border border-stone-200 border-t-4 border-t-state-gold p-6 sm:p-8 space-y-2.5 text-sm sm:text-base text-slate-800 leading-relaxed">
-                    <h3 class="font-serif text-lg sm:text-xl font-bold text-state-navy uppercase border-b border-stone-200 pb-2 mb-4">ARTICLE III: JUDICIAL BRANCH AND CRIMINAL CODE</h3>
-                    <p><strong>MML 24:</strong> It is illegal for the Merovanian Police Patrol to conduct search operations without a warrant, punishable by job elimination.</p>
-                    <p><strong>MML 34:</strong> It is illegal to commit rape and sexual violence.</p>
-                    <p><strong>MML 35:</strong> It is illegal to commit murder.</p>
-                    <p><strong>MML 36:</strong> It is illegal to commit assault and battery.</p>
-                    <p><strong>MML 37:</strong> It is illegal to commit kidnapping and unlawful restraint.</p>
-                    <p><strong>MML 67:</strong> This law establishes felony sentencing tiers ranging from 5 to 55 years, life, or the death penalty. (Subject to MML 226 carceral bans)</p>
-                    <p><strong>MML 69:</strong> This law establishes the presumption of innocence, making it illegal to detain or search any individual without a warrant or probable cause.</p>
-                    <p><strong>MML 78:</strong> It is illegal for misdemeanor, infraction, and civil violation sentences to exceed job elimination, community service, or civil fines between $1 and $35.</p>
-                    <p><strong>MML 79:</strong> It is illegal to create new punishments during an ongoing trial.</p>
-                    <p><strong>MML 80:</strong> It is illegal to deploy federal law enforcement without joint consent from the Attorney General and the President.</p>
-                    <p><strong>MML 84:</strong> This law establishes the vacancy protocol for the office of the Attorney General.</p>
-                    <p><strong>MML 91:</strong> [Expunged / 3-person Judicial Council removed following abolition of monarchy.]</p>
-                    <p><strong>MML 92:</strong> [Expunged / Superseded by modern Citizen Defender training.]</p>
-                    <p><strong>MML 93:</strong> This law establishes strict voting thresholds for managing court schedules.</p>
-                    <p><strong>MML 111:</strong> This law establishes the Treason Removal Act, guaranteeing immediate loss of job and citizenship for treason.</p>
-                    <p><strong>MML 130:</strong> This law establishes the Minor Digital Conduct Code, outlawing AI-generated CSAM.</p>
-                    <p><strong>MML 141:</strong> This law establishes a five-member High Court bench and quorum rules.</p>
-                    <p><strong>MML 142:</strong> This law establishes the multi-tier judicial hierarchy of the Republic.</p>
-                    <p><strong>MML 143:</strong> This law establishes the Anti-Racism Task Force under the Department of Justice.</p>
-                    <p><strong>MML 153:</strong> This law establishes case allocation and judicial assumption protocols.</p>
-                    <p><strong>MML 154:</strong> This law establishes the Citizen Defender Standard, granting citizenship alone standing to practice before courts.</p>
-                    <p><strong>MML 155:</strong> This law establishes rules for courtroom presentations and pre-trial statements.</p>
-                    <p><strong>MML 156:</strong> This law establishes fact-finding duties for presiding judges during public comment periods.</p>
-                    <p><strong>MML 157:</strong> It is illegal for judges to assume office without taking the official judicial oath.</p>
-                    <p><strong>MML 158:</strong> This law establishes an automatic Supreme Court fast-track trigger via joint petition by the Vice President and an Associate Justice.</p>
-                    <p><strong>MML 159:</strong> This law establishes the Arecist Logical Standard for evaluating legal evidence.</p>
-                    <p><strong>MML 160:</strong> This law establishes the Doctrine of Full Context for judicial evaluations.</p>
-                    <p><strong>MML 161:</strong> It is illegal for judges to lack impartiality, and sensitive data reviews must be conducted in camera.</p>
-                    <p><strong>MML 162:</strong> This law establishes strict limits on judicial contempt powers.</p>
-                    <p><strong>MML 163:</strong> It is illegal to issue judicial rulings without following specific statutory verbal protocols.</p>
-                    <p><strong>MML 194:</strong> This law establishes the Full Bench En Banc Mandate Act, requiring all five justices for fast-track existential crises.</p>
-                    <p><strong>MML 195:</strong> This law establishes the Citizen Defender Training and Benchbook Act.</p>
-                    <p><strong>MML 201:</strong> This law establishes digital evidence handling and chain of custody standards.</p>
-                    <p><strong>MML 208:</strong> This law officially establishes and protects the National Coat of Arms as the supreme heraldic emblem of the Republic.</p>
-                    <p><strong>MML 209:</strong> The House of Citizens is established as an active legislative chamber of the Republic.</p>
-                    <p><strong>MML 210:</strong> Establishes leadership roles and mandatory attendance for the House of Citizens.</p>
-                    <p><strong>MML 211:</strong> Establishes five standing committees within the House of Citizens.</p>
-                    <p><strong>MML 212:</strong> Mandates that all legislation start in the House of Citizens using U.S. House terminology and Robert's Rules.</p>
-                    <p><strong>MML 213:</strong> Establishes quorum, tie-breaking rules, and veto override thresholds for the House of Citizens.</p>
-                    <p><strong>MML 214:</strong> Establishes expulsion rules and public archiving mandates for the House of Citizens.</p>
-                    <p><strong>MML 215:</strong> Establishes eligibility and residency requirements for House of Citizens members.</p>
-                    <p><strong>MML 216:</strong> Establishes the Council of State Procedure Act for the upper legislative chamber.</p>
-                    <p><strong>MML 217:</strong> Establishes the Council of State Chairman rules and tie-breaking authority.</p>
-                    <p><strong>MML 218:</strong> Establishes Vice Presidential takeover protocols during the Chairman's absence.</p>
-                    <p><strong>MML 219:</strong> Establishes Governor quorum and service requirements for the Council of State.</p>
-                    <p><strong>MML 220:</strong> Mandates parliamentary procedure and Robert's Rules for the Council of State.</p>
-                    <p><strong>MML 221:</strong> Establishes joint two-thirds veto override powers for the upper and lower chambers.</p>
-                    <p><strong>MML 222:</strong> Establishes permanent ex-officio membership for seated Governors on the Council of State.</p>
-                    <p><strong>MML 223:</strong> Mandates public roll-call recording and archiving for all Council of State votes.</p>
-                    <p><strong>MML 226:</strong> Abolition of Carceral and Capital Punishment: Formally bans the death penalty and all physical incarceration (prisons/jails). In lieu of incarceration, lawful penalties are strictly restricted to civil fines between $1 and $35 (MML 78), mandatory community service, job/office elimination, suspension of E-Residency or driving privileges (MML 43), public censure, or permanent revocation of citizenship and banishment.</p>
-                    <p><strong>MML 227:</strong> Scope of Judicial Authority: Mandates that Merovanian courts shall only punish citizens using penalties and remedies already expressly vested in law, prohibiting arbitrary or ad-hoc sentencing.</p>
-                    <p><strong>MML 228:</strong> Attorney General Oversight and Overreach Enforcement: Establishes Attorney General summary investigation and enforcement powers to immediately strip of office and remove any government official who attempts to bypass U.S. or Australian legality regarding arrests, trials, warrants, or jurisdiction.</p>
-                </article>
-
-                <!-- ARTICLE IV -->
-                <article id="mml-art-4" data-mml-article="art-4" class="mml-article-card searchable-item bg-white border border-stone-200 border-t-4 border-t-state-crimson p-6 sm:p-8 space-y-2.5 text-sm sm:text-base text-slate-800 leading-relaxed">
-                    <h3 class="font-serif text-lg sm:text-xl font-bold text-state-navy uppercase border-b border-stone-200 pb-2 mb-4">ARTICLE IV: HEALTHCARE AND WELLNESS</h3>
-                    <p><strong>MML 13:</strong> [Expunged / Mandatory 3-month mental health surveys removed to streamline DOH operations.]</p>
-                    <p><strong>MML 14:</strong> It is illegal for Merovanian Police Patrol agents to question an individual without first performing a formal wellness check.</p>
-                    <p><strong>MML 15:</strong> This law establishes the state's authority to provide mental health aid based on survey findings.</p>
-                    <p><strong>MML 70:</strong> It is illegal to possess fentanyl, methamphetamine, and cocaine, as they are officially declared medical weapons of mass destruction.</p>
-                    <p><strong>MML 75:</strong> It is illegal to prescribe unauthorized medications.</p>
-                    <p><strong>MML 76:</strong> This law establishes absolute bodily autonomy, making it illegal to punish any individual who refuses medical treatment.</p>
-                    <p><strong>MML 77:</strong> It is illegal to charge money for medical services within the mental health sector, as the Department of Health must provide them completely free.</p>
-                </article>
-
-                <!-- ARTICLE V -->
-                <article id="mml-art-5" data-mml-article="art-5" class="mml-article-card searchable-item bg-white border border-stone-200 border-t-4 border-t-state-navyMid p-6 sm:p-8 space-y-2.5 text-sm sm:text-base text-slate-800 leading-relaxed">
-                    <h3 class="font-serif text-lg sm:text-xl font-bold text-state-navy uppercase border-b border-stone-200 pb-2 mb-4">ARTICLE V: ENVIRONMENT, WILDLIFE, AND GEOGRAPHY</h3>
-                    <p><strong>MML 12:</strong> It is illegal for energy companies to withhold operational data from the Department of Environment and Energy.</p>
-                    <p><strong>MML 17:</strong> It is illegal to burn or desecrate the Merovanian, American, or Almazian flags.</p>
-                    <p><strong>MML 27:</strong> It is illegal to pet or capture wild species without authorization.</p>
-                    <p><strong>MML 28:</strong> It is illegal to operate animal fighting rings and organized animal blood sports.</p>
-                    <p><strong>MML 29:</strong> It is illegal to abuse, torture, or intentionally neglect domestic or wild animals.</p>
-                    <p><strong>MML 30:</strong> It is illegal to deny captured or confiscated animals humane treatment and proper shelter.</p>
-                    <p><strong>MML 31:</strong> It is illegal to traffic or sell protected regional fauna without authorization.</p>
-                    <p><strong>MML 32:</strong> It is illegal to authorize the destruction of natural habitats.</p>
-                    <p><strong>MML 33:</strong> It is illegal to dump waste on state land.</p>
-                    <p><strong>MML 38:</strong> [Expunged / Integrated into standard park parameters under MML 39.]</p>
-                    <p><strong>MML 39:</strong> This law establishes security parameters and access regulations for national parks.</p>
-                    <p><strong>MML 63:</strong> [Expunged / Superseded by Roosevelt Islands Renaming Act under MML 206]</p>
-                    <p><strong>MML 64:</strong> It is illegal to conduct industrial development or mining on Kaiden Island, as it is a Protected Natural Territory.</p>
-                    <p><strong>MML 71:</strong> This law officially renames Crow Hollow Brook Pond to Reagan Pond.</p>
-                    <p><strong>MML 72:</strong> This law officially renames Lake Mirror to Lake Day.</p>
-                    <p><strong>MML 73:</strong> This law officially renames Merimere Reservoir to Dejesus Reservoir.</p>
-                    <p><strong>MML 113:</strong> This law establishes the Project 2027 Environment Act to prioritize pollution control and expand the Energy Department.</p>
-                    <p><strong>MML 131:</strong> This law establishes the Official Environmental Oversight Zone and Office of Environmental Oversight for wildfire detection, biosecurity, and resource integrity.</p>
-                    <p><strong>MML 132:</strong> This law establishes the Trans-Border Communication Protocol, requiring notification for outside ecological hazards while banning unauthorized direct action on foreign soil.</p>
-                    <p><strong>MML 207:</strong> This law officially renames the territory formerly known as Kaiden Island to Roosevelt Island.</p>
-                </article>
-
-                <!-- ARTICLE VI -->
-                <article id="mml-art-6" data-mml-article="art-6" class="mml-article-card searchable-item bg-white border border-stone-200 border-t-4 border-t-state-gold p-6 sm:p-8 space-y-2.5 text-sm sm:text-base text-slate-800 leading-relaxed">
-                    <h3 class="font-serif text-lg sm:text-xl font-bold text-state-navy uppercase border-b border-stone-200 pb-2 mb-4">ARTICLE VI: ECONOMY, BUSINESS, AND FINANCE</h3>
-                    <p><strong>MML 44:</strong> It is legal for the Department of Treasury to access banking data.</p>
-                    <p><strong>MML 56-A &amp; 60:</strong> [Expunged / Workforce office dissolved.]</p>
-                    <p><strong>MML 62:</strong> It is illegal for the Department of National Security and the Treasury to review banking data without joint permission.</p>
-                    <p><strong>MML 86:</strong> This law establishes public funding for registered apprenticeships and affordable housing programs.</p>
-                    <p><strong>MML 98:</strong> It is illegal to use artificial intelligence for financial audits or spending without human editing to ensure "Merovanian Intent."</p>
-                    <p><strong>MML 103:</strong> This law establishes Treasury and Commerce executive succession powers transferred directly to the Secretary.</p>
-                    <p><strong>MML 117:</strong> This law establishes the Small Business Growth Fund under the Economic Growth Act.</p>
-                    <p><strong>MML 123:</strong> This law establishes a 10.5% future business tax decrease for businesses founded and owned by women.</p>
-                    <p><strong>MML 137:</strong> This law establishes the Corporate Blacklist Act, banning state purchases and contracts with historical Section 936 exploiters.</p>
-                    <p><strong>MML 138:</strong> This law establishes permanent infrastructure waivers from the corporate blacklist exclusively for Apple Inc. and Minecraft/Mojang/Microsoft.</p>
-                    <p><strong>MML 189:</strong> [Executed &amp; Completed / Department of Aerospace and Tourism Dissolution Act.]</p>
-                </article>
-
-                <!-- ARTICLE VII -->
-                <article id="mml-art-7" data-mml-article="art-7" class="mml-article-card searchable-item bg-white border border-stone-200 border-t-4 border-t-state-crimson p-6 sm:p-8 space-y-2.5 text-sm sm:text-base text-slate-800 leading-relaxed">
-                    <h3 class="font-serif text-lg sm:text-xl font-bold text-state-navy uppercase border-b border-stone-200 pb-2 mb-4">ARTICLE VII: INFRASTRUCTURE AND TRANSPORTATION</h3>
-                    <p><strong>MML 2:</strong> It is illegal to operate a motor vehicle while holding a phone in hand.</p>
-                    <p><strong>MML 3:</strong> It is illegal to occupy authorized buildings that fail the Structure Disaster and Safety Test (S.D.A.S.T.).</p>
-                    <p><strong>MML 19:</strong> It is illegal to operate bicycles and E-bikes on pedestrian sidewalks.</p>
-                    <p><strong>MML 22:</strong> This law establishes E-bikes as the primary vehicle of Merovana.</p>
-                    <p><strong>MML 94 &amp; 105:</strong> [Expunged / Superseded or obsolete.]</p>
-                    <p><strong>MML 128:</strong> It is illegal to operate any motorized vehicle under the influence of alcohol, cannabis, or controlled substances under a zero-tolerance standard.</p>
-                    <p><strong>MML 133:</strong> This law establishes the Transportation Safety Program to manage transit safety seminars and underage transit rules.</p>
-                </article>
-
-                <!-- ARTICLE VIII -->
-                <article id="mml-art-8" data-mml-article="art-8" class="mml-article-card searchable-item bg-white border border-stone-200 border-t-4 border-t-state-navyMid p-6 sm:p-8 space-y-2.5 text-sm sm:text-base text-slate-800 leading-relaxed">
-                    <h3 class="font-serif text-lg sm:text-xl font-bold text-state-navy uppercase border-b border-stone-200 pb-2 mb-4">ARTICLE VIII: NATIONAL SECURITY, INTELLIGENCE, AND MEDIA</h3>
-                    <p><strong>MML 5:</strong> It is illegal for government-owned media to report one-sided information, as both sides must be reported truthfully under MML 176 sanctions.</p>
-                    <p><strong>MML 6:</strong> It is illegal to possess or distribute recreational drugs within Merovanian territories.</p>
-                    <p><strong>MML 53:</strong> It is illegal for the Department of National Security to skip issuing a public press release statement every week.</p>
-                    <p><strong>MML 81:</strong> It is legal for the President to officially designate foreign media outlets as "Hostile Information Threats."</p>
-                    <p><strong>MML 82:</strong> It is legal for the Secretary of National Security to execute signal blocks under a presidential directive.</p>
-                    <p><strong>MML 83:</strong> It is illegal for media organizations to operate without fully disclosing foreign funding sources.</p>
-                    <p><strong>MML 87:</strong> It is legal to practice voluntary firearm safety, but it is illegal to establish government firearm registries or confiscate firearms.</p>
-                    <p><strong>MML 104:</strong> [Expunged / Replaced by MML 177/186.]</p>
-                    <p><strong>MML 109:</strong> This law establishes the Tell The Truth Act, making it illegal for history books and media to teach one-sided claims without evidence under MML 176 sanctions.</p>
-                    <p><strong>MML 112:</strong> This law establishes the Extremist Destabilization Act, authorizing Delta Force and DoD to dismantle communications networks of racist or supremacist groups.</p>
-                    <p><strong>MML 144:</strong> This law establishes the K44 Security Agency as an independent state security agency under the lifetime directorship of Aetreyu Washington.</p>
-                    <p><strong>MML 176:</strong> This law establishes the Media Accountability Trigger, imposing immediate judicial sanctions on government entities found guilty of violating MML 5 and MML 109.</p>
-                    <p><strong>MML 191:</strong> This law establishes the Intelligence Minimization and Warrant Act, requiring a formal warrant signed by an Associate Justice before bulk intelligence data can be used for criminal actions.</p>
-                    <p><strong>MML 202:</strong> This law establishes the Independent Press and Broadcast Verification Act, creating a public registry for accredited state journalists.</p>
-                    <p><strong>MML 229:</strong> Amber Alert and Missing Persons Collaboration: Mandates that in cases of an Amber Alert or missing person notification, the nearest M.P.P. Field Office must work collaboratively and transparently with local host-nation police forces, providing all available info and assistance.</p>
-                </article>
-
-                <!-- ARTICLE IX -->
-                <article id="mml-art-9" data-mml-article="art-9" class="mml-article-card searchable-item bg-white border border-stone-200 border-t-4 border-t-state-gold p-6 sm:p-8 space-y-2.5 text-sm sm:text-base text-slate-800 leading-relaxed">
-                    <h3 class="font-serif text-lg sm:text-xl font-bold text-state-navy uppercase border-b border-stone-200 pb-2 mb-4">ARTICLE IX: MILITARY AND DEFENSE POWERS</h3>
-                    <p><strong>MML 10:</strong> It is legal for women to serve as military medics.</p>
-                    <p><strong>MML 25:</strong> It is illegal for schools and universities to refuse to provide Department of Enforcement Agency and Merovanian Police Patrol enlistment applications upon request.</p>
-                    <p><strong>MML 134:</strong> This law establishes elite military branches under direct presidential command: the Merovanian SEALs and the Merovanian Delta Force.</p>
-                    <p><strong>MML 164:</strong> Establishes the Regular Army for domestic logistics and border security (open to citizens age 14+).</p>
-                    <p><strong>MML 165:</strong> Establishes the National Guard as the primary domestic reserve and civil support force (open to citizens age 14+).</p>
-                    <p><strong>MML 166:</strong> Establishes Delta Force as the elite Tier-1 counter-terrorism branch (open to citizens age 15+).</p>
-                    <p><strong>MML 167:</strong> Establishes the State Armed Forces as heavy mechanized infantry and fortifications (open to citizens age 16+).</p>
-                    <p><strong>MML 168:</strong> Establishes the Merovanian SEALs as elite maritime strike and port authority (open to citizens age 17+).</p>
-                    <p><strong>MML 169:</strong> Establishes the Sovereign Heraldry Mandate codifying presidential flag designs as official unit emblems.</p>
-                    <p><strong>MML 170:</strong> Establishes Military Intelligence Hub access control strictly for authorized officers and specialists.</p>
-                    <p><strong>MML 171:</strong> Establishes Executive Escort Configuration Protocols 1 and 2 for police and army base inspections.</p>
-                    <p><strong>MML 172:</strong> Establishes Executive Escort Configuration Protocols 3, 4, and 5 for urban, maritime, and contested threat zones.</p>
-                    <p><strong>MML 173:</strong> Establishes Sovereign Diplomatic Escort Protocols for police logistics versus Delta Force.</p>
-                    <p><strong>MML 174:</strong> Establishes the SDEP Walking Cordon &amp; Bailout mandating a tight walking diamond for leadership security.</p>
-                    <p><strong>MML 175:</strong> Establishes the Citizen Protection Extension Directive granting the President authority to extend protective details to civilians (capped at six globally).</p>
-                    <p><strong>MML 181:</strong> Establishes a unified command architecture and a five-tier military hierarchy.</p>
-                    <p><strong>MML 182:</strong> Establishes the Merovanian Aerospace Defense Command for atmospheric air defense and drone surveillance.</p>
-                    <p><strong>MML 183:</strong> Mandates universal military reporting directly to the Army General.</p>
-                    <p><strong>MML 184:</strong> Mandates execution of the Constitutional Oath of Military Office before assuming field command.</p>
-                    <p><strong>MML 185 &amp; MML 186:</strong> [Expunged / Integrated into DOJ and defense compliance desks.]</p>
-                    <p><strong>MML 187:</strong> Establishes the Insurrection and Defense Powers Act governing National Guard deployments and lethal force thresholds.</p>
-                    <p><strong>MML 192:</strong> Prohibits mass tactical deployments or armed raids involving over five agents without written joint authorization from the President and Attorney General.</p>
-                    <p><strong>MML 193:</strong> Subjects unauthorized Delta Force deployments to a mandatory two-hour Supreme Court en banc review process.</p>
-                    <p><strong>MML 203:</strong> Establishes the Strategic Defense Resource Allocation Act to streamline supply chains during escalated alerts.</p>
-                    <p><strong>MML 204:</strong> Mandates encrypted, interoperable communication channels across all active military and security branches.</p>
-                    <p><strong>MML 205:</strong> Provides a framework for periodic readiness reviews of auxiliary defense units under civilian leadership.</p>
-                </article>
-            </div>
-        </div>
-    </section>
-
-    <!-- SUPREME CHARTER: FULL CONSTITUTION OF THE REPUBLIC OF MEROVANA -->
-    <section id="constitution" class="py-16 sm:py-20 bg-white border-b border-stone-200">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="relative bg-state-navy text-white border-b-4 border-state-goldLight mb-10 overflow-hidden shadow-sm">
-                <div class="relative px-8 py-12 sm:py-14 text-center flex flex-col items-center">
-                    <span class="text-[11px] font-bold uppercase tracking-[0.28em] text-amber-300 mb-2">
-                        Supreme Law of the Land &bull; Revised Executive &amp; Sovereign Charter
-                    </span>
-                    <h2 class="font-serif text-3xl sm:text-5xl font-bold tracking-tight text-white uppercase">
-                        Constitution of the Republic of Merovana
-                    </h2>
-                    <p class="mt-3 text-xs sm:text-sm font-bold uppercase tracking-[0.2em] text-rose-200">
-                        Originally Ratified: March 25th, 2026 &bull; Amended and Re-Ratified: November 24th, 2026
-                    </p>
-                </div>
-            </div>
-
-            <div class="bg-state-stone border border-stone-200 p-5 sm:p-6 mb-10">
-                <div class="flex flex-wrap items-center justify-between gap-3 pb-3 mb-3 border-b border-stone-200">
-                    <span class="text-xs font-bold uppercase tracking-[0.18em] text-state-crimson">Constitutional Index — Quick Jump</span>
-                    <button type="button" id="copy-constitution-btn" class="px-3.5 py-1.5 bg-state-navy text-white text-[11px] font-bold uppercase tracking-wider hover:bg-state-crimson transition">
-                        Copy Full Constitution Text
-                    </button>
-                </div>
-                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 text-xs">
-                    <a href="#const-preamble" class="px-2.5 py-1.5 bg-white border border-stone-200 hover:border-state-crimson font-semibold text-state-navy">Preamble</a>
-                    <a href="#const-art-1" class="px-2.5 py-1.5 bg-white border border-stone-200 hover:border-state-crimson font-semibold text-state-navy">Art. I &bull; Justice</a>
-                    <a href="#const-art-2" class="px-2.5 py-1.5 bg-white border border-stone-200 hover:border-state-crimson font-semibold text-state-navy">Art. II &bull; Executive</a>
-                    <a href="#const-art-3" class="px-2.5 py-1.5 bg-white border border-stone-200 hover:border-state-crimson font-semibold text-state-navy">Art. III &bull; Cabinet</a>
-                    <a href="#const-art-4" class="px-2.5 py-1.5 bg-white border border-stone-200 hover:border-state-crimson font-semibold text-state-navy">Art. IV &bull; Elections</a>
-                    <a href="#const-art-5" class="px-2.5 py-1.5 bg-white border border-stone-200 hover:border-state-crimson font-semibold text-state-navy">Art. V &bull; Governors</a>
-                    <a href="#const-art-6" class="px-2.5 py-1.5 bg-white border border-stone-200 hover:border-state-crimson font-semibold text-state-navy">Art. VI &bull; Judiciary</a>
-                    <a href="#const-art-7" class="px-2.5 py-1.5 bg-white border border-stone-200 hover:border-state-crimson font-semibold text-state-navy">Art. VII &bull; Finance</a>
-                    <a href="#const-art-8" class="px-2.5 py-1.5 bg-white border border-stone-200 hover:border-state-crimson font-semibold text-state-navy">Art. VIII &bull; Eligibility</a>
-                    <a href="#const-art-9" class="px-2.5 py-1.5 bg-white border border-stone-200 hover:border-state-crimson font-semibold text-state-navy">Art. IX &bull; Vice President</a>
-                    <a href="#const-art-10" class="px-2.5 py-1.5 bg-white border border-stone-200 hover:border-state-crimson font-semibold text-state-navy">Art. X &bull; Core Powers</a>
-                    <a href="#const-art-11" class="px-2.5 py-1.5 bg-white border border-stone-200 hover:border-state-crimson font-semibold text-state-navy">Art. XI &bull; Bill of Rights</a>
-                    <a href="#const-art-12" class="px-2.5 py-1.5 bg-white border border-stone-200 hover:border-state-crimson font-semibold text-state-navy">Art. XII &bull; Sovereignty</a>
-                    <a href="#const-art-13" class="px-2.5 py-1.5 bg-white border border-stone-200 hover:border-state-crimson font-semibold text-state-navy">Art. XIII &bull; Lands</a>
-                    <a href="#const-art-14" class="px-2.5 py-1.5 bg-white border border-stone-200 hover:border-state-crimson font-semibold text-state-navy">Art. XIV &bull; Ideology</a>
-                    <a href="#const-art-15" class="px-2.5 py-1.5 bg-white border border-stone-200 hover:border-state-crimson font-semibold text-state-navy">Art. XV &bull; Parties</a>
-                    <a href="#const-art-16" class="px-2.5 py-1.5 bg-white border border-stone-200 hover:border-state-crimson font-semibold text-state-navy">Art. XVI &bull; Emergency</a>
-                    <a href="#const-art-17" class="px-2.5 py-1.5 bg-white border border-stone-200 hover:border-state-crimson font-semibold text-state-navy">Art. XVII &bull; Council</a>
-                    <a href="#const-art-18" class="px-2.5 py-1.5 bg-white border border-stone-200 hover:border-state-crimson font-semibold text-state-navy">Art. XVIII &bull; House</a>
-                    <a href="#const-ratification" class="px-2.5 py-1.5 bg-white border border-stone-200 hover:border-state-crimson font-semibold text-state-crimson">Attestation</a>
-                </div>
-            </div>
-
-            <div id="constitution-full-text" class="bg-state-stone/50 border border-stone-300 border-t-4 border-t-state-crimson p-6 sm:p-12 space-y-8 shadow-xs">
-                <div class="text-center border-b border-stone-300 pb-6">
-                    <h3 class="font-serif text-2xl sm:text-3xl font-bold text-state-navy uppercase tracking-wide">CONSTITUTION OF THE REPUBLIC OF MEROVANA</h3>
-                    <p class="font-serif italic text-base sm:text-lg text-state-navyMid mt-1">Revised Executive &amp; Sovereign Charter</p>
-                    <p class="text-xs font-bold uppercase tracking-[0.2em] text-slate-600 mt-2">Amended and Re-Ratified: November 24th, 2026</p>
-                </div>
-
-                <article id="const-preamble" class="searchable-item bg-white border border-stone-200 p-6 sm:p-8">
-                    <h4 class="font-serif text-lg font-bold text-state-crimson uppercase tracking-wider mb-3">PREAMBLE</h4>
-                    <blockquote class="font-serif italic text-base sm:text-lg text-state-navy leading-relaxed border-l-4 border-state-gold pl-5">
-                        "We, the people of Merovana, establish this Constitution to create an efficient, stable, democratic government. Our aim is to ensure fair governance, protect the rights of our citizens, promote the common welfare of the nation, and maintain administrative stability."
-                    </blockquote>
-                </article>
-
-                <article id="const-art-1" class="searchable-item bg-white border border-stone-200 p-6 sm:p-8 space-y-3 text-sm sm:text-base text-slate-800 leading-relaxed">
-                    <h4 class="font-serif text-lg sm:text-xl font-bold text-state-navy uppercase border-b border-stone-200 pb-2">ARTICLE I: THE CRIMINAL JUSTICE SYSTEM</h4>
-                    <p><strong>Section 1: Jurisdiction and Proceedings.</strong> All citizens shall be held accountable under applicable domestic statutes and jurisdiction, and shall be tried within Merovanian Courts. These courts shall not impose punishments exceeding death, imprisonment, or cruel and unusual punishments, until such time as the individual can be tried within a court of competent jurisdiction.</p>
-                </article>
-
-                <article id="const-art-2" class="searchable-item bg-white border border-stone-200 p-6 sm:p-8 space-y-3.5 text-sm sm:text-base text-slate-800 leading-relaxed">
-                    <h4 class="font-serif text-lg sm:text-xl font-bold text-state-navy uppercase border-b border-stone-200 pb-2">ARTICLE II: THE EXECUTIVE BRANCH &amp; GOVERNANCE BY DECREE</h4>
-                    <p><strong>Section 1: The President’s Powers and Responsibilities.</strong> The President is the Head of State, Chief Executive, and Supreme Commander of National Defense, responsible for enacting regulations, enforcing national laws, directing military forces, and safeguarding the nation’s well-being. The President shall possess the power to:</p>
-                    <ul class="list-disc pl-6 space-y-1.5">
-                        <li>Lead all national defense strategy, territorial security, and military forces as Commander-in-Chief.</li>
-                        <li>Issue Presidential Decrees and Constitutional Proclamations to enact national legislation, regulatory policy, and statutory codes.</li>
-                        <li>Appoint Cabinet Secretaries, Federal judges, Governors, and military commanders.</li>
-                        <li>Serve a term of 3 years, with eligibility for re-election.</li>
-                    </ul>
-                    <p><strong>Section 2: The Opinion Clause.</strong> The President may require the Opinion, in writing, of the principal Officer in each of the Executive Departments, upon any Subject relating to the Duties of their respective Offices, to ensure proper administrative alignment and execution of national policy goals.</p>
-                    <p><strong>Section 3: Presidential Oath of Office.</strong> <em>"I do solemnly swear (or affirm) that I will faithfully execute the Office of President of Merovana, and will, to the best of my ability, preserve, protect, and defend the Constitution of Merovana. And will protect sovereignty from Enemies Foreign and Domestic. So help me God."</em></p>
-                    <p><strong>Section 4: Vice President Oath of Office.</strong> <em>"I do solemnly swear (or affirm) that I will support and defend the Constitution of Merovana against all enemies, foreign and domestic; that I will bear true faith and allegiance to the same; that I take this obligation freely, without any mental reservation or purpose of evasion; and that I will well and faithfully discharge the duties of the office on which I am about to enter. So help me God."</em></p>
-                    <p><strong>Section 5: Presidential Succession and Vacancy.</strong> If the President leaves office due to resignation, permanent incapacity, or death, the Vice President shall immediately assume the full Office of the President as the permanent Chief Executive for the remainder of the 3-year term. A national snap election shall not be triggered unless both the Office of the President and the Office of the Vice President become vacant simultaneously, in which case executive administration shall organize and execute a national snap election for their replacements.</p>
-                    <p><strong>Section 6: Constitutional Proclamation Enactment.</strong> Any Presidential Constitutional Proclamation intended to create permanent statutory law shall proceed directly to the Supreme Court. Upon receiving a 3/5 majority confirmation of constitutionality from the sitting Judges, the proclamation is enacted into permanent law.</p>
-                </article>
-
-                <article id="const-art-3" class="searchable-item bg-white border border-stone-200 p-6 sm:p-8 space-y-3.5 text-sm sm:text-base text-slate-800 leading-relaxed">
-                    <h4 class="font-serif text-lg sm:text-xl font-bold text-state-navy uppercase border-b border-stone-200 pb-2">ARTICLE III: EXECUTIVE DEPARTMENTS &amp; CABINET OFFICERS</h4>
-                    <p><strong>Section 1: Executive Departments.</strong> Executive administration includes the designated Executive Departments below, with the Department of Defense established under constitutional command:</p>
-                    <ul class="list-disc pl-6 space-y-2">
-                        <li><strong>Department of Justice (DOJ):</strong> Headed by the Merovanian Attorney. Responsible for law enforcement, public prosecutions, state legal defense, registration of legal entities, and maintaining central archives.</li>
-                        <li><strong>Department of Defense:</strong> Headed by the Secretary of Defense under constitutional command. Responsible for armed forces readiness, military deterrence, territorial defense operations, civil-military defense coordination, and protecting the sovereignty of the Republic of Merovana.</li>
-                        <li><strong>Department of Finance:</strong> Headed by the Secretary of Finance. Responsible for managing the national treasury, economic strategy, tax/fee policies, and budgetary allocations.</li>
-                        <li><strong>Department of National Security:</strong> Headed by the Secretary of National Security under the direct operational command of the President. Responsible for border integrity, territorial defense, customs enforcement, public safety, and domestic disaster response.</li>
-                        <li><strong>Department of Education:</strong> Headed by the Secretary of Education. Responsible for civic instruction, youth leadership, academic standards, historical preservation, and public educational programs.</li>
-                        <li><strong>Department of Citizen Affairs:</strong> Headed by the Secretary of Citizen Affairs. Responsible for managing comprehensive citizen records across all life stages, vital statistics, civil documentation, public engagement, and maintaining the master population registries.</li>
-                        <li><strong>Department of Suburban Development, and Tourism:</strong> Headed by the Secretary of Suburban Development and Tourism. Responsible for infrastructure planning, housing standards, urban development, and the promotion and management of national tourism and territories.</li>
-                        <li><strong>Department of Labor:</strong> Headed by the Secretary of Labor. Responsible for regulating workplace safety standards, mediating labor disputes, managing vocational training programs, and overseeing worker welfare and employment policies.</li>
-                        <li><strong>Department of Health:</strong> Headed by the Secretary of Health. Responsible for public health standards, medical resource coordination, sanitation, and citizen wellness programs.</li>
-                        <li><strong>Department of Environment:</strong> Headed by the Secretary of Environment. Responsible for ecological conservation, natural resource management, land protection, and sustainability policies.</li>
-                    </ul>
-                    <p><strong>Section 2: Accountability of Secretaries.</strong> The President retains unilateral authority to appoint, dismiss, or reshuffle any Cabinet Secretary after an internal executive review. All Secretaries shall regularly present operational plans to the President.</p>
-                </article>
-
-                <article id="const-art-4" class="searchable-item bg-white border border-stone-200 p-6 sm:p-8 space-y-3.5 text-sm sm:text-base text-slate-800 leading-relaxed">
-                    <h4 class="font-serif text-lg sm:text-xl font-bold text-state-navy uppercase border-b border-stone-200 pb-2">ARTICLE IV: ELECTIONS AND ELECTORAL GOVERNANCE</h4>
-                    <p><strong>Section 1: Presidential Terms and Joint Ticket.</strong> The President and Vice President shall be elected concurrently as a joint executive ticket every three (3) years by a direct, nation-wide popular vote of the verified citizenry.</p>
-                    <p><strong>Section 2: Direct Democracy Mandate.</strong> Except where explicit constitutional appointment processes are permitted by this document (such as Judicial or Cabinet nominations), the election of top national executive leaders and members of the House of Citizens must be determined by direct secret ballot of the citizenry.</p>
-                    <p><strong>Section 3: Franchise &amp; Voter Qualification.</strong> Every verified, registered citizen of Merovana who has attained the age of legal majority and holds no active disqualifications under Article XVIII (Anti-Foreign Influence) retains the unalienable right to cast one (1) vote in all national and regional elections.</p>
-                    <p><strong>Section 4: Administration of Elections.</strong> The Department of Citizen Affairs, acting alongside the Department of Justice, shall serve as the official electoral commission responsible for certifying candidate eligibility, maintaining secure voter rolls, managing digital and physical ballot infrastructure, and tabulating final vote tallies.</p>
-                    <p><strong>Section 5: Electoral Schedule &amp; Snap Elections.</strong> Standard national elections shall take place every three (3) years during the designated electoral cycle. In the event of a simultaneous vacancy in both the Executive and Vice Executive offices, a national snap election must be organized and executed within thirty (30) days by the Department of Citizen Affairs to elect a new President and Vice President for a full 3-year term.</p>
-                </article>
-
-                <article id="const-art-5" class="searchable-item bg-white border border-stone-200 p-6 sm:p-8 space-y-3.5 text-sm sm:text-base text-slate-800 leading-relaxed">
-                    <h4 class="font-serif text-lg sm:text-xl font-bold text-state-navy uppercase border-b border-stone-200 pb-2">ARTICLE V: REGIONAL GOVERNORS AND LOCAL GOVERNANCE</h4>
-                    <p><strong>Section 1: Regional Chief Executives.</strong> Executive authority over designated provinces or states of Merovana is vested in regional Governors, who shall be appointed or elected pursuant to national and regional statutory law.</p>
-                    <p><strong>Section 2: Executive Supremacy.</strong> The President retains absolute oversight over all regional executives. Any regional directive, local ordinance, or provincial order may be suspended, overridden, or nullified by Presidential Decree if determined to violate national policy or constitutional standards.</p>
-                </article>
-
-                <article id="const-art-6" class="searchable-item bg-white border border-stone-200 p-6 sm:p-8 space-y-3.5 text-sm sm:text-base text-slate-800 leading-relaxed">
-                    <h4 class="font-serif text-lg sm:text-xl font-bold text-state-navy uppercase border-b border-stone-200 pb-2">ARTICLE VI: THE JUDICIAL BRANCH</h4>
-                    <p><strong>Section 1: Judicial Powers and Structure.</strong> The Judicial Branch of Merovana shall be composed of four (4) Judges: one (1) Chief Judge and three (3) Associate Justices. It operates independently and holds ultimate authority regarding the legality of laws, executive orders, and regional directives via the power of Judicial Review. The court is empowered to accept high-level cases referred by the President or Vice President.</p>
-                    <p><strong>Section 2: Appointments.</strong> The President shall nominate the Chief Judge and the three Associate Justices. The President cannot nominate themselves as either.</p>
-                    <p><strong>Section 3: Judicial Review and Law Enactment Check.</strong></p>
-                    <ul class="list-disc pl-6 space-y-1.5">
-                        <li><strong>Law Finalization:</strong> The Judicial Branch has the power to review any Presidential Decree or regional directive for constitutionality. A 3/5 majority of the court is required to strike down a National Law or Presidential Decree as unconstitutional.</li>
-                        <li><strong>Constitutional Proclamation Verification:</strong> Presidential Constitutional Proclamations advance directly to the bench and require a 3/5 majority verification from the sitting Judges to take immediate effect as permanent National Law.</li>
-                        <li><strong>Review of Regional Directives:</strong> The Judicial Branch retains absolute jurisdiction to review any local Gubernatorial Directive and declare it null, void, and unconstitutional if it violates this Constitution.</li>
-                    </ul>
-                    <p><strong>Section 4: Emergency Executive Adjudication Track.</strong> If a national crisis requires the removal of an executive official or the President for gross misconduct, treason, or systematic failure of duty:</p>
-                    <ul class="list-disc pl-6 space-y-1.5">
-                        <li><strong>The Accusation:</strong> The Vice President, acting jointly with a simple majority of active Cabinet Secretaries, holds the power to issue formal "Articles of Executive Accusation" directly to the Supreme Court. (If the Vice President is the official facing charges, the President, acting jointly with a simple majority of the active Cabinet, holds this authority).</li>
-                        <li><strong>The Trial:</strong> The Supreme Court bench shall sit as the trial jury. A 4/5 majority vote of all sitting Judges is required to convict and execute formal removal from office.</li>
-                    </ul>
-                </article>
-
-                <article id="const-art-7" class="searchable-item bg-white border border-stone-200 p-6 sm:p-8 space-y-3.5 text-sm sm:text-base text-slate-800 leading-relaxed">
-                    <h4 class="font-serif text-lg sm:text-xl font-bold text-state-navy uppercase border-b border-stone-200 pb-2">ARTICLE VII: FINANCIAL FRAMEWORK AND REVENUE</h4>
-                    <p><strong>Section 1: Assessment and Collection Authority.</strong> The Department of Finance shall serve as the exclusive national authority for the assessment, calculation, and collection of all domestic taxes, fees, and municipal duties. The Department shall issue formal tax notices to registered property owners according to established statutory guidelines.</p>
-                    <p><strong>Section 2: Treasury Routing and Budgetary Allocation.</strong> All funds collected via national taxation and regulatory fees shall be deposited directly into the Merovanian National Treasury. The Secretary of Finance shall manage these funds and submit a comprehensive national budget directly to the President for final executive approval.</p>
-                    <p><strong>Section 3: Enforcement and Non-Compliance.</strong> Failure to remit assessed taxes shall result in progressive enforcement actions managed jointly by the Department of Finance and the Department of Justice, including administrative penalties, legal liens, and judicial compliance proceedings as defined by statutory law.</p>
-                </article>
-
-                <article id="const-art-8" class="searchable-item bg-white border border-stone-200 p-6 sm:p-8 space-y-3 text-sm sm:text-base text-slate-800 leading-relaxed">
-                    <h4 class="font-serif text-lg sm:text-xl font-bold text-state-navy uppercase border-b border-stone-200 pb-2">ARTICLE VIII: NATIONALITY AND PRESIDENTIAL ELIGIBILITY</h4>
-                    <p><strong>Section 1: Presidential Eligibility.</strong> Only individuals born within recognized, approved nations or territories are eligible to seek the Office of the President. Candidates must not hold dual nationality with non-recognized nations.</p>
-                </article>
-
-                <article id="const-art-9" class="searchable-item bg-white border border-stone-200 p-6 sm:p-8 space-y-3.5 text-sm sm:text-base text-slate-800 leading-relaxed">
-                    <h4 class="font-serif text-lg sm:text-xl font-bold text-state-navy uppercase border-b border-stone-200 pb-2">ARTICLE IX: THE ROLE OF THE VICE PRESIDENT &amp; DIPLOMATIC LEADERSHIP</h4>
-                    <p><strong>Section 1: Vice President’s Role and Powers.</strong> The Vice President is the second-in-command of the Republic and shall:</p>
-                    <ul class="list-disc pl-6 space-y-1.5">
-                        <li>Lead the international diplomacy and foreign affairs of the nation, serving as Chief Diplomat for Merovana.</li>
-                        <li>Oversee diplomatic negotiations, foreign relations, treaties, and international representation.</li>
-                        <li>Assume the full Office of the President immediately and permanently for the remainder of the 3-year term if the President leaves office due to death, resignation, permanent sickness, or removal.</li>
-                        <li>Assist the Chief Executive in state administration and cabinet coordination.</li>
-                    </ul>
-                </article>
-
-                <article id="const-art-10" class="searchable-item bg-white border border-stone-200 p-6 sm:p-8 space-y-3.5 text-sm sm:text-base text-slate-800 leading-relaxed">
-                    <h4 class="font-serif text-lg sm:text-xl font-bold text-state-navy uppercase border-b border-stone-200 pb-2">ARTICLE X: CORE EXECUTIVE POWERS</h4>
-                    <p><strong>Section 1: Expanded Executive Mandate.</strong></p>
-                    <ul class="list-disc pl-6 space-y-1.5">
-                        <li><strong>National Defense Leadership:</strong> The President holds absolute operational and strategic control over all military, territorial defense, and domestic law enforcement forces.</li>
-                        <li><strong>Diplomatic Direction:</strong> The Vice President leads foreign affairs and diplomacy, coordinating strategic international policy with the Chief Executive.</li>
-                        <li><strong>Chief of Workforce:</strong> The President holds executive oversight over government employment standards, workplace regulations, and administrative firings of executive staff. <strong>The Voice:</strong> The President is the public voice of Merovana. Any critical threat to the state shall be met with an official Presidential Speech.</li>
-                    </ul>
-                </article>
-
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <article id="const-art-11" class="searchable-item bg-white border border-stone-200 border-l-4 border-l-state-crimson p-6 sm:p-7 space-y-2.5 text-sm sm:text-base text-slate-800 leading-relaxed">
-                        <h4 class="font-serif text-lg font-bold text-state-navy uppercase">ARTICLE XI: THE BILL OF RIGHTS</h4>
-                        <p>The Bill of Rights of Merovana shall forever remain completely intact, unalterable, and immune to removal or restriction by any branch of government.</p>
-                    </article>
-
-                    <article id="const-art-12" class="searchable-item bg-white border border-stone-200 border-l-4 border-l-state-crimson p-6 sm:p-7 space-y-2.5 text-sm sm:text-base text-slate-800 leading-relaxed">
-                        <h4 class="font-serif text-lg font-bold text-state-navy uppercase">ARTICLE XII: MEROVANA’S SOVEREIGNTY</h4>
-                        <p>Merovana shall forever remain an independent micronation and shall never be absorbed into another country or external entity. Any request for territorial absorption must be automatically declined by the Executive. Any official violating this article shall face immediate removal from office.</p>
-                    </article>
-
-                    <article id="const-art-13" class="searchable-item bg-white border border-stone-200 border-l-4 border-l-state-gold p-6 sm:p-7 space-y-2.5 text-sm sm:text-base text-slate-800 leading-relaxed">
-                        <h4 class="font-serif text-lg font-bold text-state-navy uppercase">ARTICLE XIII: LAND OWNERSHIP AND DIPLOMACY</h4>
-                        <p>The territories of Project Island and Asman are recognized as non-governed territories outside the direct administrative jurisdiction of Merovana due to geographic distance. The Vice President, as Chief Diplomat, may direct Ambassadors to manage diplomatic funding, joint initiatives, and communications with local governments holding physical sovereignty over those regions.</p>
-                    </article>
-
-                    <article id="const-art-14" class="searchable-item bg-white border border-stone-200 border-l-4 border-l-state-gold p-6 sm:p-7 space-y-2.5 text-sm sm:text-base text-slate-800 leading-relaxed">
-                        <h4 class="font-serif text-lg font-bold text-state-navy uppercase">ARTICLE XIV: GOVERNMENT IDEOLOGY</h4>
-                        <p>The foundational governing ideology of the Republic of Merovana cannot be altered by the Executive unless the change achieves a formal confirmation of legality and approval by the Judicial Branch.</p>
-                    </article>
-                </div>
-
-                <article id="const-art-15" class="searchable-item bg-white border border-stone-200 p-6 sm:p-8 space-y-3 text-sm sm:text-base text-slate-800 leading-relaxed">
-                    <h4 class="font-serif text-lg sm:text-xl font-bold text-state-navy uppercase border-b border-stone-200 pb-2">ARTICLE XV: POLITICAL PARTIES</h4>
-                    <p><strong>Section 1: Formation and Recognition.</strong> New political parties may form and register under statutory guidelines established by the government.</p>
-                    <p><strong>Section 2: Restrictions.</strong> Any party whose leadership explicitly promotes racism, sexism, or unauthorized civic violence shall be immediately barred or removed from official recognition.</p>
-                </article>
-
-                <article id="const-art-16" class="searchable-item bg-white border border-stone-200 p-6 sm:p-8 space-y-3 text-sm sm:text-base text-slate-800 leading-relaxed">
-                    <h4 class="font-serif text-lg sm:text-xl font-bold text-state-navy uppercase border-b border-stone-200 pb-2">ARTICLE XVI: DECLARATION OF EMERGENCY &amp; WAR</h4>
-                    <p><strong>Section 1: Emergency &amp; Defensive Mandate.</strong> If the Republic of Merovana is targeted by an active hostile strike, a critical threat to domestic borders, a formal external declaration of war, or a severe civil emergency, instant unilateral military and defensive deployment powers are granted immediately to the President as Head of National Defense via Constitutional Proclamation.</p>
-                </article>
-
-                <article id="const-art-17" class="searchable-item bg-white border border-stone-200 p-6 sm:p-8 space-y-3.5 text-sm sm:text-base text-slate-800 leading-relaxed">
-                    <h4 class="font-serif text-lg sm:text-xl font-bold text-state-navy uppercase border-b border-stone-200 pb-2">ARTICLE XVII: THE COUNCIL OF STATE</h4>
-                    <p><strong>Section 1: Composition and Residency.</strong> The Council of State shall consist of exactly six (6) members, each representing one of Merovana's designated territories or states. Every member must maintain official permanent residency within the specific territory or state they represent.</p>
-                    <p><strong>Section 2: Appointment and Judicial Confirmation.</strong> Council of State members shall be appointed directly by their respective regional Governors. Upon appointment, candidates must receive a unanimous 5/5 Judicial Branch vote confirmation from the Supreme Court before taking office.</p>
-                    <p><strong>Section 3: Powers, Legislation, and Executive Collaboration.</strong> The Council of State may originate and draft national laws, though all such measures must first pass through the House of Citizens in accordance with legislative procedure. Additionally, the Council possesses the constitutional authority to propose national policy directly to the President, declare National Emergencies, and declare War, provided that each action receives the explicit approval of the President to take effect.</p>
-                    <p><strong>Section 4: Impeachment Authority.</strong> The Council of State holds the constitutional power to initiate and execute impeachment proceedings against executive or judicial officials for abuse of power, electoral corruption, or structural overreach.</p>
-                </article>
-
-                <article id="const-art-18" class="searchable-item bg-white border border-stone-200 p-6 sm:p-8 space-y-3.5 text-sm sm:text-base text-slate-800 leading-relaxed">
-                    <h4 class="font-serif text-lg sm:text-xl font-bold text-state-navy uppercase border-b border-stone-200 pb-2">ARTICLE XVIII: THE HOUSE OF CITIZENS</h4>
-                    <p><strong>Section 1: Dynamic Population Scaling and Timing.</strong> The House of Citizens shall consist of a total number of open seats equal to the exact count of the active population of Merovana. If the active population decreases, those seats disappear with the population. The total seat count officially updates at the start of each calendar year.</p>
-                    <p><strong>Section 2: Legislative Origination, Taxing Authority, and Workflow.</strong></p>
-                    <ul class="list-disc pl-6 space-y-1.5">
-                        <li><strong>Dual Origination &amp; Mandatory Flow:</strong> Legislation and statutory bills may be initiated by members of both the Council of State and the House of Citizens; however, every legislative measure must go through the House of Citizens first for primary debate, review, and a chamber-wide vote before being transmitted to the Council of State for secondary review.</li>
-                        <li><strong>Taxation:</strong> In addition to drafting and passing domestic civic policies, the House of Citizens shall hold the legislative power to levy national taxes, subject to constitutional checks.</li>
-                    </ul>
-                    <p><strong>Section 3: Sovereign Integrity &amp; Anti-Foreign Influence.</strong> Candidacy and voting rights within the House of Citizens shall be strictly restricted to verified citizens of Merovana. Any individual holding dual nationality with a non-recognized entity or a hostile foreign power shall be permanently barred. Acceptance of foreign financial backing or acting on behalf of external foreign interests shall result in immediate expulsion, permanent public disqualification, and prosecution for treason.</p>
-                    <p><strong>Section 4: Impeachment Authority.</strong> The House of Citizens holds the constitutional power to draft, vote upon, and pass articles of impeachment against any official of the Republic, acting as the primary legislative body to bring charges of malfeasance or electoral fraud.</p>
-                </article>
-
-                <article id="const-ratification" class="searchable-item bg-state-navy text-white border-2 border-state-goldLight p-7 sm:p-10 text-center space-y-4">
-                    <span class="text-[11px] font-bold uppercase tracking-[0.26em] text-amber-300">Sovereign Authentication</span>
-                    <h4 class="font-serif text-xl sm:text-2xl font-bold uppercase tracking-wider">RATIFICATION AND EXECUTIVE ATTESTATION</h4>
-                    <p class="max-w-2xl mx-auto text-sm sm:text-base text-stone-200 leading-relaxed">
-                        In witness whereof, the sovereign authority of the Republic of Merovana has hereunto set their hand and caused the official seal to be integrated into this document.
-                    </p>
-                    <div class="pt-4 border-t border-stone-700 max-w-md mx-auto">
-                        <p class="font-serif italic text-2xl text-amber-300 font-bold">Aetreyu Washington</p>
-                        <p class="text-xs font-bold uppercase tracking-widest text-white mt-1">President of the Merovanian Republic</p>
-                        <p class="text-xs text-stone-300 mt-2">Originally Ratified: March 25th, 2026</p>
-                        <p class="text-xs font-semibold text-amber-200">Amended &amp; Re-Ratified: November 24th, 2026</p>
-                    </div>
-                </article>
-            </div>
-        </div>
-    </section>
-
-    <!-- OFFICIAL PRESIDENTIAL STATEMENTS ARCHIVE -->
-    <section id="statements" class="py-16 sm:py-20 bg-white border-b border-stone-200">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="relative bg-state-navy text-white border-b-4 border-state-crimson mb-12 overflow-hidden shadow-sm">
-                <div class="relative px-8 py-12 sm:py-14 text-center flex flex-col items-center">
-                    <span class="text-[11px] font-bold uppercase tracking-[0.28em] text-amber-300 mb-2">
-                        Executive Office of the President &bull; Official Record
-                    </span>
-                    <h2 class="font-serif text-3xl sm:text-5xl font-bold tracking-tight text-white">
-                        Statements
-                    </h2>
-                    <p class="mt-3 max-w-2xl text-sm sm:text-base text-stone-300">
-                        Verified executive declarations, national security notices, legislative addresses, and official communications signed by President Aetreyu Washington.
-                    </p>
-                </div>
-            </div>
-
-            <div class="flex flex-wrap items-center justify-between gap-4 pb-6 mb-10 border-b border-stone-200">
-                <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Filter Presidential Statements">
-                    <button type="button" data-stmt-filter="all" class="stmt-filter-btn px-4 py-2 text-xs font-bold uppercase tracking-wider bg-state-crimson text-white transition">
-                        All Statements (15)
-                    </button>
-                    <button type="button" data-stmt-filter="security" class="stmt-filter-btn px-4 py-2 text-xs font-bold uppercase tracking-wider bg-state-stone text-state-navy border border-stone-300 hover:border-state-crimson transition">
-                        National Security &amp; Defense
-                    </button>
-                    <button type="button" data-stmt-filter="foreign" class="stmt-filter-btn px-4 py-2 text-xs font-bold uppercase tracking-wider bg-state-stone text-state-navy border border-stone-300 hover:border-state-crimson transition">
-                        Foreign Policy &amp; Diplomacy
-                    </button>
-                    <button type="button" data-stmt-filter="domestic" class="stmt-filter-btn px-4 py-2 text-xs font-bold uppercase tracking-wider bg-state-stone text-state-navy border border-stone-300 hover:border-state-crimson transition">
-                        Domestic &amp; Governance
-                    </button>
-                </div>
-                <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">
-                    Chronological Archive &bull; 2026
-                </span>
-            </div>
-
-            <div class="space-y-10" id="statements-list">
-                <article id="stmt-clatland-marcus-dec13" data-stmt-category="foreign" class="statement-card searchable-item bg-state-stone/60 border border-stone-200 p-6 sm:p-10 shadow-2xs">
-                    <div class="flex flex-wrap items-center gap-2 mb-2">
-                        <span class="px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-widest bg-state-crimson text-white">Executive Statement</span>
-                        <span class="text-xs font-bold uppercase tracking-wider text-slate-600">December 13th, 2026</span>
-                    </div>
-                    <h3 class="font-serif text-xl sm:text-2xl font-bold text-state-navy uppercase tracking-wide leading-snug mb-4">
-                        RESPONSE TO THE LEADER OF CLATLAND (MARCUS) &amp; SOVEREIGNTY RECORD
-                    </h3>
-                    <div class="space-y-3.5 text-sm sm:text-base text-slate-800 leading-relaxed">
-                        <p>Hello people—President of Merovana here. It has been brought to my attention that the Leader of Clatland, Marcus, has made another statement regarding our micronation.</p>
-                        <p>First, I’d like to address the claim that we tear communities apart by turning them into “colonies” without rights. We are not imperialist like Clatland; in fact, we have never been truly imperialist. We have always given our territories the right to secede, establish their own government, and form their own militia, reaching a level of freedom the Clatlandian government cannot match. Unlike them, we have actually stood up for our micronation’s mainland and the safety around it in front of the City Council—something Clatland hasn't done in a room of real government officials.</p>
-                        <p>Second, Clatland claims to support free sovereignty across North American micronations, yet its actions say otherwise. If Marcus wants democracy in this community as much as he claims, he should free his territories and admit that Pleasant Hill, Missouri, isn’t his—especially with our General of Armies stationed near the community.</p>
-                        <p>A message to Marcus, Leader of Clatland: If you want to claim I’m not doing well, look at the facts. Two of your allies turned against you to join our side, and you keep putting out statements to defend yourself from last month’s allegations—which doesn’t change the fact that you spread CSAM material and are being investigated by authorities. When you’re held accountable for your crimes, that’s when we’ll truly have the last laugh. Until then, we continue the fight.</p>
-                        <p>And if you want to attack us after our diplomacy, look at how Clatland actually handles it: rushed treaties, violence, and harassment. When we tried to help a micronation that didn’t want to be under Clatland’s rule, you resorted to bullying and inciting violence to pull it back in.</p>
-                        <p>The leader of Clatland is also neurologically challenged, which may explain his behavior and his responses to these situations. For these reasons, Marcus should resign and never seek micronational office again. He leads with serious flaws, and we’re working to dismantle that impact before it spreads any further.</p>
-                    </div>
-                    <p class="mt-5 font-serif italic text-base sm:text-lg text-state-navy font-semibold">President Aetreyu Washington</p>
-                </article>
-
-                <article id="stmt-school-officials" data-stmt-category="domestic" class="statement-card searchable-item bg-state-stone/60 border border-stone-200 p-6 sm:p-10 shadow-2xs">
-                    <div class="flex flex-wrap items-center gap-2 mb-2">
-                        <span class="px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-widest bg-state-navyMid text-white">Executive Statement</span>
-                        <span class="text-xs font-bold uppercase tracking-wider text-slate-600">November 16th, 2026</span>
-                    </div>
-                    <h3 class="font-serif text-xl sm:text-2xl font-bold text-state-navy uppercase tracking-wide leading-snug mb-4">
-                        REGARDING THE SITUATION BETWEEN THE PRESIDENT OF MEROVANA, AND HIS SCHOOL'S OFFICIALS TODAY
-                    </h3>
-                    <div class="space-y-3.5 text-sm sm:text-base text-slate-800 leading-relaxed">
-                        <p>To the people, allies, and friends,</p>
-                        <p>Earlier today, I was unexpectedly pulled out of class to the principal's office by an administrator because someone decided to waste the school's time with a malicious, bad-faith report about past remarks from a year ago.</p>
-                        <p>Let's be clear: those past remarks were already dealt with, handled, and I held myself accountable for them a long time ago. They do not reflect who I am today, nor who we are as a micronation.</p>
-                        <p>This was never about real accountability; it was a pathetic attempt to attack my reputation and deflect from much worse behavior happening behind the scenes. It was an effort to take me down because I refuse to stay quiet. It didn't work.</p>
-                        <p>School officials and the School Resource Officer already talked to me, and I am completely in the clear because I didn't do anything wrong. Having my education disrupted and being forced to deal with this random scare is deeply disappointing.</p>
-                        <p>I appreciate everyone in our community who keeps their focus on our actual work and values. To the person behind this stunt: I won't be dragged into a petty online argument, and proper channels are already handling things. But let this be a boundary—if you continue trying to target me or my staff with bad-faith actions, I will keep going straight to the appropriate adults and authorities.</p>
-                        <p>I'll also keep on continuing to protect our children, allies, friends, myself, and the disadvantaged. My focus is right back where it belongs: on my education, my responsibilities, and moving forward.</p>
-                    </div>
-                    <p class="mt-5 font-serif italic text-base sm:text-lg text-state-navy font-semibold">President Aetreyu Washington</p>
-                </article>
-
-                <!-- Instant Statement: November 11, 2026 -->
-                <article id="stmt-veterans-day-nov11" data-stmt-category="domestic" class="statement-card searchable-item bg-state-stone/60 border border-stone-200 p-6 sm:p-10 shadow-2xs">
-                    <div class="flex flex-wrap items-center gap-2 mb-2">
-                        <span class="px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-widest bg-state-navyMid text-white">For Immediate Release &bull; Instant Statement</span>
-                        <span class="text-xs font-bold uppercase tracking-wider text-slate-600">November 11, 2026</span>
-                    </div>
-                    <h3 class="font-serif text-xl sm:text-2xl font-bold text-state-navy uppercase tracking-wide leading-snug mb-4">
-                        INSTANT STATEMENT FROM THE OFFICE OF THE PRESIDENT
-                    </h3>
-                    <div class="space-y-3.5 text-sm sm:text-base text-slate-800 leading-relaxed">
-                        <p>To the Merovanian and American People, today is another day. But not just another day, as today is Veterans Day. From the Revolutionary War, War of 1812, WW1, WW2, War of Terror, all away up to now, The War of Iran. We ought to give every single soldier our deepest gratitude for not only serving its nation with unwavering commitment, but also its people. Today, I'll be drafting legislation establishing U.S Veterans Day as a Federal Holiday for Merovana. That's all I have for you all, have a good day off today people.</p>
-                    </div>
-                    <p class="mt-5 font-serif italic text-base sm:text-lg text-state-navy font-semibold">President Alexis R. Dejesus</p>
-                    <p class="mt-1 text-xs italic text-slate-500">(Retrieved and translated from the Merovanian Community Discord Server)</p>
-                </article>
-
-                <!-- Instant Statement: November 8, 2026 -->
-                <article id="stmt-meriden-ice-nov08" data-stmt-category="security" class="statement-card searchable-item bg-state-stone/60 border border-stone-200 p-6 sm:p-10 shadow-2xs">
-                    <div class="flex flex-wrap items-center gap-2 mb-2">
-                        <span class="px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-widest bg-state-crimson text-white">For Immediate Release &bull; Instant Statement</span>
-                        <span class="text-xs font-bold uppercase tracking-wider text-slate-600">November 8, 2026</span>
-                    </div>
-                    <h3 class="font-serif text-xl sm:text-2xl font-bold text-state-navy uppercase tracking-wide leading-snug mb-4">
-                        INSTANT STATEMENT FROM THE OFFICE OF THE PRESIDENT
-                    </h3>
-                    <div class="space-y-3.5 text-sm sm:text-base text-slate-800 leading-relaxed">
-                        <p><strong>MERIDEN, CT —</strong> The Executive Office is actively monitoring reports regarding an incident involving U.S. Immigration and Customs Enforcement (ICE) suspected to have occurred within the area of where Merovana resides in, four days ago. The administration is conducting a thorough review of the facts surrounding this matter. A comprehensive official statement will be delivered tomorrow outlining the findings and the administration's official response.</p>
-                    </div>
-                    <p class="mt-5 font-serif italic text-base sm:text-lg text-state-navy font-semibold">President Alexis R. Dejesus</p>
-                    <p class="mt-1 text-xs italic text-slate-500">(Retrieved and translated from the Merovanian Community Discord Server)</p>
-                </article>
-
-                <article id="stmt-north-american-resolve" data-stmt-category="security" class="statement-card searchable-item bg-state-stone/60 border border-stone-200 p-6 sm:p-10 shadow-2xs">
-                    <div class="flex flex-wrap items-center gap-2 mb-2">
-                        <span class="px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-widest bg-state-crimson text-white">War &amp; Sovereignty Proclamation</span>
-                        <span class="text-xs font-bold uppercase tracking-wider text-slate-600">November 6th, 2026</span>
-                    </div>
-                    <h3 class="font-serif text-xl sm:text-2xl font-bold text-state-navy uppercase tracking-wide leading-snug mb-4">
-                        REGARDING THE LAUNCH OF OPERATION NORTH AMERICAN RESOLVE, DECLARATION OF WAR AGAINST THE EMPIRE OF CLATLAND, AND TEMPORARY SHUTDOWN OF SERVICES.
-                    </h3>
-                    <div class="space-y-3.5 text-sm sm:text-base text-slate-800 leading-relaxed">
-                        <p>The Republic of Merovana issues this formal declaration to address the escalating misconduct of the Empire of Clatland and its leadership. For far too long, the micronational community has observed their actions with growing dismay, despite repeated early warnings regarding the risks of their influence. Regrettably, past cautions were dismissed, allowing greater harm and instability to take root within the region.</p>
-                        <p>Following the events of October 31st and the gathering of substantial evidence, the leadership of Merovana can no longer remain silent. The conduct of King Marcus "Lordy II" and his immediate circle represents an unacceptable breach of basic ethical standards and community safety. Direct reports and evidence brought to our attention reveal a pattern of severe misconduct among their leadership that no responsible state can ignore or tolerate.</p>
-                        <p>The Republic of Merovana remains strictly committed to the rule of law, integrity, and the absolute protection of our people and allies. Merovana completely repudiates the current administration of Clatland, rejects any diplomatic validity claimed by their leadership, and strictly prohibits any tolerance for illicit or harmful behavior within our region. The security of every Merovanian citizen and allied partner is non-negotiable, and any hostile action, threat, or infringement by individuals associated with Clatland will be met with immediate, decisive, and uncompromising defensive and/or legal action without exception.</p>
-                    </div>
-                    <p class="mt-5 font-serif italic text-base sm:text-lg text-state-navy font-semibold">President Aetreyu Washington</p>
-                </article>
-
-                <article id="stmt-bend-oregon" data-stmt-category="security" class="statement-card searchable-item bg-state-stone/60 border border-stone-200 p-6 sm:p-10 shadow-2xs">
-                    <div class="flex flex-wrap items-center gap-2 mb-2">
-                        <span class="px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-widest bg-state-navyMid text-white">Public Safety Directive</span>
-                        <span class="text-xs font-bold uppercase tracking-wider text-slate-600">October 18th, 2026</span>
-                    </div>
-                    <h3 class="font-serif text-xl sm:text-2xl font-bold text-state-navy uppercase tracking-wide leading-snug mb-4">
-                        REGARDING THE TRAGEDY IN BEND, OREGON AND MEROVANIAN PUBLIC SAFETY MEASURES
-                    </h3>
-                    <div class="space-y-3.5 text-sm sm:text-base text-slate-800 leading-relaxed">
-                        <p>The Executive Office of the Republic of Merovana extends its deepest condolences and solidarity to the victims, families, and community affected by the horrific mass shooting at Silver Rail Elementary School in Bend, Oregon, on October 15, 2026. Four innocent lives were tragically cut short when a gunman shot his way into the building—taking the lives of three young children, ages five, eight, and eleven, alongside 25-year-old teacher Megan Lambert, who valiantly fought to protect her students inside her classroom. We hold five-year-old Rhoam Summer, teacher Megan Lambert, and their fallen companions in our highest honor, while praying for the full recovery of those hospitalized, including seven-year-old student survivor and 54-year-old teacher Becky Drury. We also recognize the brave actions of armed resident Kaylub Giamanco, whose swift intervention directly halted further loss of life.</p>
-                        <p>Tragedies of this scale reinforce the paramount duty of any sovereign government to ensure robust physical security, immediate rapid-response readiness, and proactive threat management across all civic and public spaces. In response to this event and to uphold our sacred obligation toward public safety, the Executive Branch and the Department of Justice officially announce the immediate establishment of a specialized law enforcement division: the Merovanian Police Special Tactical &amp; Response Unit (STRU).</p>
-                        <p>The newly formed Special Tactics &amp; Response Unit will operate under clear, highly focused operational directives designed to safeguard Merovanian territory, infrastructure, and citizens. STRU will be tasked with conducting rigorous threat assessments and securing perimeter standards for state-managed public venues, athletic centers, and administrative facilities under Merovanian jurisdiction. Furthermore, the unit will maintain specialized standard operating procedures tailored for rapid intervention, immediate threat neutralization, and critical facility defense during active-hazard scenarios.</p>
-                        <p>In alignment with Merovanian Municipal Law and the Residents of America and Australia Act (R.O.A.A.A.), STRU will maintain strict inter-agency coordination protocols with local host-nation authorities during multi-agency emergency operations, missing persons investigations, and immediate life-safety calls. By maintaining complete compliance with R.O.A.A.A., STRU's operational reach will remain strictly focused on registered Merovanian citizens, state assets, and designated sovereign properties, guaranteeing zero legal overreach while ensuring peak tactical preparedness. Through these decisive structural measures, the Republic of Merovana converts solemn reflection into concrete, lasting security for our sovereign nation.</p>
-                    </div>
-                    <p class="mt-5 font-serif italic text-base sm:text-lg text-state-navy font-semibold">President Aetreyu Washington</p>
-                </article>
-
-                <!-- Instant Statement: October 16, 2026 -->
-                <article id="stmt-silver-rail-oct16" data-stmt-category="security" class="statement-card searchable-item bg-state-stone/60 border border-stone-200 p-6 sm:p-10 shadow-2xs">
-                    <div class="flex flex-wrap items-center gap-2 mb-2">
-                        <span class="px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-widest bg-state-crimson text-white">For Immediate Release &bull; Instant Statement</span>
-                        <span class="text-xs font-bold uppercase tracking-wider text-slate-600">October 16, 2026</span>
-                    </div>
-                    <h3 class="font-serif text-xl sm:text-2xl font-bold text-state-navy uppercase tracking-wide leading-snug mb-4">
-                        INSTANT STATEMENT FROM THE OFFICE OF THE PRESIDENT
-                    </h3>
-                    <div class="space-y-3.5 text-sm sm:text-base text-slate-800 leading-relaxed">
-                        <p>Hello everyone. Despite today being my birthday, <strong>I want to take a moment to honor the families whom lost their loved ones during yesterday's school shooting in Silver Rail Elementary School, Bend, Oregon.</strong> Too often, our nation (America) gets made fun of for the stereotype of school shootings. I find it disgusting, and I condemn each and every single part of it. Later on, ill make a longer statement about this, provide more information regarding the situation, and how we will move forward regarding this tragedy.</p>
-                    </div>
-                    <p class="mt-5 font-serif italic text-base sm:text-lg text-state-navy font-semibold">President Alexis R. Dejesus</p>
-                    <p class="mt-1 text-xs italic text-slate-500">(Retrieved and translated from the Merovanian Community Discord Server)</p>
-                </article>
-
-                <!-- Instant Statement: October 7, 2026 -->
-                <article id="stmt-mayor-ymca-oct07" data-stmt-category="domestic" class="statement-card searchable-item bg-state-stone/60 border border-stone-200 p-6 sm:p-10 shadow-2xs">
-                    <div class="flex flex-wrap items-center gap-2 mb-2">
-                        <span class="px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-widest bg-state-navyMid text-white">For Immediate Release &bull; Instant Statement</span>
-                        <span class="text-xs font-bold uppercase tracking-wider text-slate-600">October 7, 2026</span>
-                    </div>
-                    <h3 class="font-serif text-xl sm:text-2xl font-bold text-state-navy uppercase tracking-wide leading-snug mb-4">
-                        INSTANT STATEMENT FROM THE OFFICE OF THE PRESIDENT
-                    </h3>
-                    <div class="space-y-3.5 text-sm sm:text-base text-slate-800 leading-relaxed">
-                        <p>I've been given the opportunity to work with my city's mayor. In 2027, I'll also have the opportunity to do YMCA Mock Government. Obviously, on days when I'm super busy, Vice President Jay will take charge. I will be giving the Vice President a list of people whom I think, personally, will serve as a great Acting VP whenever Jay takes the presidency temporarily. This does not mean I will discontinue Merovana, as we've come too far to stop now.</p>
-                    </div>
-                    <p class="mt-5 font-serif italic text-base sm:text-lg text-state-navy font-semibold">President Alexis R. Dejesus</p>
-                    <p class="mt-1 text-xs italic text-slate-500">(Retrieved and translated from the Merovanian Community Discord Server)</p>
-                </article>
-
-                <article id="stmt-tribal-reservations" data-stmt-category="domestic" class="statement-card searchable-item bg-state-stone/60 border border-stone-200 p-6 sm:p-10 shadow-2xs">
-                    <div class="flex flex-wrap items-center gap-2 mb-2">
-                        <span class="px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-widest bg-state-gold text-white">Territorial &amp; Civic Notice</span>
-                        <span class="text-xs font-bold uppercase tracking-wider text-slate-600">September 30th, 2026</span>
-                    </div>
-                    <h3 class="font-serif text-xl sm:text-2xl font-bold text-state-navy uppercase tracking-wide leading-snug mb-4">
-                        REGARDING THE REMOVAL OF THE TAINO, COMANCHE, AND AZTEC TRIBAL RESERVATIONS.
-                    </h3>
-                    <div class="space-y-3.5 text-sm sm:text-base text-slate-800 leading-relaxed">
-                        <p>Hello everyone. As you may or may not have heard, I announced yesterday that our three tribal reservations—all located in the State of Derby—will soon be removed. It is an unfortunate decision of mine, but what forced this decision is their geographic location and influence. When I originally set this up, I did it with the intent of giving Native Americans equal representation in Merovana.</p>
-                        <p>The problem is that when placing the reservations, I designated them to two tribes who do not even have an influence here in Connecticut: the Aztec and Comanche tribes. Not only that, but the tribal reservations do not even have actual jurisdiction. This wasn't because of the micronation itself, but because the area where the reservations were placed is a residential zone populated by everyday living residents.</p>
-                        <p>It simply did not make any sense at all, and I offer my deepest apologies to our tribal population. In the future, I do hope to continue reservation placement whenever we acquire the appropriate land—just not in someone's neighborhood.</p>
-                    </div>
-                    <p class="mt-5 font-serif italic text-base sm:text-lg text-state-navy font-semibold">President Aetreyu Washington</p>
-                </article>
-
-                <article id="stmt-911-remembrance" data-stmt-category="security" class="statement-card searchable-item bg-state-stone/60 border border-stone-200 p-6 sm:p-10 shadow-2xs">
-                    <div class="flex flex-wrap items-center gap-2 mb-2">
-                        <span class="px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-widest bg-state-navyMid text-white">Solemn Commemoration &amp; Security</span>
-                        <span class="text-xs font-bold uppercase tracking-wider text-slate-600">September 11th, 2026</span>
-                    </div>
-                    <h3 class="font-serif text-xl sm:text-2xl font-bold text-state-navy uppercase tracking-wide leading-snug mb-4">
-                        REGARDING 25 YEARS SINCE THE 9/11 TERROR ATTACK ON AMERICAN GROUNDS.
-                    </h3>
-                    <div class="space-y-3.5 text-sm sm:text-base text-slate-800 leading-relaxed">
-                        <p>Hello everyone. Twenty-five years ago, on September 11th, 2001, a profound tragedy unfolded at the World Trade Center in New York City. It was a coordinated series of terrorist attacks led by the extremist group al-Qaeda, striking the Pentagon and both towers, claiming 2,977 innocent lives. Yet, we must always remember: these were not merely 2,977 statistics—they were 2,977 families who lost a part of themselves. Across nearly a quarter-century, the weight of that day has left an enduring mark of sadness and unwavering resolve.</p>
-                        <p>We extend our deepest gratitude to the firefighters, police officers, and everyday heroes who rushed into danger to save lives. I also extend our appreciation to the United Nations, our allies, and nations worldwide who stood by the United States during those dark hours.</p>
-                        <p>We carry the grief of those families, and we remain relentlessly committed to preventing such horrors from ever happening again. National Security has been a cornerstone of Merovana since our very inception. Therefore, tomorrow, I will introduce legislation establishing a new Global Anti-Terrorism Alliance dedicated to securing Terrorist Immunity for all nations. Friend or adversary, no country and no micronation should ever have to suffer the scourge of terrorism on its soil. Furthermore, I will sign a Constitutional Proclamation enacting strict new standards to fortify our own National Security for the future.</p>
-                    </div>
-                    <p class="mt-5 font-serif italic text-base sm:text-lg text-state-navy font-semibold">President Aetreyu Washington</p>
-                </article>
-
-                <article id="stmt-israel-russia-uk" data-stmt-category="foreign" class="statement-card searchable-item bg-state-stone/60 border border-stone-200 p-6 sm:p-10 shadow-2xs">
-                    <div class="flex flex-wrap items-center gap-2 mb-2">
-                        <span class="px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-widest bg-state-gold text-white">Foreign Policy Declaration</span>
-                        <span class="text-xs font-bold uppercase tracking-wider text-slate-600">September 5th, 2026</span>
-                    </div>
-                    <h3 class="font-serif text-xl sm:text-2xl font-bold text-state-navy uppercase tracking-wide leading-snug mb-4">
-                        REGARDING RISING TENSIONS BETWEEN ISRAEL AND RUSSIA AGAINST THE UNITED KINGDOM.
-                    </h3>
-                    <div class="space-y-3.5 text-sm sm:text-base text-slate-800 leading-relaxed">
-                        <p>Good morning, allies, friends, associates, and the people of Merovana. Yesterday I made a statement on the tensions between Argentina and the U.K., but Russia and Israel also moving against the U.K. keeps popping up in my feed. I denounce the Prime Minister of Israel, Benjamin Netanyahu's, support for Argentina to reclaim the Falkland Islands, while the U.K. has every right to protect Ukraine against the hungry superpower Russia. The support from Israel for Argentina on the Falklands comes after the U.K. imposed sanctions against Israel, with Israeli Foreign Minister Gideon Sa'ar warning that "if Britain acts against Israel, Israel will act against Britain." What upsets me most dearly is Israel's involvement. Israel has displaced up to 2 million Palestinians through years of back-to-back war crimes. Israel, out of any country, should be the last to use its power to push an agenda across the entirety of the world.</p>
-                        <p>In response to Israeli aggression, I hereby place the Israeli government on our Watch List of Terror and Human Rights. Britannia is taking the necessary measures to protect its national security against a state that serves as the world's number one state sponsor of terrorism. To this day, it will never sit right with me how a nation that relies on the U.S. could act so hostile toward others. It is pure ego.</p>
-                        <p>This dangerous overreach of ego and disregard for sovereignty extends far beyond the Atlantic, directly connecting to the ongoing struggle in Eastern Europe. On the Russia-Ukraine conflict, Merovana has stood with Ukraine in its long, bloody fight for liberty since 2023. I was in 5th grade when the war between Russia and Ukraine broke out; I am now in 10th grade, yet the war still continues.</p>
-                        <p>NATO has every right to back Ukraine. The reason why Russia even invaded Ukraine was because the Kremlin knew Ukraine would join NATO. Another reason is because the Russians wanted to "denazify" Ukraine, even though Ukraine was never run by Nazis. We also denounce Russia for this. Every day, the world gets closer to World War III. However, we will stand with Britannia throughout its diplomatic crisis, as they did no wrong, yet they are getting attacked for doing what is right. Long live the Commonwealth.</p>
-                    </div>
-                    <p class="mt-5 font-serif italic text-base sm:text-lg text-state-navy font-semibold">President Aetreyu Washington</p>
-                </article>
-
-                <article id="stmt-argentina-uk" data-stmt-category="foreign" class="statement-card searchable-item bg-state-stone/60 border border-stone-200 p-6 sm:p-10 shadow-2xs">
-                    <div class="flex flex-wrap items-center gap-2 mb-2">
-                        <span class="px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-widest bg-state-gold text-white">Foreign Affairs Advisory</span>
-                        <span class="text-xs font-bold uppercase tracking-wider text-slate-600">September 4th, 2026</span>
-                    </div>
-                    <h3 class="font-serif text-xl sm:text-2xl font-bold text-state-navy uppercase tracking-wide leading-snug mb-4">
-                        REGARDING RISING TENSIONS BETWEEN ARGENTINA AND THE UNITED KINGDOM.
-                    </h3>
-                    <div class="space-y-3.5 text-sm sm:text-base text-slate-800 leading-relaxed">
-                        <p>Good morning, allies, friends, associates, and the people of Merovana. It has come to my attention that, forty-four years after the Falklands War, tensions are again running high between Argentina and the UK. Argentinian President Javier Milei says he will speed up sanctions against companies tied to oil exploration around the islands, while London reaffirmed its commitment to the Falklands. U.S. President Donald Trump says Washington could also review its position on the islands, according to TRT World.</p>
-                        <p>I must tell you myself how deeply concerned I am by such an issue. For 193 years, the Falklands have belonged to the United Kingdom, and we will forever stand by that fact. The land was founded and conquered by the English during the 1690s. The sudden decision for Buenos Aires to say they'll reclaim the Falkland Islands is selfish and greedy, for the land was never theirs. We will stand with the British on this one.</p>
-                        <p>If the U.S. ever decides to help Argentina wage a war against the U.K., a longtime and NATO ally, we will denounce Washington and impose restrictions. A war like this can spark World War III, cost millions of lives, and collapse civilizations overnight. It is devastating and something that we, the people, do not want to be a part of. I've notified allies within the U.K. and my cabinet on the issue. A statement from our Secretary of National Security, Chief of Diplomacy (the Vice President), and General of Armies shall come pretty soon. We are closely monitoring the conflict and actively notifying citizens of Merovana of it live.</p>
-                    </div>
-                    <p class="mt-5 font-serif italic text-base sm:text-lg text-state-navy font-semibold">President Aetreyu Washington</p>
-                </article>
-
-                <article id="stmt-cabinet-threats" data-stmt-category="security" class="statement-card searchable-item bg-state-stone/60 border border-stone-200 p-6 sm:p-10 shadow-2xs">
-                    <div class="flex flex-wrap items-center gap-2 mb-2">
-                        <span class="px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-widest bg-state-crimson text-white">National Security &amp; Justice Notice</span>
-                        <span class="text-xs font-bold uppercase tracking-wider text-slate-600">August 27th, 2026</span>
-                    </div>
-                    <h3 class="font-serif text-xl sm:text-2xl font-bold text-state-navy uppercase tracking-wide leading-snug mb-4">
-                        REGARDING THE RECENT EVENTS OF DEATH THREATS TO THE MEROVANIAN CABINET.
-                    </h3>
-                    <div class="space-y-3.5 text-sm sm:text-base text-slate-800 leading-relaxed">
-                        <p>Good Morning Allies, Friends, Associates, and the people of Merovana. On August 21st, 2026, an Associate Justice of ours notified me of another death threat posed against the Merovanian Government, specifically myself, the President. This is not the first time this has happened to us. Over the last couple of days, we've been working with friends and Executive Departments to resolve this issue. Originally, the death threat had names attached to it such as "— (From) United States of Libertaria / Bea Savel, Kaiden Davidson." There was also a threat of war attached to the Libertaria label. Although both Kaiden and Bea are already charged with high treason in our nation, I didn't suspect the threat from any of them. It was clear to me from the beginning; something was not right.</p>
-                        <p>Working alongside Secretary of National Security Wolfenstein, General of Armies Johnathan, Vice President Jay, and President Bea, President Bea denied any statement having to do with the involvement of Libertaria. Kaiden also denied any involvement. Richard, someone who threatened death and revolution for our nation before, was the first suspected. It turns out that Richard indeed made the threat. They even tried spying into our nation.</p>
-                        <p>See, at the end, I was told he was trying to spy for Libertaria without governmental approval from their government. He was granted a fake Secretary of State position in exchange for admitting to making the threat. Eventually, he owned up to it. Not only did he attempt to start conflict and make a death threat, but he also tried espionage. We will not allow this to continue. Prior to the Bea Savel Act, we allowed the Merovanian Department of Justice and Office of the President to authorize coordinating with local American Law Enforcement and the Department of Homeland Security to dismantle future threats like the ones we face during these times. Whenever we'll need to, we'll use them.</p>
-                        <p>We will not ever tolerate threats against our lives. We'll throw anything and everything we have at them before they get to us and the lives of loved ones around us. Forever lives the eagle.</p>
-                    </div>
-                    <p class="mt-5 font-serif italic text-base sm:text-lg text-state-navy font-semibold">President Aetreyu Washington</p>
-                </article>
-
-                <article id="stmt-restoration-congress" data-stmt-category="domestic" class="statement-card searchable-item bg-state-stone/60 border border-stone-200 p-6 sm:p-10 shadow-2xs">
-                    <div class="flex flex-wrap items-center gap-2 mb-2">
-                        <span class="px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-widest bg-state-navyMid text-white">Constitutional &amp; Legislative Address</span>
-                        <span class="text-xs font-bold uppercase tracking-wider text-slate-600">August 15th, 2026</span>
-                    </div>
-                    <h3 class="font-serif text-xl sm:text-2xl font-bold text-state-navy uppercase tracking-wide leading-snug mb-4">
-                        REGARDING THE RESTORATION OF OUR CONGRESS AND LEGISLATION REGARDING ELECTION SYSTEM
-                    </h3>
-                    <div class="space-y-3.5 text-sm sm:text-base text-slate-800 leading-relaxed">
-                        <p>Good evening people of Merovana. For far too long, I've told our Judicial Branch that we do not need a Congress for multiple reasons. Our last Congress, were slowing down the Democratic Process of necessary laws being emplaced. I propose many bills of my own during those days, but every single time a bill would be put out, the Senators wouldn't vote at all. At the same time, the Legislature of Merovana was the same place where I found qualified workers to serve the people inside my administration. Congress allowed me to judge people to see if they were good enough to execute executive duties. I'm a big fan of having total privilege to lead, and manage our military, although, I do find power of leading a country, its military, and legislation is not only too much work, but overpowering. The people around me always knew about me I despised having too much power as it makes me look like a dictator, and leaves suspicion and possibility for tyranny.</p>
-                        <p>By bringing back our Congress, it'll allow us to do more like we were meant to do before. This time, we'll make sure all Congresswomen and Congressmen will be working hard and are committed. Congress will come back so great, no foreign influence (including foreign leaders working within Congress), treason, and rivalry will ever spark. My administration will do what's best to rebuild Congress, in such to prevent such problems. As you may or may not already know, I've always advocated for Bipartisanship. Under my leadership both Democrats, Independents, and Republicans were able to work together to solve great issues facing our civilization. With a Congress, we invite more ideas that make us who we are today. The Merovanian Office of Community Safety and Opportunity (MOSCO), I think was one of the greatest ideas that came out of the old Congress, as it created a Department dedicated to solving the homelessness crisis, and providing jobs, created by two amazing Democrats: Senator Marrion and Senator Kyler.</p>
-                        <p>As of now, we do not have a solid election system. In fact, in the Merovanian Presidential Elections of 2025, the votes were counted by the President, the party candidate nominees were accepted by the President, and the voting start to end dates were managed by the President. This is one that will cause great confusion to our future generation of leaders, and the current. I rest assured you as President, I did and will not EVER rig elections if they were all up to me again. As much as my party won and I ran the whole election, I counted each vote fairly. Now that I mentioned, I will soon be releasing the Public Voting Records with the consent of the Judicial Branch. Before we have a Congress, in the meantime, I'll be forming together the system of elections, then review it with the Judicial Branch. Thank you all for the support, and move strong!</p>
-                    </div>
-                    <p class="mt-4 text-xs font-bold uppercase tracking-wider text-state-crimson underline">Merovanian Presidential Elections 2025 Voting Records</p>
-                    <p class="mt-3 font-serif italic text-base sm:text-lg text-state-navy font-semibold">President Aetreyu Washington</p>
-                </article>
-
-                <!-- Presidential Article: Truth. Background. Analysis. (AI & ADHD) -->
-                <article id="stmt-article-ai-adhd" data-stmt-category="domestic" class="statement-card searchable-item bg-state-stone/60 border border-stone-200 border-l-4 border-l-state-gold p-6 sm:p-10 shadow-2xs">
-                    <div class="flex flex-wrap items-center gap-2 mb-2">
-                        <span class="px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-widest bg-state-gold text-white">Presidential Article</span>
-                        <span class="text-xs font-bold uppercase tracking-wider text-slate-600">Articles Written by the President of Merovana</span>
-                    </div>
-                    <h3 class="font-serif text-xl sm:text-2xl font-bold text-state-navy uppercase tracking-wide leading-snug mb-2">
-                        TRUTH. BACKGROUND. ANALYSIS.
-                    </h3>
-                    <p class="text-xs sm:text-sm italic text-slate-600 mb-5">
-                        The purpose of this section is to give the Merovanian people a broader perspective on my thought process, and to explain the reasoning behind decisions that may be perceived negatively.
-                    </p>
-                    <div class="space-y-3.5 text-sm sm:text-base text-slate-800 leading-relaxed">
-                        <p>For a while, many criticize my use of Artificial Intelligence for our great nation. It was a couple of months back when I made legislation limiting the President's Office (alongside Congress and other Offices') use of it. It established that only man or woman, not a robot nor artificial intelligence, can serve ANY governmental office. Also, this bill made it to where every signature that's used to sign a bill must be the President's signature or it is void. Logos are created by humans, history is told by humans, flags are designed by humans, and so on. I find it an exaggeration whenever another micronational leader points out that I "use AI to make everything for my country." If this was so today, I would not be in Office as of now. A majority of my AI use is just fixing up my horrendous spelling and grammar errors. It's not that I feel lazy, nor just tell an online bot to make a statement for me regarding an issue, it's that as President, I am expected to act professionally. I'd rather be accused of using AI 100 times over than leave my writing to the people now, and generations, to be embarrassed by it. I don't need to be looked up to for my spelling, I need to be looked up to for my efforts. I also do not need to be looked up to as a leader who cannot read properly. That is what matters to me the most. Whenever I do ask the AI to just fix up spelling, it completely changes up the words, so I just go for it. I really only ever wanted to fix my spelling, I didn't care about my vocabulary. This whole thing truly sounds like a confession, exposing myself, but in reality people deserve to know their leader and their intent. If I'm being honest, I find it disappointing every day. I really do look forward to educating myself more to being able to form together coherent paragraphs, without having to pause, stutter, or ask the AI to dumb it down for me. But it just so happens that I have Attention-deficit/hyperactivity disorder (ADHD), never been known to the public before, but now you all know. "How does ADHD correlate with using AI?" you might be wondering. A lot, at least for me. According to multiple studies, it's been found that ADHD can significantly affect a person's ability to read, primarily by impairing reading comprehension, sustained focus, and processing speed rather than their ability to recognize individual words. While ADHD is not a learning disability itself, its impact on executive functioning makes longer, like dense, complex texts much harder to navigate. So if you run any writing of mine, regardless if it's a bill, statement, or letter, it's most likely been proofread by AI. Even during micronational meetings and outside of micronations, even talking to myself, I start to lose focus. While I am a very open-minded person, the patterns have led me into believing that it can be my ADHD kicking in. Ironically, despite all the use of AI, the people who criticize us for such an assistive tool, rather than a general decision maker, are the same people leading a nation less advanced than Merovana. It's true.</p>
-                    </div>
-                    <p class="mt-5 font-serif italic text-base sm:text-lg text-state-navy font-semibold">President Alexis R. Dejesus</p>
-                </article>
-            </div>
-        </div>
-    </section>
-
-    <!-- CONSTITUTIONAL PROCLAMATIONS ARCHIVE -->
-    <section id="proclamations" class="py-16 sm:py-20 bg-white border-b border-stone-200">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="relative bg-state-navyMid text-white border-b-4 border-state-goldLight mb-12 overflow-hidden shadow-sm">
-                <div class="relative px-8 py-12 sm:py-14 text-center flex flex-col items-center">
-                    <span class="text-[11px] font-bold uppercase tracking-[0.28em] text-amber-300 mb-2">
-                        Liberty House &bull; Official Registry
-                    </span>
-                    <h2 class="font-serif text-3xl sm:text-5xl font-bold tracking-tight text-white">
-                        Constitutional Proclamations
-                    </h2>
-                    <p class="mt-3 max-w-2xl text-sm sm:text-base text-rose-100">
-                        During the Restoration Period of the Republic — Complete Legislative, Judicial, Defense, and Governance Proclamations (2026-001 through 2026-P012).
-                    </p>
-                </div>
-            </div>
-
-            <div class="space-y-8" id="proclamations-list">
-                <article id="proc-2026-p012" data-proc-category="defense" class="proc-card searchable-item bg-state-stone border-2 border-state-crimson p-6 sm:p-9 shadow-xs">
-                    <div class="flex flex-wrap items-center gap-2 mb-2">
-                        <span class="px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-widest bg-state-crimson text-white">Presidential Constitutional Proclamation No. 2026-P012</span>
-                        <span class="text-xs font-bold uppercase tracking-wider text-slate-600">4th Day of November, 2026 &bull; District of Bazandia</span>
-                    </div>
-                    <h3 class="font-serif text-lg sm:text-xl font-bold text-state-navy uppercase tracking-wide mb-3">
-                        A CONSTITUTIONAL PROCLAMATION EXECUTING UNILATERAL NATIONAL DEFENSE POWERS, DECLARING A STATE OF WAR WITH THE CLATLAND EMPIRE, AND AUTHORIZING OPERATION NORTH AMERICAN RESOLVE FOR IMMEDIATE JUDICIAL BRANCH CONFIRMATION
-                    </h3>
-                    <div class="space-y-3 text-sm text-slate-800 leading-relaxed">
-                        <p><strong>PREAMBLE:</strong> Pursuant to Article XVI, Section 1 and Article VI, Section 3 of the Constitution of the Republic of Merovana, I, <strong>AETREYU WASHINGTON</strong>, President of the Republic of Merovana and Supreme Commander of National Defense, do hereby issue and promulgate this Sovereign Constitutional Proclamation declaring a formal state of war between the Republic of Merovana and the Clatland Empire and authorizing <strong>Operation North American Resolve</strong>.</p>
-                        <p class="font-serif italic text-state-navy font-semibold pt-2">Ratified by the Supreme Court of the Republic of Merovana (Chief Justice Porter Wall, Associate Justice Kane French, Associate Justice Crelay Dodds).</p>
-                    </div>
-                </article>
-            </div>
-        </div>
-    </section>
-
-    <!-- 4. About the Republic & National Pillars -->
-    <section id="about-merovana" class="py-16 sm:py-20 bg-state-stone border-b border-slate-200">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-                <div class="lg:col-span-8">
-                    <div class="flex items-center space-x-3 mb-3">
-                        <span class="h-1 w-10 bg-state-crimson"></span>
-                        <span class="text-xs font-bold uppercase tracking-[0.2em] text-state-crimson">National Identity</span>
-                    </div>
-                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-state-navy mb-6">
-                        About the Republic of Merovana
-                    </h2>
-                    <p class="text-lg text-slate-800 leading-relaxed mb-4">
-                        The Republic of Merovana is an organized civic and constitutional micronational project founded on the principles of democratic deliberation, clear statutory law, and constructive diplomacy. Our institutions exist to foster active citizenship, structured public administration, and respectful relations with allied communities.
-                    </p>
-                </div>
-
-                <aside class="lg:col-span-4 bg-white border border-slate-200 border-t-4 border-t-state-gold p-6">
-                    <h3 class="font-serif text-lg font-bold text-state-navy pb-3 mb-4 border-b border-slate-200">
-                        National Fact Sheet
-                    </h3>
-                    <dl class="space-y-3 text-sm">
-                        <div class="flex justify-between gap-2">
-                            <dt class="font-semibold text-slate-600">Official Name</dt>
-                            <dd class="font-bold text-state-navy text-right">Republic of Merovana</dd>
-                        </div>
-                        <div class="flex justify-between gap-2 border-t border-slate-200 pt-2.5">
-                            <dt class="font-semibold text-slate-600">Seat of Government</dt>
-                            <dd class="font-semibold text-slate-900 text-right">Liberty House &bull; District of Bazandia</dd>
-                        </div>
-                        <div class="flex justify-between gap-2 border-t border-slate-200 pt-2.5">
-                            <dt class="font-semibold text-slate-600">Executive Head</dt>
-                            <dd class="font-semibold text-slate-900 text-right">President Aetreyu Washington</dd>
-                        </div>
-                        <div class="flex justify-between gap-2 border-t border-slate-200 pt-2.5">
-                            <dt class="font-semibold text-slate-600">Constitution Re-Ratified</dt>
-                            <dd class="font-semibold text-state-crimson text-right">November 24th, 2026</dd>
-                        </div>
-                        <div class="flex justify-between gap-2 border-t border-slate-200 pt-2.5">
-                            <dt class="font-semibold text-slate-600">Official Contact</dt>
-                            <dd class="font-mono text-xs text-slate-800 text-right">merovaniannation@gmail.com</dd>
-                        </div>
-                    </dl>
-                </aside>
-            </div>
-        </div>
-    </section>
-
-    <!-- 5. Executive Leadership -->
-    <section id="leadership" class="py-16 sm:py-20 bg-white border-b border-slate-200">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="max-w-3xl mb-12">
-                <div class="flex items-center space-x-3 mb-3">
-                    <span class="h-1 w-10 bg-state-crimson"></span>
-                    <span class="text-xs font-bold uppercase tracking-[0.2em] text-state-crimson">The Executive &amp; Branches</span>
-                </div>
-                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-state-navy mb-4">
-                    Executive Leadership &amp; Constitutional Officers
-                </h2>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <div class="searchable-item bg-state-stone border border-stone-200 border-t-4 border-t-state-crimson p-7">
-                    <span class="text-xs font-bold uppercase tracking-widest text-state-crimson">Head of State &amp; Chief Executive</span>
-                    <h3 class="font-serif text-xl font-bold text-state-navy mt-2">Aetreyu Washington</h3>
-                    <p class="text-xs font-bold uppercase tracking-wider text-slate-500 mt-0.5 mb-3">President of the Republic of Merovana</p>
-                    <p class="text-sm text-slate-700 leading-relaxed">Supreme Commander of National Defense, issuer of Presidential Decrees and Constitutional Proclamations, and chief steward of national sovereignty.</p>
-                </div>
-
-                <div class="searchable-item bg-state-stone border border-stone-200 border-t-4 border-t-state-navyMid p-7">
-                    <span class="text-xs font-bold uppercase tracking-widest text-state-navyMid">Chief Diplomat &amp; Second-in-Command</span>
-                    <h3 class="font-serif text-xl font-bold text-state-navy mt-2">Vice President Jay</h3>
-                    <p class="text-xs font-bold uppercase tracking-wider text-slate-500 mt-0.5 mb-3">Vice President &amp; Chief of Diplomacy</p>
-                    <p class="text-sm text-slate-700 leading-relaxed">Leads international diplomacy, bilateral negotiations, treaty implementation, and cabinet coordination under Article IX of the Constitution.</p>
-                </div>
-
-                <div class="searchable-item bg-state-stone border border-stone-200 border-t-4 border-t-state-gold p-7">
-                    <span class="text-xs font-bold uppercase tracking-widest text-state-gold">Supreme Judicial Bench</span>
-                    <h3 class="font-serif text-xl font-bold text-state-navy mt-2">Chief Justice Porter &amp; Bench</h3>
-                    <p class="text-xs font-bold uppercase tracking-wider text-slate-500 mt-0.5 mb-3">Supreme Court of Merovana</p>
-                    <p class="text-sm text-slate-700 leading-relaxed">Exercises independent judicial review over decrees, constitutional proclamations, and regional directives alongside Associate Justices under Article VI.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- SECRETARIES & CABINET ROSTER -->
-    <section id="secretaries" class="py-16 sm:py-20 bg-white border-b border-stone-200">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 mb-10 border-b border-stone-200">
-                <div>
-                    <div class="flex items-center space-x-3 mb-2">
-                        <span class="h-1 w-10 bg-state-crimson"></span>
-                        <span class="text-xs font-bold uppercase tracking-[0.2em] text-state-crimson">Executive Roster</span>
-                    </div>
-                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-state-navy">
-                        Secretaries of the Republic
-                    </h2>
-                    <p class="text-sm text-slate-600 mt-2">
-                        Appointed and acting department heads serving the Executive Office at Liberty House.
-                    </p>
-                </div>
-                <span class="text-xs font-bold uppercase tracking-widest text-state-gold">
-                    3 Active Listings
-                </span>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <article class="searchable-item bg-state-stone border border-stone-200 border-t-4 border-t-state-navyMid p-7 flex flex-col justify-between">
-                    <div>
-                        <div class="flex items-center justify-between gap-2 mb-3">
-                            <span class="text-[11px] font-bold uppercase tracking-widest text-state-navyMid">Secretary</span>
-                            <span class="px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-widest bg-blue-900 text-white">Democrat</span>
-                        </div>
-                        <h3 class="font-serif text-2xl font-bold text-state-navy">McKinley</h3>
-                        <p class="text-xs font-bold uppercase tracking-wider text-slate-600 mt-1 mb-4">
-                            Secretary of Education
-                        </p>
-                        <p class="text-sm text-slate-700 leading-relaxed">
-                            Leads civic instruction, academic standards, youth leadership initiatives, and historical preservation across the Republic.
-                        </p>
-                    </div>
-                    <div class="mt-6 pt-3 border-t border-stone-200 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
-                        Department of Education
-                    </div>
-                </article>
-
-                <article class="searchable-item bg-state-stone border border-stone-200 border-t-4 border-t-state-gold p-7 flex flex-col justify-between">
-                    <div>
-                        <div class="flex items-center justify-between gap-2 mb-3">
-                            <span class="text-[11px] font-bold uppercase tracking-widest text-state-gold">Acting Secretary</span>
-                            <span class="px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-widest bg-blue-900 text-white">Democrat</span>
-                        </div>
-                        <h3 class="font-serif text-2xl font-bold text-state-navy">Eric</h3>
-                        <p class="text-xs font-bold uppercase tracking-wider text-slate-600 mt-1 mb-4">
-                            Acting Secretary of Finance &amp; Investment
-                        </p>
-                        <p class="text-sm text-slate-700 leading-relaxed">
-                            Oversees treasury operations, fiscal strategy, investment coordination, and budgetary execution in an acting capacity.
-                        </p>
-                    </div>
-                    <div class="mt-6 pt-3 border-t border-stone-200 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
-                        Finance &amp; Investment Portfolio
-                    </div>
-                </article>
-
-                <article class="searchable-item bg-state-stone border border-stone-200 border-t-4 border-t-state-crimson p-7 flex flex-col justify-between">
-                    <div>
-                        <div class="flex items-center justify-between gap-2 mb-3">
-                            <span class="text-[11px] font-bold uppercase tracking-widest text-state-crimson">Secretary</span>
-                            <span class="px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-widest bg-state-navy text-amber-300">Independent</span>
-                        </div>
-                        <h3 class="font-serif text-2xl font-bold text-state-navy">Wolfenstein</h3>
-                        <p class="text-xs font-bold uppercase tracking-wider text-slate-600 mt-1 mb-4">
-                            Secretary of National Security
-                        </p>
-                        <p class="text-sm text-slate-700 leading-relaxed">
-                            Directs border integrity, threat response, customs coordination, and public safety advisories under executive command.
-                        </p>
-                    </div>
-                    <div class="mt-6 pt-3 border-t border-stone-200 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
-                        Department of National Security
-                    </div>
-                </article>
-            </div>
-        </div>
-    </section>
-
-    <!-- 6. Cabinet & Executive Departments (All 10 Article III Departments) -->
-    <section id="departments" class="py-16 sm:py-20 bg-state-stone border-b border-slate-200">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="max-w-3xl mb-12">
-                <div class="flex items-center space-x-3 mb-3">
-                    <span class="h-1 w-10 bg-state-crimson"></span>
-                    <span class="text-xs font-bold uppercase tracking-[0.2em] text-state-crimson">Article III &bull; Executive Administration</span>
-                </div>
-                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-state-navy mb-4">
-                    Cabinet &amp; Executive Departments
-                </h2>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                <div class="searchable-item bg-white border border-stone-200 p-6 border-t-4 border-t-state-crimson">
-                    <span class="text-[11px] font-bold uppercase tracking-widest text-state-crimson">Department of Justice (DOJ)</span>
-                    <h3 class="font-serif text-lg font-bold text-state-navy mt-1 mb-2">Merovanian Attorney</h3>
-                    <p class="text-sm text-slate-700 leading-relaxed">Law enforcement, public prosecutions, state legal defense, registration of legal entities, and maintaining central archives.</p>
-                </div>
-                <div class="searchable-item bg-white border border-stone-200 p-6 border-t-4 border-t-state-navy">
-                    <span class="text-[11px] font-bold uppercase tracking-widest text-state-navy">Department of Defense</span>
-                    <h3 class="font-serif text-lg font-bold text-state-navy mt-1 mb-2">Secretary of Defense</h3>
-                    <p class="text-sm text-slate-700 leading-relaxed">Armed forces readiness, military deterrence, territorial defense operations, civil-military defense coordination, and protecting sovereignty.</p>
-                </div>
-                <div class="searchable-item bg-white border border-stone-200 p-6 border-t-4 border-t-state-gold">
-                    <span class="text-[11px] font-bold uppercase tracking-widest text-state-gold">Department of Finance</span>
-                    <h3 class="font-serif text-lg font-bold text-state-navy mt-1 mb-2">Acting Sec. Eric (Democrat)</h3>
-                    <p class="text-sm text-slate-700 leading-relaxed">Managing the national treasury, economic strategy, tax/fee policies, and budgetary allocations.</p>
-                </div>
-                <div class="searchable-item bg-white border border-stone-200 p-6 border-t-4 border-t-state-navyMid">
-                    <span class="text-[11px] font-bold uppercase tracking-widest text-state-navyMid">Department of National Security</span>
-                    <h3 class="font-serif text-lg font-bold text-state-navy mt-1 mb-2">Sec. Wolfenstein (Independent)</h3>
-                    <p class="text-sm text-slate-700 leading-relaxed">Under the direct operational command of the President for border integrity, territorial defense, customs enforcement, public safety, and domestic disaster response.</p>
-                </div>
-                <div class="searchable-item bg-white border border-stone-200 p-6 border-t-4 border-t-state-navyMid">
-                    <span class="text-[11px] font-bold uppercase tracking-widest text-state-navyMid">Department of Education</span>
-                    <h3 class="font-serif text-lg font-bold text-state-navy mt-1 mb-2">Sec. McKinley (Democrat)</h3>
-                    <p class="text-sm text-slate-700 leading-relaxed">Civic instruction, youth leadership, academic standards, historical preservation, and public educational programs.</p>
-                </div>
-                <div class="searchable-item bg-white border border-stone-200 p-6 border-t-4 border-t-state-navyMid">
-                    <span class="text-[11px] font-bold uppercase tracking-widest text-state-navyMid">Department of Citizen Affairs</span>
-                    <h3 class="font-serif text-lg font-bold text-state-navy mt-1 mb-2">Secretary of Citizen Affairs</h3>
-                    <p class="text-sm text-slate-700 leading-relaxed">Comprehensive citizen records across all life stages, vital statistics, civil documentation, public engagement, and maintaining the master population registries.</p>
-                </div>
-                <div class="searchable-item bg-white border border-stone-200 p-6 border-t-4 border-t-state-gold">
-                    <span class="text-[11px] font-bold uppercase tracking-widest text-state-gold">Suburban Development, and Tourism</span>
-                    <h3 class="font-serif text-lg font-bold text-state-navy mt-1 mb-2">Secretary of Suburban Development &amp; Tourism</h3>
-                    <p class="text-sm text-slate-700 leading-relaxed">Infrastructure planning, housing standards, urban development, and the promotion and management of national tourism and territories.</p>
-                </div>
-                <div class="searchable-item bg-white border border-stone-200 p-6 border-t-4 border-t-state-gold">
-                    <span class="text-[11px] font-bold uppercase tracking-widest text-state-gold">Department of Labor</span>
-                    <h3 class="font-serif text-lg font-bold text-state-navy mt-1 mb-2">Secretary of Labor</h3>
-                    <p class="text-sm text-slate-700 leading-relaxed">Regulating workplace safety standards, mediating labor disputes, managing vocational training programs, and overseeing worker welfare and employment policies.</p>
-                </div>
-                <div class="searchable-item bg-white border border-stone-200 p-6 border-t-4 border-t-state-crimson">
-                    <span class="text-[11px] font-bold uppercase tracking-widest text-state-crimson">Department of Health</span>
-                    <h3 class="font-serif text-lg font-bold text-state-navy mt-1 mb-2">Secretary of Health</h3>
-                    <p class="text-sm text-slate-700 leading-relaxed">Public health standards, medical resource coordination, sanitation, and citizen wellness programs.</p>
-                </div>
-                <div class="searchable-item bg-white border border-stone-200 p-6 border-t-4 border-t-state-crimson">
-                    <span class="text-[11px] font-bold uppercase tracking-widest text-state-crimson">Department of Environment</span>
-                    <h3 class="font-serif text-lg font-bold text-state-navy mt-1 mb-2">Secretary of Environment</h3>
-                    <p class="text-sm text-slate-700 leading-relaxed">Ecological conservation, natural resource management, land protection, and sustainability policies.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- 7. Presidential Actions & Ratified Statutes -->
-    <section id="statutes" class="py-16 sm:py-20 bg-white border-b border-slate-200">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="max-w-3xl mb-12">
-                <div class="flex items-center space-x-3 mb-3">
-                    <span class="h-1 w-10 bg-state-crimson"></span>
-                    <span class="text-xs font-bold uppercase tracking-[0.2em] text-state-crimson">Public Gazette &amp; Statutory Code</span>
-                </div>
-                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-state-navy mb-4">
-                    Presidential Actions &amp; Ratified Laws
-                </h2>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-                <article class="searchable-item bg-state-stone border border-stone-200 p-7 flex flex-col justify-between">
-                    <div>
-                        <span class="text-xs font-bold uppercase tracking-widest text-state-crimson">Supreme Charter &bull; Amended &amp; Re-Ratified Nov 24, 2026</span>
-                        <h3 class="font-serif text-xl font-bold text-state-navy mt-2 mb-3">Constitution of the Republic of Merovana</h3>
-                        <p class="text-sm text-slate-700 leading-relaxed mb-5">
-                            Establishes the separation of powers across the Executive Branch, Judicial Branch, Council of State, and House of Citizens, alongside the unalterable Bill of Rights (Article XI) and Sovereign Integrity (Article XII).
-                        </p>
-                    </div>
-                    <a href="#constitution" class="self-start text-xs font-bold uppercase tracking-widest text-state-crimson hover:text-state-navy underline underline-offset-4">
-                        Read Full Constitutional Charter &rarr;
-                    </a>
-                </article>
-
-                <article class="searchable-item bg-state-stone border border-stone-200 p-7 flex flex-col justify-between">
-                    <div>
-                        <span class="text-xs font-bold uppercase tracking-widest text-state-gold">Statutory Code &bull; Merovanian Municipal Laws (MML)</span>
-                        <h3 class="font-serif text-xl font-bold text-state-navy mt-2 mb-3">Merovanian Municipal Laws (Articles I–IX)</h3>
-                        <p class="text-sm text-slate-700 leading-relaxed mb-5">
-                            Codifies MML statutes governing citizenship, civil rights, elections, judicial and criminal law, healthcare, environment, economy, transit, security, and military defense.
-                        </p>
-                    </div>
-                    <a href="#laws" class="self-start text-xs font-bold uppercase tracking-widest text-state-crimson hover:text-state-navy underline underline-offset-4">
-                        Browse Merovanian Municipal Laws &rarr;
-                    </a>
-                </article>
-            </div>
-        </div>
-    </section>
-
-    <!-- 8. Citizen Portal & Write to the President -->
-    <section id="citizen-portal" class="py-16 sm:py-20 bg-state-stone border-b border-slate-200">
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="bg-white border border-stone-300 border-t-4 border-t-state-crimson p-8 sm:p-12 shadow-xs">
-                <div class="text-center mb-8">
-                    <span class="text-xs font-bold uppercase tracking-[0.22em] text-state-crimson">Executive Correspondence Desk</span>
-                    <h2 class="font-serif text-3xl font-bold text-state-navy mt-2">Write to the President &amp; Administration</h2>
-                    <p class="text-sm text-slate-600 mt-2 max-w-xl mx-auto">
-                        Submit official inquiries, diplomatic correspondence, or citizen petitions directly to <span class="font-mono text-state-navy font-semibold">merovaniannation@gmail.com</span>.
-                    </p>
-                </div>
-
-                <form id="citizen-contact-form" class="space-y-5">
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                        <div>
-                            <label for="sender-name" class="block text-xs font-bold uppercase tracking-wider text-state-navy mb-1.5">Full Name / Official Title</label>
-                            <input type="text" id="sender-name" required placeholder="e.g., Citizen Jane Doe" class="w-full px-3.5 py-2.5 border border-stone-300 bg-state-stone text-sm focus:outline-none focus:border-state-crimson">
-                        </div>
-                        <div>
-                            <label for="sender-topic" class="block text-xs font-bold uppercase tracking-wider text-state-navy mb-1.5">Correspondence Category</label>
-                            <select id="sender-topic" class="w-full px-3.5 py-2.5 border border-stone-300 bg-state-stone text-sm focus:outline-none focus:border-state-crimson">
-                                <option>Office of the President — General Inquiry</option>
-                                <option>Press &amp; Statements Verification</option>
-                                <option>Office of the Vice President — Diplomatic Affairs</option>
-                                <option>Department of Citizen Affairs — Voter &amp; Civic Registry</option>
-                                <option>Department of Justice &amp; Public Safety</option>
-                            </select>
-                        </div>
-                    </div>
-                    <div>
-                        <label for="sender-message" class="block text-xs font-bold uppercase tracking-wider text-state-navy mb-1.5">Official Message</label>
-                        <textarea id="sender-message" rows="4" required placeholder="Write your message to the Executive Office of the Republic of Merovana..." class="w-full px-3.5 py-2.5 border border-stone-300 bg-state-stone text-sm focus:outline-none focus:border-state-crimson"></textarea>
-                    </div>
-                    <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
-                        <span class="text-xs text-slate-500">Opens your default mail client addressed to merovaniannation@gmail.com</span>
-                        <button type="submit" class="px-7 py-3 bg-state-crimson text-white font-bold text-xs uppercase tracking-[0.16em] hover:bg-state-navyMid transition">
-                            Transmit Official Dispatch
-                        </button>
-                    </div>
-                </form>
-            </div>
-        </div>
-    </section>
-
-    <!-- 9. Official Footer -->
-    <footer class="bg-state-navy text-stone-300 py-12">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-stone-700">
-                <div>
-                    <p class="font-serif text-lg font-bold text-white uppercase tracking-wider">Republic of Merovana</p>
-                    <p class="text-xs text-amber-300 uppercase tracking-widest mt-1">Liberty House &bull; District of Bazandia</p>
-                    <p class="text-xs text-stone-400 mt-3 leading-relaxed">
-                        Official digital archive of the Executive Office, Cabinet Departments, National History, Merovanian Municipal Laws, and Presidential Statements of the Republic of Merovana.
-                    </p>
-                </div>
-                <div>
-                    <p class="text-xs font-bold uppercase tracking-widest text-white mb-3">Quick Navigation</p>
-                    <ul class="space-y-2 text-xs">
-                        <li><a href="#bulletins" class="hover:text-amber-300 transition">Briefing Room</a></li>
-                        <li><a href="#history" class="hover:text-amber-300 transition">National History (1:0–2:5)</a></li>
-                        <li><a href="#constitution" class="hover:text-amber-300 transition">Constitution of Merovana</a></li>
-                        <li><a href="#laws" class="hover:text-amber-300 transition">Merovanian Municipal Laws (MML)</a></li>
-                        <li><a href="#statements" class="hover:text-amber-300 transition">Official Statements</a></li>
-                        <li><a href="#proclamations" class="hover:text-amber-300 transition">Constitutional Proclamations</a></li>
-                        <li><a href="#secretaries" class="hover:text-amber-300 transition">Secretaries of the Republic</a></li>
-                        <li><a href="#departments" class="hover:text-amber-300 transition">Cabinet &amp; Executive Departments</a></li>
-                    </ul>
-                </div>
-                <div>
-                    <p class="text-xs font-bold uppercase tracking-widest text-white mb-3">Official Registry</p>
-                    <p class="text-xs text-stone-400 leading-relaxed">
-                        Direct Correspondence: <span class="font-mono text-stone-200">merovaniannation@gmail.com</span><br>
-                        Seat of Government: Liberty House, District of Bazandia<br>
-                        President: Aetreyu Washington
-                    </p>
-                </div>
-            </div>
-            <div class="pt-6 flex flex-wrap items-center justify-between gap-4 text-xs text-stone-400">
-                <p>&copy; 2026 Government of the Republic of Merovana. All Sovereign Rights Reserved.</p>
-                <p>Published by the Office of the Press Secretary</p>
-            </div>
-        </div>
-    </footer>
 
     <script>
-        // Meriden, CT Live Clock, Preview Drawer, Tabs & Sync
-        const meridenClockEl = document.getElementById('meriden-live-clock');
-        const meridenDrawerClockEl = document.getElementById('meriden-drawer-clock');
-        const meridenSyncStatusEl = document.getElementById('meriden-sync-status');
-        const meridenToggleBtn = document.getElementById('meriden-preview-toggle');
-        const meridenDrawer = document.getElementById('meriden-live-drawer');
-        const meridenRefreshBtn = document.getElementById('meriden-refresh-btn');
-        const meridenTabBtns = document.querySelectorAll('.meriden-tab-btn');
-        const meridenTabPanels = document.querySelectorAll('.meriden-tab-panel');
+        /* =====================================================================
+           1. SAFE STORAGE WRAPPER (LOCALSTORAGE + IN-MEMORY MAP FALLBACK)
+           ===================================================================== */
+        const fallbackMap = new Map();
 
-        function updateMeridenClock() {
-            const now = new Date();
-            const dayPart = new Intl.DateTimeFormat('en-US', {
-                timeZone: 'America/New_York',
-                weekday: 'short',
-                month: 'short',
-                day: 'numeric'
-            }).format(now);
-            const timePart = new Intl.DateTimeFormat('en-US', {
-                timeZone: 'America/New_York',
-                hour: 'numeric',
-                minute: '2-digit',
-                second: '2-digit',
-                hour12: true,
-                timeZoneName: 'short'
-            }).format(now);
-            const shortTime = new Intl.DateTimeFormat('en-US', {
-                timeZone: 'America/New_York',
-                hour: 'numeric',
-                minute: '2-digit',
-                hour12: true,
-                timeZoneName: 'short'
-            }).format(now);
-
-            if (meridenClockEl) meridenClockEl.textContent = `${dayPart} • ${shortTime}`;
-            if (meridenDrawerClockEl) meridenDrawerClockEl.textContent = timePart;
-            if (meridenSyncStatusEl) meridenSyncStatusEl.textContent = `Synced: ${dayPart}, ${now.getFullYear()} • ${timePart}`;
+        function safeGet(key) {
+            try {
+                if (window.localStorage) {
+                    const v = window.localStorage.getItem(key);
+                    if (v !== null) return v;
+                }
+            } catch (_) {}
+            try {
+                if (window.sessionStorage) {
+                    const s = window.sessionStorage.getItem(key);
+                    if (s !== null) return s;
+                }
+            } catch (_) {}
+            return fallbackMap.has(key) ? fallbackMap.get(key) : null;
         }
 
-        updateMeridenClock();
-        setInterval(updateMeridenClock, 1000);
-
-        if (meridenToggleBtn && meridenDrawer) {
-            meridenToggleBtn.addEventListener('click', () => {
-                const isHidden = meridenDrawer.classList.toggle('hidden');
-                meridenToggleBtn.setAttribute('aria-expanded', String(!isHidden));
-                meridenToggleBtn.textContent = isHidden ? 'Expand Live Feed' : 'Hide Live Feed';
-            });
+        function safeSet(key, value) {
+            const str = String(value);
+            fallbackMap.set(key, str);
+            try {
+                if (window.localStorage) window.localStorage.setItem(key, str);
+            } catch (_) {}
+            try {
+                if (window.sessionStorage) window.sessionStorage.setItem(key, str);
+            } catch (_) {}
         }
 
-        if (meridenRefreshBtn) {
-            meridenRefreshBtn.addEventListener('click', () => {
-                updateMeridenClock();
-                meridenRefreshBtn.textContent = 'Synced';
-                setTimeout(() => { meridenRefreshBtn.textContent = 'Sync'; }, 1200);
-            });
+        function safeRemove(key) {
+            fallbackMap.delete(key);
+            try {
+                if (window.localStorage) window.localStorage.removeItem(key);
+            } catch (_) {}
+            try {
+                if (window.sessionStorage) window.sessionStorage.removeItem(key);
+            } catch (_) {}
         }
 
-        meridenTabBtns.forEach(btn => {
-            btn.addEventListener('click', () => {
-                const targetTab = btn.getAttribute('data-meriden-tab');
-                meridenTabBtns.forEach(b => {
-                    b.classList.remove('bg-state-crimson', 'text-white');
-                    b.classList.add('bg-white', 'text-state-navy', 'border', 'border-stone-300');
-                });
-                btn.classList.add('bg-state-crimson', 'text-white');
-                btn.classList.remove('bg-white', 'text-state-navy', 'border', 'border-stone-300');
-                meridenTabPanels.forEach(panel => {
-                    panel.classList.toggle('hidden', panel.getAttribute('data-meriden-panel') !== targetTab);
-                });
-            });
-        });
-
-        // Verification Drawer Toggle
-        const verifyBtn = document.getElementById('gov-verify-btn');
-        const verifyPanel = document.getElementById('gov-verify-panel');
-        const verifyChevron = document.getElementById('gov-verify-chevron');
-        if (verifyBtn && verifyPanel) {
-            verifyBtn.addEventListener('click', () => {
-                const isHidden = verifyPanel.classList.toggle('hidden');
-                verifyBtn.setAttribute('aria-expanded', String(!isHidden));
-                verifyChevron.classList.toggle('rotate-180', !isHidden);
-            });
+        /* =====================================================================
+           2. ACTION READOUT, TOASTS, CLIPBOARD & UTC CLOCK
+           ===================================================================== */
+        function recordAction(label) {
+            const readout = document.getElementById('action-readout');
+            if (readout) {
+                const ts = new Date().toISOString().slice(11, 19) + 'Z';
+                readout.textContent = `ACTION [${ts}]: ${String(label || '').toUpperCase()}`;
+            }
         }
 
-        // Mobile Navigation Toggle
-        const mobileNavBtn = document.getElementById('mobile-nav-btn');
-        const mobileNavDrawer = document.getElementById('mobile-nav-drawer');
-        if (mobileNavBtn && mobileNavDrawer) {
-            mobileNavBtn.addEventListener('click', () => {
-                const isHidden = mobileNavDrawer.classList.toggle('hidden');
-                mobileNavBtn.setAttribute('aria-expanded', String(!isHidden));
-            });
-            document.querySelectorAll('.mobile-link').forEach(link => {
-                link.addEventListener('click', () => mobileNavDrawer.classList.add('hidden'));
-            });
+        function notify(msg, variant = 'info') {
+            const stack = document.getElementById('toast-stack');
+            if (!stack) return;
+            const el = document.createElement('div');
+            el.className = `toast-item ${variant}`;
+            el.textContent = msg;
+            stack.appendChild(el);
+            setTimeout(() => {
+                el.style.opacity = '0';
+                el.style.transition = 'opacity 0.25s ease';
+                setTimeout(() => el.remove(), 260);
+            }, 2800);
         }
 
-        // Copy Full Constitution Text
-        const copyConstBtn = document.getElementById('copy-constitution-btn');
-        const constFullText = document.getElementById('constitution-full-text');
-        if (copyConstBtn && constFullText) {
-            copyConstBtn.addEventListener('click', () => {
-                navigator.clipboard.writeText(constFullText.innerText).then(() => {
-                    const orig = copyConstBtn.textContent;
-                    copyConstBtn.textContent = 'Copied to Clipboard';
-                    setTimeout(() => { copyConstBtn.textContent = orig; }, 2000);
-                });
-            });
+        function copyToClipboard(text, label) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand('copy');
+                notify(`${label} copied to clipboard.`, 'success');
+                recordAction(`COPIED ${label}`);
+            } catch (_) {
+                notify('Unable to copy automatically.', 'warn');
+            }
+            document.body.removeChild(ta);
         }
 
-        // History Era Filtering
-        const histFilterBtns = document.querySelectorAll('.hist-filter-btn');
-        const histChapterCards = document.querySelectorAll('.hist-chapter-card');
-        histFilterBtns.forEach(btn => {
-            btn.addEventListener('click', () => {
-                const filter = btn.getAttribute('data-hist-filter');
-                histFilterBtns.forEach(b => {
-                    b.classList.remove('bg-state-crimson', 'text-white');
-                    b.classList.add('bg-white', 'text-state-navy', 'border', 'border-stone-300');
-                });
-                btn.classList.add('bg-state-crimson', 'text-white');
-                btn.classList.remove('bg-white', 'text-state-navy', 'border', 'border-stone-300');
-                histChapterCards.forEach(card => {
-                    const era = card.getAttribute('data-hist-era');
-                    card.style.display = (filter === 'all' || era === filter) ? '' : 'none';
-                });
+        function tickUtc() {
+            const el = document.getElementById('utc-clock');
+            if (el) el.textContent = new Date().toISOString().slice(11, 19) + 'Z';
+        }
+        setInterval(tickUtc, 1000);
+        tickUtc();
+
+        function escHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        /* =====================================================================
+           3. STATE, ACCOUNTS, 5-OF-5 LOCKOUT & GOOGLE SHEETS SYNC
+           ===================================================================== */
+        const KEYS = {
+            SESSION: 'mcia_clean_session_v1',
+            WEBHOOK: 'mcia_clean_webhook_v1',
+            REPORTS: 'mcia_clean_reports_v1',
+            AUDIT: 'mcia_clean_audit_v1',
+            ACCOUNTS: 'mcia_clean_accounts_v1',
+            LOCKOUT: 'mcia_clean_lockout_v1',
+            MICRONATIONS: 'mcia_micronations_v1',
+            RESOURCES: 'mcia_resources_v1',
+            PREFS: 'mcia_ui_prefs_v1',
+            CUSTOM_NEWS: 'mcia_globe_custom_news_v1'
+        };
+
+        const DEFAULT_PREFS = {
+            theme: 'dark',
+            autoRotate: true,
+            countryLabels: true,
+            newsPins: true,
+            graticule: true,
+            compactDensity: false
+        };
+
+        let uiPrefs = Object.assign({}, DEFAULT_PREFS);
+        try {
+            const savedPrefs = JSON.parse(safeGet(KEYS.PREFS));
+            if (savedPrefs && typeof savedPrefs === 'object') {
+                uiPrefs = Object.assign({}, DEFAULT_PREFS, savedPrefs);
+            }
+        } catch (_) {}
+
+        function applyUiPreferences(redraw = true) {
+            const isLight = uiPrefs.theme === 'light';
+            document.documentElement.setAttribute('data-theme', isLight ? 'light' : 'dark');
+            document.documentElement.classList.toggle('compact-mode', Boolean(uiPrefs.compactDensity));
+
+            document.querySelectorAll('.theme-toggle-btn').forEach(btn => {
+                btn.textContent = isLight ? 'Theme: Light' : 'Theme: Dark';
             });
-        });
 
-        // MML Article Filtering
-        const mmlFilterBtns = document.querySelectorAll('.mml-filter-btn');
-        const mmlArticleCards = document.querySelectorAll('.mml-article-card');
-        mmlFilterBtns.forEach(btn => {
-            btn.addEventListener('click', () => {
-                const filter = btn.getAttribute('data-mml-filter');
-                mmlFilterBtns.forEach(b => {
-                    b.classList.remove('bg-state-crimson', 'text-white');
-                    b.classList.add('bg-state-stone', 'text-state-navy', 'border', 'border-stone-300');
-                });
-                btn.classList.add('bg-state-crimson', 'text-white');
-                btn.classList.remove('bg-state-stone', 'text-state-navy', 'border', 'border-stone-300');
-                mmlArticleCards.forEach(card => {
-                    const art = card.getAttribute('data-mml-article');
-                    card.style.display = (filter === 'all' || art === filter) ? '' : 'none';
-                });
-            });
-        });
+            const darkBtn = document.getElementById('set-theme-dark-btn');
+            const lightBtn = document.getElementById('set-theme-light-btn');
+            if (darkBtn && lightBtn) {
+                darkBtn.classList.toggle('active', !isLight);
+                lightBtn.classList.toggle('active', isLight);
+            }
 
-        // Statement Category Filtering
-        const stmtFilterBtns = document.querySelectorAll('.stmt-filter-btn');
-        const stmtCards = document.querySelectorAll('.statement-card');
-        stmtFilterBtns.forEach(btn => {
-            btn.addEventListener('click', () => {
-                const filter = btn.getAttribute('data-stmt-filter');
-                stmtFilterBtns.forEach(b => {
-                    b.classList.remove('bg-state-crimson', 'text-white');
-                    b.classList.add('bg-state-stone', 'text-state-navy', 'border', 'border-stone-300');
-                });
-                btn.classList.add('bg-state-crimson', 'text-white');
-                btn.classList.remove('bg-state-stone', 'text-state-navy', 'border', 'border-stone-300');
-                stmtCards.forEach(card => {
-                    const cat = card.getAttribute('data-stmt-category');
-                    card.style.display = (filter === 'all' || cat === filter) ? '' : 'none';
-                });
-            });
-        });
+            const cbRot = document.getElementById('pref-auto-rotate');
+            const cbLbl = document.getElementById('pref-country-labels');
+            const cbNews = document.getElementById('pref-news-pins');
+            const cbGrat = document.getElementById('pref-graticule');
+            const cbComp = document.getElementById('pref-compact-density');
+            if (cbRot) cbRot.checked = Boolean(uiPrefs.autoRotate);
+            if (cbLbl) cbLbl.checked = Boolean(uiPrefs.countryLabels);
+            if (cbNews) cbNews.checked = Boolean(uiPrefs.newsPins);
+            if (cbGrat) cbGrat.checked = Boolean(uiPrefs.graticule);
+            if (cbComp) cbComp.checked = Boolean(uiPrefs.compactDensity);
 
-        // Live Search Across Portal
-        const searchInput = document.getElementById('site-search');
-        const searchStatusBar = document.getElementById('search-status-bar');
-        const searchQueryDisplay = document.getElementById('search-query-display');
-        const resetSearchBtn = document.getElementById('reset-search-btn');
-        const searchableItems = document.querySelectorAll('.searchable-item');
+            globeAutoRotate = Boolean(uiPrefs.autoRotate);
+            showGlobeLabels = Boolean(uiPrefs.countryLabels);
+            showGlobeNews = Boolean(uiPrefs.newsPins);
+            showGlobeGraticule = Boolean(uiPrefs.graticule);
 
-        function applySearchFilter(query) {
-            const q = query.trim().toLowerCase();
-            if (!q) {
-                searchStatusBar.classList.add('hidden');
-                searchableItems.forEach(el => el.style.display = '');
+            updateGlobeRotationButton();
+            updateGlobeLabelsButton();
+            updateGlobeNewsButton();
+
+            if (redraw) {
+                rebuildAllGlobeNodes();
+                renderGlobeFeedList();
+                drawGlobe();
+            }
+        }
+
+        function saveUiPreferences() {
+            safeSet(KEYS.PREFS, JSON.stringify(uiPrefs));
+        }
+
+        function setThemeMode(mode) {
+            uiPrefs.theme = mode === 'light' ? 'light' : 'dark';
+            saveUiPreferences();
+            applyUiPreferences(true);
+            recordAction(`SWITCHED THEME TO ${uiPrefs.theme.toUpperCase()}`);
+        }
+
+        function toggleThemeMode() {
+            setThemeMode(uiPrefs.theme === 'light' ? 'dark' : 'light');
+            notify(`Switched to ${uiPrefs.theme} mode.`, 'info');
+        }
+
+        function openSettingsModal() {
+            if (!activeOfficer) return;
+            applyUiPreferences(false);
+            const modal = document.getElementById('settings-modal');
+            if (modal) modal.classList.remove('hidden');
+            recordAction('OPENED DISPLAY & GLOBE SETTINGS');
+        }
+
+        function closeSettingsModal() {
+            const modal = document.getElementById('settings-modal');
+            if (modal) modal.classList.add('hidden');
+        }
+
+        function updatePreferenceFromModal() {
+            const cbRot = document.getElementById('pref-auto-rotate');
+            const cbLbl = document.getElementById('pref-country-labels');
+            const cbNews = document.getElementById('pref-news-pins');
+            const cbGrat = document.getElementById('pref-graticule');
+            const cbComp = document.getElementById('pref-compact-density');
+
+            if (cbRot) uiPrefs.autoRotate = cbRot.checked;
+            if (cbLbl) uiPrefs.countryLabels = cbLbl.checked;
+            if (cbNews) uiPrefs.newsPins = cbNews.checked;
+            if (cbGrat) uiPrefs.graticule = cbGrat.checked;
+            if (cbComp) uiPrefs.compactDensity = cbComp.checked;
+
+            saveUiPreferences();
+            applyUiPreferences(true);
+            recordAction('UPDATED DISPLAY & GLOBE SETTINGS');
+        }
+
+        function resetPortalPreferences() {
+            uiPrefs = Object.assign({}, DEFAULT_PREFS);
+            saveUiPreferences();
+            applyUiPreferences(true);
+            notify('Preferences reset to defaults.', 'info');
+            recordAction('RESET PORTAL PREFERENCES');
+        }
+        const SEED_GLOBE_NEWS = [
+            {
+                id: 'news-beijing-diplomacy',
+                title: 'Beijing Bilateral Summit & East Asia Trade Talks',
+                category: 'Geopolitics & Diplomacy',
+                lat: 39.9042,
+                lon: 116.4074,
+                severity: 'DIPLOMATIC',
+                source: 'Beijing Wire • Dec 2026',
+                updated: '2026-12-04T06:30:00Z',
+                summary: 'High-level bilateral consultations in Beijing addressing regional trade corridors, industrial supply chains, and multilateral dialogue.',
+                situation: 'Joint communiques issued following ministerial talks in Beijing.'
+            },
+            {
+                id: 'news-kyiv-security',
+                title: 'Kyiv & Eastern European Energy Grid Security Update',
+                category: 'Security & Policy',
+                lat: 50.4501,
+                lon: 30.5234,
+                severity: 'PRIORITY',
+                source: 'Kyiv Dispatch • Dec 2026',
+                updated: '2026-12-04T05:45:00Z',
+                summary: 'Winter grid stabilization, cross-border interconnectors, and regional defense coordination updates across Eastern Europe.',
+                situation: 'Regional grid operators maintaining reserve capacity.'
+            },
+            {
+                id: 'news-brno-micro-euro',
+                title: 'Micro Euro Summit 2026 — Brno Hosting Review',
+                category: 'Micronation Summits & News',
+                lat: 49.1951,
+                lon: 16.6068,
+                severity: 'SUMMIT',
+                source: 'MicroWiki / Brno • 2026',
+                updated: '2026-12-03T19:00:00Z',
+                summary: 'European micronational delegates gather in Brno, Czechia for diplomatic accreditation, treaty signings, and cultural exchange.',
+                situation: 'Participating delegations indexing bilateral recognition protocols.'
+            },
+            {
+                id: 'news-microcon-na',
+                title: 'MicroCon 27 North America Planning & Delegate Registry',
+                category: 'Micronation Summits & News',
+                lat: 34.0522,
+                lon: -118.2437,
+                severity: 'CONFERENCE',
+                source: 'North American Micronational Desk',
+                updated: '2026-12-03T16:20:00Z',
+                summary: 'North American micronational leaders coordinate panel schedules, postal exhibitions, and inter-micronational charter proposals.',
+                situation: 'Delegate registration and bilateral briefing tracks active.'
+            },
+            {
+                id: 'news-caracas-policy',
+                title: 'Caracas Regional Political & Energy Transition Watch',
+                category: 'Geopolitics & Diplomacy',
+                lat: 10.4806,
+                lon: -66.9036,
+                severity: 'MONITOR',
+                source: 'Caracas Bureau • Dec 2026',
+                updated: '2026-12-04T04:15:00Z',
+                summary: 'Diplomatic and energy sector updates from Caracas covering regional exports and hemispheric negotiations.',
+                situation: 'Monitoring diplomatic missions and Caribbean shipping lanes.'
+            },
+            {
+                id: 'news-cairo-summit',
+                title: 'Cairo Global South & Red Sea Transit Consultations',
+                category: 'Geopolitics & Diplomacy',
+                lat: 30.0444,
+                lon: 31.2357,
+                severity: 'DIPLOMATIC',
+                source: 'Cairo Desk • Dec 2026',
+                updated: '2026-12-04T03:50:00Z',
+                summary: 'Multilateral talks in Cairo focusing on Suez Canal transit stability, regional mediation, and infrastructure financing.',
+                situation: 'Suez maritime schedule operating under heightened coordination.'
+            },
+            {
+                id: 'news-moscow-apac',
+                title: 'Moscow & Asia-Pacific Cross-Border Visa & Transit Update',
+                category: 'Security & Policy',
+                lat: 55.7558,
+                lon: 37.6173,
+                severity: 'POLICY',
+                source: 'Eurasia Monitor • Dec 2026',
+                updated: '2026-12-04T02:10:00Z',
+                summary: 'Updated cross-border transit and bilateral visa facilitation agreements between Moscow and Asia-Pacific partner states.',
+                situation: 'Border customs checkpoints implementing updated electronic clearance.'
+            },
+            {
+                id: 'news-asean-energy',
+                title: 'Southeast Asia Subsea Grid & Maritime Energy Pact',
+                category: 'Geopolitics & Diplomacy',
+                lat: 1.3521,
+                lon: 103.8198,
+                severity: 'REGIONAL',
+                source: 'Singapore / ASEAN Wire • Dec 2026',
+                updated: '2026-12-03T22:40:00Z',
+                summary: 'ASEAN energy ministers advance cross-border power grid interconnection and maritime LNG corridor protections.',
+                situation: 'Technical working groups finalizing subsea cable routes.'
+            },
+            {
+                id: 'news-friendship-summit',
+                title: 'Friendship Nations Group 2026 Inter-Micronational Forum',
+                category: 'Micronation Summits & News',
+                lat: 51.5074,
+                lon: -0.1278,
+                severity: 'FORUM',
+                source: 'Inter-Micronational Telecom & Press',
+                updated: '2026-12-03T14:05:00Z',
+                summary: 'Coalition of Commonwealth and European micronations reviews joint telecom standards, archival preservation, and mutual aid.',
+                situation: 'Drafting shared archival indexing guidelines.'
+            },
+            {
+                id: 'news-canberra-pacific',
+                title: 'South Pacific Maritime Domain & Telecom Resilience',
+                category: 'Security & Policy',
+                lat: -35.2809,
+                lon: 149.1300,
+                severity: 'ADVISORY',
+                source: 'Oceania Desk • Dec 2026',
+                updated: '2026-12-03T20:15:00Z',
+                summary: 'Regional fisheries monitoring and subsea fiber redundancy initiatives across South Pacific island states.',
+                situation: 'Joint maritime patrol coordination active.'
+            }
+        ];
+
+        let customGlobeNews = [];
+        try {
+            const savedCn = JSON.parse(safeGet(KEYS.CUSTOM_NEWS));
+            if (Array.isArray(savedCn)) customGlobeNews = savedCn;
+        } catch (_) {}
+
+        function isNewsCategory(cat) {
+            return cat === 'Geopolitics & Diplomacy' || cat === 'Micronation Summits & News' || cat === 'Security & Policy';
+        }
+
+        function rebuildAllGlobeNodes() {
+            const baseEvents = SEED_GLOBE_EVENTS.slice();
+            const mnNodes = micronations
+                .filter(m => typeof m.lat === 'number' && !Number.isNaN(m.lat) && typeof m.lon === 'number' && !Number.isNaN(m.lon))
+                .map(m => ({
+                    id: `mn-node-${m.id}`,
+                    title: `${m.name} (${m.status})`,
+                    category: 'Micronation',
+                    lat: Number(m.lat),
+                    lon: Number(m.lon),
+                    severity: m.status.toUpperCase(),
+                    source: `Micronation Tracker (${m.founded || 'N/A'})`,
+                    updated: m.location || 'Coordinates plotted',
+                    summary: `${m.location || 'Specified coordinates'} — ${m.notes || 'Tracked micronation entry.'}`,
+                    situation: `Status: ${m.status} | Founded: ${m.founded || 'N/A'} | Location: ${m.location || `${m.lat}, ${m.lon}`}`
+                }));
+
+            const newsNodes = showGlobeNews ? customGlobeNews.concat(SEED_GLOBE_NEWS) : [];
+            globeEvents = baseEvents.concat(mnNodes, newsNodes);
+        }
+
+        function rebuildMicronationGlobeNodes() {
+            rebuildAllGlobeNodes();
+        }
+
+        const PRIMARY_ADMIN_ACCOUNT = {
+            id: 'MCIA-01',
+            name: 'MCIA-01 Administrator',
+            role: 'Senior Directorate Officer',
+            serviceType: 'Active Duty MCIA Service',
+            pin: 'MEROVANA-SEC-99',
+            status: 'APPROVED',
+            reference: 'MCIA-CMD-001',
+            proof: 'Primary Merovanian Central Intelligence Agency command credential.',
+            submittedAt: '2026-03-25T00:00:00Z',
+            reviewedBy: 'SYSTEM'
+        };
+        const MAX_FAILED_ATTEMPTS = 5;
+
+        const SEED_MICRONATIONS = [
+            {
+                id: 'mn-merovana',
+                name: 'Republic of Merovana',
+                status: 'Active',
+                founded: '2026',
+                location: 'Meriden, Connecticut, USA',
+                lat: 41.5382,
+                lon: -72.8071,
+                notes: 'Sovereign constitutional micronation with 46 active proclamations and independent MCIA operations.'
+            },
+            {
+                id: 'mn-molossia',
+                name: 'Republic of Molossia',
+                status: 'Active',
+                founded: '1977',
+                location: 'Dayton, Nevada, USA',
+                lat: 39.2436,
+                lon: -119.5397,
+                notes: 'Notable North American micronation near Dayton, Nevada.'
+            },
+            {
+                id: 'mn-sealand',
+                name: 'Principality of Sealand',
+                status: 'Active',
+                founded: '1967',
+                location: 'HM Fort Roughs, North Sea',
+                lat: 51.8951,
+                lon: 1.4805,
+                notes: 'Offshore sea fort platform located in the North Sea off Suffolk.'
+            },
+            {
+                id: 'mn-ladonia',
+                name: 'Ladonia',
+                status: 'Active',
+                founded: '1996',
+                location: 'Kullaberg, Skåne, Sweden',
+                lat: 56.2886,
+                lon: 12.5397,
+                notes: 'Coastal micronation proclaimed in southern Sweden.'
+            },
+            {
+                id: 'mn-liberland',
+                name: 'Free Republic of Liberland',
+                status: 'Active',
+                founded: '2015',
+                location: 'Gornja Siga, Danube River',
+                lat: 45.7745,
+                lon: 18.8712,
+                notes: 'Danube riverfront micronational claim between Croatia and Serbia.'
+            }
+        ];
+
+        const SEED_RESOURCES = [
+            {
+                id: 'res-microwiki-country',
+                title: 'MicroWiki — Micronations by Country',
+                category: 'Wikis & Lists',
+                url: 'https://micronations.wiki/wiki/List_of_micronations_by_country',
+                description: 'Comprehensive geographic directory indexing micronations by real-world country and region.'
+            },
+            {
+                id: 'res-microwiki-main',
+                title: 'MicroWiki — Main Encyclopedia',
+                category: 'Wikis & Lists',
+                url: 'https://micronations.wiki/wiki/Main_Page',
+                description: 'Primary collaborative encyclopedia covering micronational history, treaties, summits, and governance.'
+            },
+            {
+                id: 'res-wiki-list',
+                title: 'Wikipedia — List of Micronations',
+                category: 'Directories',
+                url: 'https://en.wikipedia.org/wiki/List_of_micronations',
+                description: 'Reference overview of well-documented historical and contemporary micronations.'
+            },
+            {
+                id: 'res-merovana-archive',
+                title: 'Republic of Merovana — Constitutional Archive',
+                category: 'Archives',
+                url: 'https://sites.google.com/view/merovana/home',
+                description: 'Official Merovanian historical records and constitutional archive.'
+            }
+        ];
+
+        let accounts = [];
+        let reports = [];
+        let auditLog = [];
+        let micronations = [];
+        let resources = [];
+        let activeOfficer = null;
+        let pendingAttachment = { name: '', size: 0, previewText: '' };
+        let lockoutState = { failedAttempts: 0, locked: false, lockedAt: '', lastAttemptId: '' };
+
+        function compactOfficerKey(raw) {
+            return String(raw || '').trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
+        }
+
+        function normalizeOfficerId(raw) {
+            const compact = compactOfficerKey(raw);
+            if (compact === 'MCIA01') return 'MCIA-01';
+            return String(raw || '').trim().toUpperCase().replace(/[^A-Z0-9-]/g, '');
+        }
+
+        try {
+            const parsedAcc = JSON.parse(safeGet(KEYS.ACCOUNTS));
+            accounts = Array.isArray(parsedAcc) && parsedAcc.length > 0
+                ? parsedAcc
+                : [Object.assign({}, PRIMARY_ADMIN_ACCOUNT)];
+        } catch (_) {
+            accounts = [Object.assign({}, PRIMARY_ADMIN_ACCOUNT)];
+        }
+
+        const existingAdminIdx = accounts.findIndex(a => compactOfficerKey(a.id) === 'MCIA01');
+        if (existingAdminIdx < 0) {
+            accounts.unshift(Object.assign({}, PRIMARY_ADMIN_ACCOUNT));
+        } else {
+            accounts[existingAdminIdx].id = 'MCIA-01';
+            if (!accounts[existingAdminIdx].pin) {
+                accounts[existingAdminIdx].pin = PRIMARY_ADMIN_ACCOUNT.pin;
+            }
+            accounts[existingAdminIdx].status = 'APPROVED';
+        }
+
+        try {
+            const r = JSON.parse(safeGet(KEYS.REPORTS));
+            if (Array.isArray(r)) reports = r;
+        } catch (_) {}
+
+        try {
+            const a = JSON.parse(safeGet(KEYS.AUDIT));
+            if (Array.isArray(a)) auditLog = a;
+        } catch (_) {}
+
+        try {
+            const mn = JSON.parse(safeGet(KEYS.MICRONATIONS));
+            micronations = Array.isArray(mn) && mn.length > 0 ? mn : SEED_MICRONATIONS.slice();
+        } catch (_) {
+            micronations = SEED_MICRONATIONS.slice();
+        }
+
+        try {
+            const rs = JSON.parse(safeGet(KEYS.RESOURCES));
+            resources = Array.isArray(rs) && rs.length > 0 ? rs : SEED_RESOURCES.slice();
+        } catch (_) {
+            resources = SEED_RESOURCES.slice();
+        }
+
+        try {
+            const l = JSON.parse(safeGet(KEYS.LOCKOUT));
+            if (l && typeof l === 'object') {
+                lockoutState = {
+                    failedAttempts: Number(l.failedAttempts) || 0,
+                    locked: Boolean(l.locked),
+                    lockedAt: String(l.lockedAt || ''),
+                    lastAttemptId: String(l.lastAttemptId || '')
+                };
+            }
+        } catch (_) {}
+
+        function isSoleAdmin(officer) {
+            return Boolean(officer && compactOfficerKey(officer.id) === 'MCIA01');
+        }
+
+        function getWebhook() {
+            return (safeGet(KEYS.WEBHOOK) || '').trim();
+        }
+
+        function saveState() {
+            safeSet(KEYS.ACCOUNTS, JSON.stringify(accounts));
+            safeSet(KEYS.REPORTS, JSON.stringify(reports));
+            safeSet(KEYS.AUDIT, JSON.stringify(auditLog.slice(0, 120)));
+            safeSet(KEYS.MICRONATIONS, JSON.stringify(micronations));
+            safeSet(KEYS.RESOURCES, JSON.stringify(resources));
+            safeSet(KEYS.LOCKOUT, JSON.stringify(lockoutState));
+        }
+
+        function refreshSyncIndicator() {
+            const url = getWebhook();
+            const dot = document.getElementById('hdr-sync-dot');
+            const txt = document.getElementById('hdr-sync-text');
+            const panelUrl = document.getElementById('audit-panel-webhook-url');
+            const panelBadge = document.getElementById('audit-panel-webhook-status');
+
+            if (panelUrl) {
+                panelUrl.textContent = url || 'No webhook URL configured.';
+            }
+
+            if (!url) {
+                if (dot) dot.style.backgroundColor = '#64748b';
+                if (txt) {
+                    txt.style.color = '#94a3b8';
+                    txt.textContent = 'Not Configured';
+                }
+                if (panelBadge) {
+                    panelBadge.className = 'badge badge-slate mono';
+                    panelBadge.textContent = 'Not Configured';
+                }
                 return;
             }
-            searchStatusBar.classList.remove('hidden');
-            searchQueryDisplay.textContent = query;
-            searchableItems.forEach(el => {
-                const text = el.textContent.toLowerCase();
-                el.style.display = text.includes(q) ? '' : 'none';
-            });
+
+            const failed = reports.filter(r => r.syncStatus === 'Failed').length + auditLog.filter(a => a.syncStatus === 'Failed').length;
+            const pending = reports.filter(r => r.syncStatus === 'Pending').length + auditLog.filter(a => a.syncStatus === 'Pending').length;
+
+            if (failed > 0) {
+                if (dot) dot.style.backgroundColor = '#ef4444';
+                if (txt) {
+                    txt.style.color = '#fca5a5';
+                    txt.textContent = `Failed (${failed})`;
+                }
+                if (panelBadge) {
+                    panelBadge.className = 'badge badge-failed mono';
+                    panelBadge.textContent = `Failed (${failed})`;
+                }
+            } else if (pending > 0) {
+                if (dot) dot.style.backgroundColor = '#f59e0b';
+                if (txt) {
+                    txt.style.color = '#fcd34d';
+                    txt.textContent = `Syncing (${pending})`;
+                }
+                if (panelBadge) {
+                    panelBadge.className = 'badge badge-pending mono';
+                    panelBadge.textContent = `Syncing (${pending})`;
+                }
+            } else {
+                if (dot) dot.style.backgroundColor = '#10b981';
+                if (txt) {
+                    txt.style.color = '#6ee7b7';
+                    txt.textContent = 'Connected';
+                }
+                if (panelBadge) {
+                    panelBadge.className = 'badge badge-synced mono';
+                    panelBadge.textContent = 'Connected';
+                }
+            }
         }
 
-        if (searchInput) {
-            searchInput.addEventListener('input', (e) => applySearchFilter(e.target.value));
-        }
-        if (resetSearchBtn) {
-            resetSearchBtn.addEventListener('click', () => {
-                searchInput.value = '';
-                applySearchFilter('');
-            });
+        async function postSheetPayload(payload) {
+            const url = getWebhook();
+            if (!url) return false;
+            try {
+                await fetch(url, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify(payload)
+                });
+                return true;
+            } catch (_) {
+                return false;
+            }
         }
 
-        // Mailto Form Handler
-        const contactForm = document.getElementById('citizen-contact-form');
-        if (contactForm) {
-            contactForm.addEventListener('submit', (e) => {
+        function statusBadgeHtml(status) {
+            if (status === 'Synced') return `<span class="badge badge-synced">&#9679; Synced</span>`;
+            if (status === 'Pending') return `<span class="badge badge-pending">&#9676; Pending</span>`;
+            return `<span class="badge badge-failed">&#10005; Failed</span>`;
+        }
+
+        /* =====================================================================
+           4. SIGN-IN, LOCKOUT RESET, CREATE ACCOUNT & MCIA-01 CONSOLE
+           ===================================================================== */
+        function fillMcia01Credentials() {
+            if (lockoutState.locked) return;
+            const adminAcc = accounts.find(a => compactOfficerKey(a.id) === 'MCIA01') || PRIMARY_ADMIN_ACCOUNT;
+            const idEl = document.getElementById('login-id');
+            const passEl = document.getElementById('login-pass');
+            if (idEl) idEl.value = 'MCIA-01';
+            if (passEl) passEl.value = String(adminAcc.pin || PRIMARY_ADMIN_ACCOUNT.pin);
+            recordAction('FILLED MCIA-01 CREDENTIALS');
+        }
+
+        function updateAttemptCounterUi() {
+            const label = document.getElementById('attempt-counter-label');
+            if (label) {
+                label.textContent = `Failed attempts: ${Math.min(lockoutState.failedAttempts, MAX_FAILED_ATTEMPTS)} / ${MAX_FAILED_ATTEMPTS}`;
+            }
+        }
+
+        function applyLockoutState() {
+            updateAttemptCounterUi();
+            const lockoutView = document.getElementById('lockout-view');
+            const authCard = document.getElementById('auth-card');
+            const tsEl = document.getElementById('lockout-timestamp');
+            const idEl = document.getElementById('lockout-last-id');
+
+            if (!lockoutState.locked) {
+                if (lockoutView) lockoutView.classList.add('hidden');
+                if (authCard) authCard.classList.remove('hidden');
+                return;
+            }
+
+            if (authCard) authCard.classList.add('hidden');
+            if (lockoutView) lockoutView.classList.remove('hidden');
+            if (tsEl) tsEl.textContent = `LOCKED UTC: ${lockoutState.lockedAt || new Date().toISOString()}`;
+            if (idEl) idEl.textContent = `LAST ATTEMPTED ID: ${lockoutState.lastAttemptId || 'UNKNOWN'}`;
+            recordAction('PERMANENT_LOCKOUT_5_OF_5 ENFORCED');
+        }
+
+        function resetLockoutCounter() {
+            lockoutState = { failedAttempts: 0, locked: false, lockedAt: '', lastAttemptId: '' };
+            saveState();
+            applyLockoutState();
+            const errEl = document.getElementById('signin-error');
+            if (errEl) errEl.classList.add('hidden');
+            notify('Attempt counter reset.', 'info');
+            recordAction('RESET LOCKOUT COUNTER');
+        }
+
+        function switchAuthMode(mode) {
+            if (lockoutState.locked) return;
+            const signinForm = document.getElementById('signin-form');
+            const registerForm = document.getElementById('register-form');
+            const signinTab = document.getElementById('mode-signin-btn');
+            const registerTab = document.getElementById('mode-register-btn');
+
+            if (mode === 'register') {
+                signinForm.classList.add('hidden');
+                registerForm.classList.remove('hidden');
+                signinTab.classList.remove('active');
+                registerTab.classList.add('active');
+                recordAction('OPENED CREATE ACCOUNT FORM');
+            } else {
+                registerForm.classList.add('hidden');
+                signinForm.classList.remove('hidden');
+                registerTab.classList.remove('active');
+                signinTab.classList.add('active');
+                recordAction('OPENED SIGN-IN FORM');
+            }
+        }
+
+        function handleProofFileSelect(event) {
+            if (lockoutState.locked) return;
+            const file = event.target.files && event.target.files[0];
+            const label = document.getElementById('reg-file-label');
+            if (!file) {
+                pendingAttachment = { name: '', size: 0, previewText: '' };
+                if (label) label.textContent = 'Text, document, or image verification file via FileReader.';
+                return;
+            }
+            const kb = Math.max(1, Math.round(file.size / 1024));
+            pendingAttachment = { name: file.name, size: file.size, previewText: '' };
+            if (label) label.textContent = `Attached: ${file.name} (${kb} KB)`;
+            recordAction(`ATTACHED PROOF FILE: ${file.name}`);
+
+            if (typeof FileReader !== 'undefined') {
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    const res = String(e.target && e.target.result ? e.target.result : '');
+                    pendingAttachment.previewText = (file.type && file.type.startsWith('text/'))
+                        ? res.slice(0, 300)
+                        : `[${file.type || 'FILE'} // ${file.size} bytes]`;
+                };
+                try {
+                    if (file.type && file.type.startsWith('text/')) reader.readAsText(file);
+                    else reader.readAsDataURL(file);
+                } catch (_) {}
+            }
+        }
+
+        async function handleRegisterSubmit(event) {
+            if (event) event.preventDefault();
+            if (lockoutState.locked) return false;
+
+            const errEl = document.getElementById('reg-error');
+            const okEl = document.getElementById('reg-success');
+            errEl.classList.add('hidden');
+            okEl.classList.add('hidden');
+
+            const name = (document.getElementById('reg-name').value || '').trim();
+            const normId = normalizeOfficerId(document.getElementById('reg-handle').value);
+            const role = document.getElementById('reg-division').value;
+            const serviceType = document.getElementById('reg-service-type').value;
+            const ref = (document.getElementById('reg-ref').value || '').trim();
+            const proof = (document.getElementById('reg-proof').value || '').trim();
+            const pass = (document.getElementById('reg-pass').value || '').trim();
+            const passConfirm = (document.getElementById('reg-pass-confirm').value || '').trim();
+
+            if (!name || !normId) {
+                errEl.textContent = 'Enter Full Name and Officer ID / Handle.';
+                errEl.classList.remove('hidden');
+                return false;
+            }
+            if (compactOfficerKey(normId) === 'MCIA01') {
+                errEl.textContent = 'ID MCIA-01 is reserved.';
+                errEl.classList.remove('hidden');
+                return false;
+            }
+            if (!ref) {
+                errEl.textContent = 'Enter Credential / Order Reference ID.';
+                errEl.classList.remove('hidden');
+                return false;
+            }
+            if (!proof || proof.length < 10) {
+                errEl.textContent = 'Enter Service Proof (at least 10 characters).';
+                errEl.classList.remove('hidden');
+                return false;
+            }
+            if (!pass || pass.length < 4) {
+                errEl.textContent = 'Passcode must be at least 4 characters.';
+                errEl.classList.remove('hidden');
+                return false;
+            }
+            if (pass !== passConfirm) {
+                errEl.textContent = 'Passcodes do not match.';
+                errEl.classList.remove('hidden');
+                return false;
+            }
+
+            const existingIdx = accounts.findIndex(a => compactOfficerKey(a.id) === compactOfficerKey(normId));
+            const record = {
+                id: normId,
+                name,
+                role,
+                serviceType,
+                pin: pass,
+                status: 'PENDING_APPROVAL',
+                reference: ref,
+                proof,
+                attachmentName: pendingAttachment.name || '',
+                attachmentSummary: pendingAttachment.previewText || '',
+                submittedAt: new Date().toISOString(),
+                reviewedBy: ''
+            };
+
+            if (existingIdx >= 0) accounts[existingIdx] = record;
+            else accounts.push(record);
+            saveState();
+            renderApprovalsQueue();
+
+            document.getElementById('reg-name').value = '';
+            document.getElementById('reg-handle').value = '';
+            document.getElementById('reg-ref').value = '';
+            document.getElementById('reg-proof').value = '';
+            document.getElementById('reg-pass').value = '';
+            document.getElementById('reg-pass-confirm').value = '';
+            const fileInp = document.getElementById('reg-file');
+            if (fileInp) fileInp.value = '';
+            pendingAttachment = { name: '', size: 0, previewText: '' };
+            document.getElementById('reg-file-label').textContent = 'Text, document, or image verification file via FileReader.';
+
+            okEl.innerHTML = `Account <strong>${escHtml(name)}</strong> (<span class="mono">${escHtml(normId)}</span>) set to <span class="mono"><strong>PENDING_APPROVAL</strong></span>.`;
+            okEl.classList.remove('hidden');
+            notify(`Account ${normId} saved (PENDING_APPROVAL).`, 'success');
+            recordAction(`CREATED ACCOUNT ${normId} [PENDING_APPROVAL]`);
+
+            if (getWebhook()) {
+                await postSheetPayload({
+                    type: 'access_log',
+                    Timestamp: record.submittedAt,
+                    Officer_Name: `${normId} (${name})`,
+                    Rank_Role: `${role} // ${serviceType}`,
+                    Action: `ACCOUNT_REGISTERED_PENDING_APPROVAL [REF:${ref}]`
+                });
+            }
+            return false;
+        }
+
+        function checkApplicationStatus() {
+            if (lockoutState.locked) return;
+            const q = compactOfficerKey(document.getElementById('status-lookup-input').value);
+            const out = document.getElementById('status-lookup-result');
+            if (!q) {
+                out.textContent = 'Enter an Officer ID / Handle.';
+                return;
+            }
+            const found = accounts.find(a => compactOfficerKey(a.id) === q);
+            if (!found) {
+                out.innerHTML = `No application found for <span class="mono">${escHtml(q)}</span>.`;
+                recordAction(`STATUS LOOKUP: ${q} NOT FOUND`);
+                return;
+            }
+            out.innerHTML = `<span class="mono"><strong>${escHtml(found.id)}</strong></span> (${escHtml(found.name)}) &mdash; <span class="mono"><strong>${escHtml(found.status)}</strong></span>${found.reviewedBy ? ` &bull; <span class="mono">${escHtml(found.reviewedBy)}</span>` : ''}.`;
+            recordAction(`STATUS LOOKUP: ${found.id} -> ${found.status}`);
+        }
+
+        function showPortal(officer) {
+            activeOfficer = officer;
+            document.getElementById('hdr-officer-id').textContent = officer.id;
+            document.getElementById('hdr-officer-name').textContent = officer.name;
+            document.getElementById('hdr-officer-role').textContent = officer.role;
+            document.getElementById('signin-view').style.display = 'none';
+            document.getElementById('app-view').style.display = 'flex';
+            renderApprovalsQueue();
+            renderMicronations();
+            renderResources();
+            resizeGlobeCanvas();
+        }
+
+        function showSignIn() {
+            activeOfficer = null;
+            document.getElementById('signin-error').classList.add('hidden');
+            document.getElementById('app-view').style.display = 'none';
+            document.getElementById('signin-view').style.display = 'flex';
+            applyLockoutState();
+        }
+
+        async function logAuditEvent(officerId, name, role, action) {
+            const item = {
+                id: 'aud_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+                timestamp: new Date().toISOString(),
+                officerId: officerId,
+                officerName: `${officerId} (${name})`,
+                role: role,
+                action: action,
+                syncStatus: getWebhook() ? 'Pending' : 'Failed'
+            };
+            auditLog.unshift(item);
+            saveState();
+            renderAuditLog();
+            refreshSyncIndicator();
+
+            if (getWebhook()) {
+                await syncAuditEntry(item.id, true);
+            }
+        }
+
+        async function syncAuditEntry(id, silent = false) {
+            const entry = auditLog.find(a => a.id === id);
+            if (!entry) return;
+            if (!getWebhook()) {
+                if (!silent) notify('Configure a Google Sheets Webhook URL first.', 'warn');
+                return;
+            }
+            entry.syncStatus = 'Pending';
+            renderAuditLog();
+            refreshSyncIndicator();
+
+            const ok = await postSheetPayload({
+                type: 'access_log',
+                Timestamp: entry.timestamp,
+                Officer_Name: entry.officerName,
+                Rank_Role: entry.role,
+                Action: entry.action
+            });
+
+            entry.syncStatus = ok ? 'Synced' : 'Failed';
+            saveState();
+            renderAuditLog();
+            refreshSyncIndicator();
+            if (!silent) notify(ok ? 'Audit entry synced.' : 'Sync failed.', ok ? 'success' : 'warn');
+        }
+
+        async function registerFailedSignInAttempt(attemptedId, reasonMsg) {
+            lockoutState.failedAttempts = (Number(lockoutState.failedAttempts) || 0) + 1;
+            lockoutState.lastAttemptId = attemptedId || 'UNKNOWN';
+            updateAttemptCounterUi();
+
+            const errEl = document.getElementById('signin-error');
+            if (lockoutState.failedAttempts >= MAX_FAILED_ATTEMPTS) {
+                lockoutState.locked = true;
+                lockoutState.lockedAt = new Date().toISOString();
+                saveState();
+                applyLockoutState();
+                await logAuditEvent(
+                    attemptedId || 'UNKNOWN',
+                    'Unauthenticated Terminal',
+                    'Security Lockout',
+                    'PERMANENT_LOCKOUT_5_OF_5'
+                );
+                return false;
+            }
+
+            saveState();
+            const remaining = MAX_FAILED_ATTEMPTS - lockoutState.failedAttempts;
+            if (errEl) {
+                errEl.textContent = `${reasonMsg} (${lockoutState.failedAttempts}/${MAX_FAILED_ATTEMPTS}; ${remaining} remaining).`;
+                errEl.classList.remove('hidden');
+            }
+            recordAction(`FAILED SIGN-IN ${lockoutState.failedAttempts}/${MAX_FAILED_ATTEMPTS}`);
+            return false;
+        }
+
+        async function handleSignInSubmit(event) {
+            if (event) event.preventDefault();
+            if (lockoutState.locked) {
+                applyLockoutState();
+                return false;
+            }
+
+            const errEl = document.getElementById('signin-error');
+            const rawInput = (document.getElementById('login-id').value || '').trim();
+            const compactId = compactOfficerKey(rawInput);
+            const normId = normalizeOfficerId(rawInput);
+            const pass = (document.getElementById('login-pass').value || '').trim();
+            const remember = document.getElementById('remember-session').checked;
+
+            if (!compactId) {
+                return await registerFailedSignInAttempt('EMPTY_ID', 'Officer ID / Handle is required');
+            }
+            if (!pass) {
+                return await registerFailedSignInAttempt(normId || compactId, 'Passcode is required');
+            }
+
+            if (compactId === 'MCIA01') {
+                const adminAcc = accounts.find(a => compactOfficerKey(a.id) === 'MCIA01') || PRIMARY_ADMIN_ACCOUNT;
+                const validPin = String(adminAcc.pin || PRIMARY_ADMIN_ACCOUNT.pin).trim();
+                if (pass !== validPin) {
+                    return await registerFailedSignInAttempt('MCIA-01', 'Invalid credentials');
+                }
+
+                lockoutState.failedAttempts = 0;
+                saveState();
+                updateAttemptCounterUi();
+                errEl.classList.add('hidden');
+
+                const officer = {
+                    id: 'MCIA-01',
+                    name: adminAcc.name || 'MCIA-01 Administrator',
+                    role: adminAcc.role || 'Senior Directorate Officer'
+                };
+                if (remember) safeSet(KEYS.SESSION, JSON.stringify(officer));
+                else safeRemove(KEYS.SESSION);
+
+                showPortal(officer);
+                notify(`Signed in as ${officer.id}`, 'success');
+                recordAction('SIGNED IN AS MCIA-01');
+                await logAuditEvent(officer.id, officer.name, officer.role, 'SIGN_IN');
+                return false;
+            }
+
+            const foundAcc = accounts.find(a => compactOfficerKey(a.id) === compactId);
+            if (!foundAcc) {
+                return await registerFailedSignInAttempt(normId || compactId, 'Account not found or invalid credentials');
+            }
+            if (foundAcc.status === 'PENDING_APPROVAL') {
+                errEl.textContent = `Account ${foundAcc.id} is PENDING_APPROVAL.`;
+                errEl.classList.remove('hidden');
+                recordAction(`BLOCKED PENDING ACCOUNT ${foundAcc.id}`);
+                return false;
+            }
+            if (foundAcc.status === 'REJECTED') {
+                return await registerFailedSignInAttempt(foundAcc.id, `Account ${foundAcc.id} is REJECTED`);
+            }
+            if (pass !== String(foundAcc.pin || '').trim()) {
+                return await registerFailedSignInAttempt(foundAcc.id, 'Invalid credentials');
+            }
+
+            lockoutState.failedAttempts = 0;
+            saveState();
+            updateAttemptCounterUi();
+            errEl.classList.add('hidden');
+
+            const officer = {
+                id: foundAcc.id,
+                name: foundAcc.name,
+                role: foundAcc.role || 'Intelligence Analyst'
+            };
+            if (remember) safeSet(KEYS.SESSION, JSON.stringify(officer));
+            else safeRemove(KEYS.SESSION);
+
+            showPortal(officer);
+            notify(`Signed in as ${officer.id}`, 'success');
+            recordAction(`SIGNED IN AS ${officer.id}`);
+            await logAuditEvent(officer.id, officer.name, officer.role, 'SIGN_IN');
+            return false;
+        }
+
+        async function handleSignOut() {
+            const prev = activeOfficer;
+            safeRemove(KEYS.SESSION);
+            showSignIn();
+            notify('Signed out.', 'info');
+            recordAction('SIGNED OUT');
+            if (prev) {
+                await logAuditEvent(prev.id, prev.name, prev.role, 'SIGN_OUT');
+            }
+        }
+
+        function renderApprovalsQueue() {
+            const restrictedCard = document.getElementById('approvals-restricted-card');
+            const adminPanel = document.getElementById('approvals-admin-panel');
+            const listContainer = document.getElementById('approvals-list-container');
+            const countSpan = document.getElementById('approvals-count');
+            const badgeSpan = document.getElementById('pending-approvals-badge');
+
+            const pendingApplicants = accounts.filter(a => compactOfficerKey(a.id) !== 'MCIA01' && a.status === 'PENDING_APPROVAL');
+            if (badgeSpan) badgeSpan.textContent = String(pendingApplicants.length);
+
+            if (!isSoleAdmin(activeOfficer)) {
+                if (restrictedCard) restrictedCard.classList.remove('hidden');
+                if (adminPanel) adminPanel.classList.add('hidden');
+                return;
+            }
+
+            if (restrictedCard) restrictedCard.classList.add('hidden');
+            if (adminPanel) adminPanel.classList.remove('hidden');
+
+            const applicants = accounts.filter(a => compactOfficerKey(a.id) !== 'MCIA01');
+            if (countSpan) countSpan.textContent = String(applicants.length);
+
+            if (!listContainer) return;
+            if (applicants.length === 0) {
+                listContainer.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-state-title">No accounts in queue</div>
+                        <div class="empty-state-sub">Submitted registrations appear here.</div>
+                    </div>
+                `;
+                return;
+            }
+
+            listContainer.innerHTML = applicants.map(acc => {
+                let stBadge = `<span class="badge badge-pending mono">PENDING_APPROVAL</span>`;
+                if (acc.status === 'APPROVED') stBadge = `<span class="badge badge-synced mono">APPROVED</span>`;
+                if (acc.status === 'REJECTED') stBadge = `<span class="badge badge-failed mono">REJECTED</span>`;
+
+                return `
+                    <article class="report-item">
+                        <div class="report-item-top">
+                            <div>
+                                <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+                                    <span class="badge badge-blue mono">${escHtml(acc.id)}</span>
+                                    <span class="badge badge-slate">${escHtml(acc.role)}</span>
+                                    ${acc.serviceType ? `<span class="badge badge-slate">${escHtml(acc.serviceType)}</span>` : ''}
+                                    ${stBadge}
+                                </div>
+                                <h3 class="report-title">${escHtml(acc.name)}</h3>
+                            </div>
+                            <span class="mono" style="font-size:11px; color:var(--text-muted);">${escHtml(acc.submittedAt)}</span>
+                        </div>
+
+                        <div class="report-summary-box">
+                            <strong>Ref:</strong> <span class="mono">${escHtml(acc.reference || 'N/A')}</span>
+                            ${acc.attachmentName ? ` &bull; <strong>File:</strong> <span class="mono">${escHtml(acc.attachmentName)}</span>` : ''}
+                        </div>
+
+                        <div class="report-body">${escHtml(acc.proof)}</div>
+
+                        <div class="report-footer">
+                            <span class="mono" style="font-size:11px;">${acc.reviewedBy ? `Reviewed by ${escHtml(acc.reviewedBy)}` : 'Awaiting decision'}</span>
+                            <div class="btn-group">
+                                <button type="button" class="btn btn-success btn-sm" onclick="decideAccount('${escHtml(acc.id)}', 'APPROVED')">Approve</button>
+                                <button type="button" class="btn btn-danger-outline btn-sm" onclick="decideAccount('${escHtml(acc.id)}', 'REJECTED')">Reject</button>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        async function decideAccount(accountId, decision) {
+            if (!isSoleAdmin(activeOfficer)) {
+                notify('Restricted to MCIA-01.', 'warn');
+                return;
+            }
+            const acc = accounts.find(a => compactOfficerKey(a.id) === compactOfficerKey(accountId));
+            if (!acc) return;
+            acc.status = decision;
+            acc.reviewedBy = 'MCIA-01';
+            saveState();
+            renderApprovalsQueue();
+            notify(`${acc.id} -> ${decision}`, decision === 'APPROVED' ? 'success' : 'warn');
+            recordAction(`${decision} ACCOUNT ${acc.id}`);
+            await logAuditEvent(activeOfficer.id, activeOfficer.name, activeOfficer.role, `ACCOUNT_${decision}_${acc.id}`);
+        }
+
+        async function rotateAdminPasscode() {
+            if (!isSoleAdmin(activeOfficer)) {
+                notify('Restricted to MCIA-01.', 'warn');
+                return;
+            }
+            const p1 = (document.getElementById('admin-new-pass').value || '').trim();
+            const p2 = (document.getElementById('admin-confirm-pass').value || '').trim();
+            const st = document.getElementById('admin-rotate-status');
+
+            if (p1.length < 6) {
+                if (st) st.textContent = 'Minimum 6 characters required.';
+                notify('Minimum 6 characters required.', 'warn');
+                return;
+            }
+            if (p1 !== p2) {
+                if (st) st.textContent = 'Passcodes do not match.';
+                notify('Passcodes do not match.', 'warn');
+                return;
+            }
+
+            const idx = accounts.findIndex(a => compactOfficerKey(a.id) === 'MCIA01');
+            if (idx >= 0) accounts[idx].pin = p1;
+            else accounts.unshift(Object.assign({}, PRIMARY_ADMIN_ACCOUNT, { pin: p1 }));
+            saveState();
+
+            document.getElementById('admin-new-pass').value = '';
+            document.getElementById('admin-confirm-pass').value = '';
+            if (st) st.textContent = `Rotated at ${new Date().toISOString().slice(11, 19)}Z`;
+            notify('MCIA-01 passcode rotated.', 'success');
+            recordAction('ROTATED MCIA-01 PASSCODE');
+            await logAuditEvent(activeOfficer.id, activeOfficer.name, activeOfficer.role, 'ADMIN_PASSCODE_ROTATED');
+        }
+
+        /* =====================================================================
+           5. TAB SWITCHING & GOOGLE SHEETS WEBHOOK MODAL
+           ===================================================================== */
+        function switchTab(panelId) {
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.getAttribute('data-target') === panelId);
+            });
+            document.querySelectorAll('.tab-panel').forEach(panel => {
+                panel.classList.toggle('hidden', panel.id !== panelId);
+            });
+            recordAction(`SWITCHED TO ${panelId.toUpperCase()}`);
+            if (panelId === 'panel-ops') resizeGlobeCanvas();
+            if (panelId === 'panel-approvals') renderApprovalsQueue();
+            if (panelId === 'panel-micronations') {
+                renderMicronations();
+                renderResources();
+            }
+        }
+
+        function openSheetsModal() {
+            const modal = document.getElementById('sheets-modal');
+            const inp = document.getElementById('webhook-url-input');
+            const msg = document.getElementById('webhook-test-msg');
+            if (inp) inp.value = getWebhook();
+            if (msg) msg.classList.add('hidden');
+            if (modal) modal.classList.remove('hidden');
+            recordAction('OPENED GOOGLE SHEETS CONFIG MODAL');
+        }
+
+        function closeSheetsModal() {
+            const modal = document.getElementById('sheets-modal');
+            if (modal) modal.classList.add('hidden');
+        }
+
+        function saveWebhookUrl() {
+            const inp = document.getElementById('webhook-url-input');
+            const msg = document.getElementById('webhook-test-msg');
+            const val = (inp.value || '').trim();
+            if (val && !val.startsWith('https://')) {
+                msg.textContent = 'Webhook URL must begin with https://';
+                msg.style.backgroundColor = 'var(--status-red-bg)';
+                msg.style.color = 'var(--status-red)';
+                msg.classList.remove('hidden');
+                return;
+            }
+            safeSet(KEYS.WEBHOOK, val);
+            refreshSyncIndicator();
+            msg.textContent = val ? 'Webhook URL saved.' : 'Webhook URL cleared.';
+            msg.style.backgroundColor = 'var(--status-green-bg)';
+            msg.style.color = 'var(--status-green)';
+            msg.classList.remove('hidden');
+            notify(val ? 'Google Sheets webhook saved.' : 'Webhook disconnected.', 'success');
+            recordAction(val ? 'SAVED SHEETS WEBHOOK' : 'CLEARED SHEETS WEBHOOK');
+        }
+
+        function clearWebhookUrl() {
+            safeRemove(KEYS.WEBHOOK);
+            const inp = document.getElementById('webhook-url-input');
+            if (inp) inp.value = '';
+            refreshSyncIndicator();
+            notify('Google Sheets webhook disconnected.', 'info');
+            recordAction('DISCONNECTED SHEETS WEBHOOK');
+        }
+
+        async function testWebhookConnection() {
+            const inp = document.getElementById('webhook-url-input');
+            if (inp && inp.value.trim()) {
+                safeSet(KEYS.WEBHOOK, inp.value.trim());
+                refreshSyncIndicator();
+            }
+            const msg = document.getElementById('webhook-test-msg');
+            const url = getWebhook();
+            if (!url) {
+                notify('Enter a Google Sheets Web App URL first.', 'warn');
+                return;
+            }
+            const ok = await postSheetPayload({
+                type: 'access_log',
+                Timestamp: new Date().toISOString(),
+                Officer_Name: activeOfficer ? `${activeOfficer.id} (${activeOfficer.name})` : 'MCIA-01',
+                Rank_Role: activeOfficer ? activeOfficer.role : 'Senior Directorate Officer',
+                Action: 'WEBHOOK_TEST_PING'
+            });
+            if (msg) {
+                msg.textContent = ok ? 'Test payload dispatched to Google Sheets endpoint.' : 'Unable to reach webhook endpoint.';
+                msg.style.backgroundColor = ok ? 'var(--status-green-bg)' : 'var(--status-red-bg)';
+                msg.style.color = ok ? 'var(--status-green)' : 'var(--status-red)';
+                msg.classList.remove('hidden');
+            }
+            notify(ok ? 'Webhook test ping sent.' : 'Webhook test failed.', ok ? 'success' : 'warn');
+            recordAction('SENT WEBHOOK TEST PING');
+        }
+
+        /* =====================================================================
+           6. OSIRIS 14-LAYER TERMINAL CONFIGURATOR
+           ===================================================================== */
+        const OSIRIS_BASE_URL = 'https://www.osirisai.live/';
+        const OSIRIS_LAYERS = [
+            { id: 'maritime', label: 'maritime', domain: 'Commercial Vessel AIS' },
+            { id: 'satellites', label: 'satellites', domain: 'Orbital Tracking' },
+            { id: 'cctv', label: 'cctv', domain: 'Public Camera Nodes' },
+            { id: 'cctv_previews', label: 'cctv_previews', domain: 'Camera Thumbnails' },
+            { id: 'live_news', label: 'live_news', domain: 'Live Broadcast Feeds' },
+            { id: 'earthquakes', label: 'earthquakes', domain: 'Seismic Telemetry' },
+            { id: 'global_incidents', label: 'global_incidents', domain: 'Global Event Feed' },
+            { id: 'day_night', label: 'day_night', domain: 'Solar Terminator' },
+            { id: 'cables', label: 'cables', domain: 'Submarine Fiber Trunks' },
+            { id: 'sdk_sea', label: 'sdk_sea', domain: 'Maritime SDK Layer' },
+            { id: 'sdk_air', label: 'sdk_air', domain: 'Aviation SDK Layer' },
+            { id: 'sdk_naval', label: 'sdk_naval', domain: 'Naval SDK Layer' },
+            { id: 'wind_controls', label: 'wind_controls', domain: 'Wind Vector Overlay' },
+            { id: 'rain_controls', label: 'rain_controls', domain: 'Precipitation Overlay' }
+        ];
+
+        const OSIRIS_PRESETS = {
+            full: OSIRIS_LAYERS.map(l => l.id),
+            maritime: ['maritime', 'cables', 'sdk_sea', 'sdk_naval', 'day_night'],
+            air: ['satellites', 'sdk_air', 'wind_controls', 'rain_controls', 'day_night'],
+            incidents: ['global_incidents', 'live_news', 'earthquakes', 'cctv', 'cctv_previews'],
+            clear: []
+        };
+
+        function buildLayersGrid() {
+            const grid = document.getElementById('layers-grid');
+            if (!grid) return;
+            grid.innerHTML = OSIRIS_LAYERS.map((layer, idx) => `
+                <label class="layer-item">
+                    <input type="checkbox" class="osiris-layer-cb" value="${layer.id}" checked onchange="syncOsirisUrl()">
+                    <div>
+                        <span class="layer-code">${idx + 1}. ${layer.label}</span>
+                        <span class="layer-domain">${layer.domain}</span>
+                    </div>
+                </label>
+            `).join('');
+            syncOsirisUrl();
+        }
+
+        function getSelectedOsirisLayers() {
+            return Array.from(document.querySelectorAll('.osiris-layer-cb:checked')).map(cb => cb.value);
+        }
+
+        function buildOsirisUrl(layers) {
+            if (!layers || layers.length === 0) return OSIRIS_BASE_URL;
+            return `${OSIRIS_BASE_URL}?layers=${layers.join(',')}`;
+        }
+
+        function syncOsirisUrl() {
+            const selected = getSelectedOsirisLayers();
+            const url = buildOsirisUrl(selected);
+            const out = document.getElementById('osiris-url-output');
+            const badge = document.getElementById('active-layer-badge');
+            const note = document.getElementById('layer-load-note');
+            const openBtn = document.getElementById('open-custom-osiris-btn');
+            const fbLink = document.getElementById('iframe-fallback-link');
+            const iframe = document.getElementById('osiris-iframe');
+            const previewWrap = document.getElementById('embedded-preview-wrap');
+
+            if (out) out.value = url;
+            if (badge) badge.textContent = `${selected.length} / ${OSIRIS_LAYERS.length} Layers Active`;
+            if (note) note.textContent = selected.length === 0 ? 'Default base map' : `${selected.length} layer(s) in query`;
+            if (openBtn) openBtn.href = url;
+            if (fbLink) fbLink.href = url;
+            if (iframe && previewWrap && !previewWrap.classList.contains('hidden')) {
+                iframe.src = url;
+            }
+        }
+
+        function applyOsirisPreset(presetKey, clickedBtn) {
+            const targetLayers = OSIRIS_PRESETS[presetKey] || [];
+            document.querySelectorAll('.osiris-layer-cb').forEach(cb => {
+                cb.checked = targetLayers.includes(cb.value);
+            });
+            document.querySelectorAll('.preset-btn').forEach(btn => {
+                if (btn.getAttribute('data-preset') !== 'clear') {
+                    btn.classList.remove('btn-primary');
+                    btn.classList.add('btn-secondary');
+                }
+            });
+            if (clickedBtn && presetKey !== 'clear') {
+                clickedBtn.classList.remove('btn-secondary');
+                clickedBtn.classList.add('btn-primary');
+            }
+            syncOsirisUrl();
+            notify(`Preset "${presetKey}" (${targetLayers.length} layers)`, 'info');
+            recordAction(`APPLIED OSIRIS PRESET ${presetKey.toUpperCase()}`);
+        }
+
+        function copyOsirisUrl() {
+            const out = document.getElementById('osiris-url-output');
+            if (out) copyToClipboard(out.value, 'OSIRIS Layer URL');
+        }
+
+        function toggleOsirisPreview() {
+            const wrap = document.getElementById('embedded-preview-wrap');
+            const iframe = document.getElementById('osiris-iframe');
+            const out = document.getElementById('osiris-url-output');
+            if (!wrap || !iframe) return;
+            const willShow = wrap.classList.contains('hidden');
+            wrap.classList.toggle('hidden', !willShow);
+            if (willShow && out) iframe.src = out.value;
+            recordAction(willShow ? 'OPENED OSIRIS EMBEDDED VIEWPORT' : 'CLOSED OSIRIS EMBEDDED VIEWPORT');
+        }
+
+        /* =====================================================================
+           7. SOLID OPAQUE 3D EARTH GLOBE (TOPOJSON + OFFLINE BORDERS, LABELS,
+              RIGHT-HANDED PROJECTION & NON-MIRRORING focusGlobeOn(lat, lon))
+           ===================================================================== */
+        const OFFLINE_WORLD_COUNTRIES = [
+            {
+                name: 'Canada', labelLat: 56.5, labelLon: -106.0,
+                rings: [[[-141, 69.6], [-136, 69.2], [-128, 70.5], [-115, 73.2], [-96, 71.8], [-82, 68.5], [-78, 62.5], [-79, 54.6], [-72, 51.2], [-64, 50.2], [-55.5, 51.4], [-52.6, 47.5], [-60.5, 45.8], [-66.8, 44.8], [-71.5, 45.0], [-79.0, 43.2], [-83.0, 45.8], [-89.5, 48.0], [-95.2, 49.0], [-110.0, 49.0], [-123.0, 49.0], [-125.0, 49.8], [-133.5, 55.0], [-139.0, 60.0], [-141.0, 60.3]]]
+            },
+            {
+                name: 'United States', labelLat: 39.5, labelLon: -98.5,
+                rings: [
+                    [[-124.7, 48.4], [-124.2, 42.0], [-122.4, 37.8], [-117.1, 32.5], [-111.0, 31.3], [-106.5, 31.8], [-103.0, 29.0], [-97.1, 26.0], [-93.8, 29.7], [-89.2, 29.1], [-84.0, 30.1], [-82.7, 27.7], [-80.1, 25.2], [-81.3, 28.0], [-81.0, 31.0], [-75.5, 35.2], [-76.0, 39.2], [-74.0, 40.5], [-70.0, 41.7], [-67.0, 45.1], [-71.5, 45.0], [-79.0, 43.2], [-83.0, 45.8], [-89.5, 48.0], [-95.2, 49.0], [-110.0, 49.0], [-123.0, 49.0]],
+                    [[-168.0, 65.6], [-162.0, 68.5], [-156.5, 71.3], [-141.0, 69.6], [-141.0, 60.3], [-152.0, 59.5], [-160.5, 55.2], [-165.5, 54.6], [-166.5, 60.5]]
+                ]
+            },
+            {
+                name: 'Mexico', labelLat: 23.6, labelLon: -102.5,
+                rings: [[[-117.1, 32.5], [-114.7, 31.8], [-111.0, 31.3], [-106.5, 31.8], [-103.0, 29.0], [-97.1, 26.0], [-96.1, 19.2], [-92.2, 18.4], [-90.4, 21.3], [-87.0, 21.2], [-88.3, 17.8], [-92.2, 14.7], [-95.0, 16.0], [-105.3, 20.6], [-109.5, 23.0], [-114.2, 27.5], [-116.8, 31.8]]]
+            },
+            {
+                name: 'Central America', labelLat: 13.5, labelLon: -86.5,
+                rings: [[[-92.2, 14.7], [-88.3, 17.8], [-86.0, 15.8], [-83.2, 15.0], [-83.5, 11.0], [-82.6, 8.3], [-77.8, 7.6], [-79.6, 9.0], [-83.0, 9.8], [-86.8, 12.2], [-89.5, 13.3]]]
+            },
+            {
+                name: 'Greenland', labelLat: 72.0, labelLon: -42.0,
+                rings: [[[-70.0, 77.5], [-52.0, 82.2], [-22.0, 81.5], [-19.5, 71.0], [-43.0, 60.0], [-51.5, 64.2], [-56.0, 68.5]]]
+            },
+            {
+                name: 'Brazil', labelLat: -10.5, labelLon: -53.0,
+                rings: [[[-73.5, 1.5], [-60.5, 5.2], [-51.5, 2.2], [-49.5, -0.5], [-44.2, -2.5], [-35.0, -5.8], [-38.5, -13.0], [-40.5, -20.5], [-48.5, -26.5], [-53.5, -33.6], [-57.6, -30.2], [-58.0, -22.2], [-65.0, -17.0], [-70.5, -10.8], [-73.8, -7.2]]]
+            },
+            {
+                name: 'Argentina', labelLat: -36.5, labelLon: -64.5,
+                rings: [[[-65.0, -22.2], [-58.0, -22.2], [-57.6, -27.4], [-54.5, -25.6], [-57.8, -34.5], [-62.0, -39.0], [-65.5, -43.5], [-68.5, -54.8], [-72.0, -51.6], [-73.2, -46.0], [-71.5, -37.0], [-70.0, -31.5], [-66.5, -25.0]]]
+            },
+            {
+                name: 'Chile & Peru', labelLat: -18.0, labelLon: -72.0,
+                rings: [
+                    [[-79.8, 1.2], [-77.5, 7.5], [-71.6, 12.1], [-61.8, 10.5], [-51.5, 2.2], [-60.5, 5.2], [-73.5, 1.5], [-73.8, -7.2], [-70.5, -10.8], [-65.0, -17.0], [-70.2, -18.3], [-75.5, -14.5], [-81.2, -4.6]],
+                    [[-71.5, -37.0], [-73.2, -46.0], [-72.0, -51.6], [-74.2, -52.5], [-72.8, -41.5]]
+                ]
+            },
+            {
+                name: 'Iceland', labelLat: 64.9, labelLon: -18.5,
+                rings: [[[-24.2, 64.8], [-22.0, 66.2], [-16.5, 66.4], [-13.6, 65.1], [-16.0, 63.5], [-21.8, 63.9]]]
+            },
+            {
+                name: 'United Kingdom', labelLat: 54.0, labelLon: -2.5,
+                rings: [[[-5.8, 50.1], [-5.2, 51.8], [-3.1, 53.3], [-5.8, 55.2], [-5.0, 58.5], [-2.0, 57.6], [1.7, 52.6], [1.2, 51.1], [-1.5, 50.7]]]
+            },
+            {
+                name: 'France', labelLat: 46.6, labelLon: 2.3,
+                rings: [[[-4.7, 48.4], [-1.7, 48.6], [1.8, 51.0], [4.2, 50.3], [7.6, 49.0], [7.5, 47.6], [6.8, 45.9], [7.4, 43.8], [3.1, 42.5], [-1.7, 43.4], [-1.3, 46.2], [-4.5, 47.8]]]
+            },
+            {
+                name: 'Germany', labelLat: 51.1, labelLon: 10.4,
+                rings: [[[6.1, 51.4], [6.8, 53.5], [8.6, 53.8], [9.4, 54.8], [11.5, 54.2], [14.2, 53.9], [15.0, 51.0], [12.9, 48.6], [9.7, 47.5], [7.6, 47.6], [7.6, 49.0], [6.1, 49.5]]]
+            },
+            {
+                name: 'Spain', labelLat: 40.3, labelLon: -3.7,
+                rings: [[[-9.3, 43.0], [-7.5, 43.7], [-1.8, 43.4], [3.2, 42.4], [0.5, 40.6], [-0.5, 38.5], [-5.4, 36.1], [-7.4, 37.2], [-8.8, 42.0]]]
+            },
+            {
+                name: 'Italy', labelLat: 42.8, labelLon: 12.6,
+                rings: [[[7.3, 45.8], [10.5, 46.6], [13.7, 45.7], [12.3, 44.5], [14.2, 42.2], [18.4, 40.1], [16.2, 38.0], [15.6, 40.1], [13.9, 41.2], [11.1, 42.7], [9.6, 44.2], [7.5, 44.2]]]
+            },
+            {
+                name: 'Nordics', labelLat: 62.5, labelLon: 13.5,
+                rings: [[[5.2, 59.0], [10.8, 59.0], [12.5, 56.0], [16.5, 56.5], [18.0, 60.5], [22.5, 65.5], [29.5, 70.2], [20.5, 69.6], [14.5, 67.5], [9.0, 63.0], [5.5, 60.5]]]
+            },
+            {
+                name: 'Finland', labelLat: 62.8, labelLon: 26.0,
+                rings: [[[21.0, 60.5], [25.0, 60.1], [29.5, 61.5], [30.5, 66.0], [28.5, 69.8], [24.0, 66.5], [22.0, 63.5]]]
+            },
+            {
+                name: 'Central & Eastern Europe', labelLat: 49.5, labelLon: 22.0,
+                rings: [[[12.3, 44.5], [13.7, 45.7], [15.0, 51.0], [14.2, 53.9], [21.0, 55.5], [24.5, 59.5], [29.8, 60.2], [32.0, 55.0], [38.0, 47.2], [29.5, 45.2], [28.8, 41.2], [23.8, 37.8], [21.5, 36.8], [19.5, 40.5], [16.5, 43.5]]]
+            },
+            {
+                name: 'Russia', labelLat: 61.5, labelLon: 96.0,
+                rings: [
+                    [[28.0, 60.2], [32.0, 55.0], [38.0, 47.2], [47.5, 46.2], [53.0, 52.0], [60.5, 55.5], [60.5, 68.5], [73.0, 72.5], [105.0, 77.5], [140.0, 72.5], [169.0, 66.2], [162.5, 59.5], [156.5, 51.5], [142.0, 53.5], [135.5, 44.0], [131.0, 42.8], [122.0, 53.2], [105.0, 51.5], [88.0, 51.0], [72.0, 54.0], [56.0, 53.5], [40.0, 52.0], [30.0, 59.8]]
+                ]
+            },
+            {
+                name: 'Middle East', labelLat: 26.5, labelLon: 45.5,
+                rings: [[[26.5, 36.5], [35.8, 36.2], [44.5, 39.8], [49.5, 37.5], [56.5, 27.1], [61.5, 25.2], [59.5, 22.3], [55.2, 17.0], [43.5, 12.6], [42.2, 16.5], [35.0, 28.0], [32.3, 31.2], [35.5, 33.8]]]
+            },
+            {
+                name: 'Egypt', labelLat: 26.8, labelLon: 30.8,
+                rings: [[[25.0, 31.6], [32.3, 31.2], [34.5, 29.5], [33.5, 27.5], [36.8, 22.0], [25.0, 22.0]]]
+            },
+            {
+                name: 'West Africa', labelLat: 9.1, labelLon: 4.5,
+                rings: [[[2.7, 6.4], [4.5, 4.3], [8.5, 4.6], [14.2, 11.5], [13.2, 13.6], [8.0, 13.1], [3.5, 11.8]]]
+            },
+            {
+                name: 'Southern Africa', labelLat: -26.5, labelLon: 24.5,
+                rings: [[[16.5, -28.6], [18.4, -34.4], [25.6, -34.0], [32.8, -26.8], [31.2, -22.4], [20.0, -22.0], [16.5, -24.7]]]
+            },
+            {
+                name: 'Madagascar', labelLat: -19.0, labelLon: 46.7,
+                rings: [[[44.2, -12.3], [49.8, -15.2], [48.2, -25.1], [43.8, -24.5], [43.5, -17.5]]]
+            },
+            {
+                name: 'Africa', labelLat: 7.5, labelLon: 21.0,
+                rings: [[[-17.5, 14.7], [-17.0, 21.0], [-13.0, 28.0], [-5.8, 35.8], [10.2, 37.2], [11.5, 33.2], [25.0, 31.6], [25.0, 22.0], [36.8, 22.0], [43.5, 12.6], [51.3, 11.8], [41.5, -1.5], [40.2, -11.5], [35.2, -23.5], [32.8, -26.8], [20.0, -22.0], [16.5, -24.7], [12.0, -6.0], [9.4, 4.5], [2.7, 6.4], [-7.6, 4.4], [-13.7, 9.0]]]
+            },
+            {
+                name: 'India', labelLat: 21.5, labelLon: 78.5,
+                rings: [[[68.2, 23.6], [72.6, 20.5], [74.5, 15.0], [77.6, 8.1], [80.3, 13.1], [87.5, 21.8], [89.8, 22.0], [88.5, 26.8], [80.0, 30.2], [75.0, 34.5], [73.0, 33.5], [70.5, 29.5], [69.0, 24.5]]]
+            },
+            {
+                name: 'China', labelLat: 35.5, labelLon: 104.0,
+                rings: [[[73.5, 39.5], [80.0, 42.5], [87.5, 48.8], [97.0, 50.0], [118.0, 50.2], [124.5, 53.3], [134.5, 48.0], [129.8, 42.2], [122.0, 39.8], [121.8, 31.2], [118.5, 24.5], [108.2, 21.5], [106.5, 22.8], [98.0, 24.0], [97.5, 28.0], [88.5, 27.5], [79.0, 33.0], [74.5, 36.5]]]
+            },
+            {
+                name: 'Southeast Asia', labelLat: 14.5, labelLon: 102.0,
+                rings: [[[97.5, 16.5], [98.5, 10.0], [100.5, 5.5], [103.8, 1.3], [102.2, 6.2], [100.5, 13.5], [105.8, 10.2], [109.2, 12.2], [107.5, 16.5], [105.8, 20.8], [102.0, 22.2], [97.8, 21.0]]]
+            },
+            {
+                name: 'Indonesia', labelLat: -2.2, labelLon: 114.0,
+                rings: [
+                    [[95.5, 5.5], [105.8, -5.8], [104.5, -2.5], [99.0, 1.5]],
+                    [[106.5, -6.8], [114.5, -8.5], [114.2, -7.5], [107.0, -6.2]],
+                    [[109.0, 1.8], [117.8, 4.2], [117.0, -3.5], [110.0, -2.8]]
+                ]
+            },
+            {
+                name: 'Japan', labelLat: 36.2, labelLon: 138.2,
+                rings: [[[130.5, 31.4], [133.5, 33.4], [136.8, 34.6], [140.8, 35.5], [141.6, 39.5], [140.2, 41.4], [139.8, 38.0], [136.5, 36.8], [132.0, 35.4]]]
+            },
+            {
+                name: 'Australia', labelLat: -25.5, labelLon: 134.0,
+                rings: [[[114.1, -21.9], [122.2, -18.2], [130.8, -12.3], [136.5, -14.8], [141.8, -11.0], [145.8, -16.5], [150.8, -24.5], [153.5, -28.8], [150.1, -37.5], [143.5, -38.6], [137.5, -34.8], [129.0, -32.2], [115.0, -34.2], [113.5, -26.0]]]
+            },
+            {
+                name: 'New Zealand', labelLat: -42.5, labelLon: 172.5,
+                rings: [
+                    [[173.0, -35.0], [178.3, -37.6], [174.8, -41.5], [172.8, -40.6]],
+                    [[166.5, -46.2], [170.5, -46.5], [173.8, -42.0], [171.2, -43.5], [167.2, -45.2]]
+                ]
+            },
+            {
+                name: 'Antarctica', labelLat: -82.0, labelLon: 20.0,
+                rings: [[[-180.0, -75.0], [-120.0, -74.5], [-60.0, -68.0], [-30.0, -76.0], [20.0, -70.5], [75.0, -68.5], [135.0, -66.5], [180.0, -72.0], [180.0, -90.0], [-180.0, -90.0]]]
+            }
+        ];
+
+        const SEED_GLOBE_EVENTS = [
+            {
+                id: 'evt-merovana-hq',
+                title: 'Merovana Directorate & Analysis Node',
+                category: 'Security',
+                lat: 41.5382,
+                lon: -72.8071,
+                severity: 'HIGH',
+                source: 'MCIA Telemetry',
+                updated: '2026-12-03T18:00:00Z',
+                summary: 'Merovanian intelligence coordination node tracking 46 active proclamations.',
+                situation: 'Telemetry nominal; proclamation ledger synchronized.'
+            },
+            {
+                id: 'evt-strait-hormuz',
+                title: 'Strait of Hormuz Maritime AIS Cluster',
+                category: 'Maritime',
+                lat: 26.5667,
+                lon: 56.25,
+                severity: 'ELEVATED',
+                source: 'OSIRIS maritime + sdk_naval',
+                updated: '2026-12-03T17:42:00Z',
+                summary: 'Tanker and maritime patrol corridor monitoring transponder broadcasts.',
+                situation: 'Surface traffic operating in split lanes.'
+            },
+            {
+                id: 'evt-baltic-cables',
+                title: 'Baltic Subsea Fiber Cable Corridor',
+                category: 'Maritime',
+                lat: 59.3293,
+                lon: 17.85,
+                severity: 'ELEVATED',
+                source: 'OSIRIS cables + maritime',
+                updated: '2026-12-03T17:15:00Z',
+                summary: 'Undersea communications trunk surveillance near northern European lanes.',
+                situation: 'No cable fault telemetry reported.'
+            },
+            {
+                id: 'evt-ring-of-fire',
+                title: 'Pacific Ring of Fire Seismic Array',
+                category: 'Seismic',
+                lat: 35.6762,
+                lon: 139.6503,
+                severity: 'MODERATE',
+                source: 'OSIRIS earthquakes + live_news',
+                updated: '2026-12-03T16:50:00Z',
+                summary: 'Automated seismic and coastal monitoring cluster.',
+                situation: 'Coastal tide gauges show normal baseline.'
+            },
+            {
+                id: 'evt-suez-redsea',
+                title: 'Red Sea & Bab el-Mandeb Transit Watch',
+                category: 'Security',
+                lat: 15.2,
+                lon: 42.1,
+                severity: 'HIGH',
+                source: 'OSIRIS global_incidents + sdk_sea',
+                updated: '2026-12-03T16:10:00Z',
+                summary: 'Maritime security alert tracking commercial rerouting.',
+                situation: 'Elevated lookout posture through southern Red Sea approaches.'
+            },
+            {
+                id: 'evt-panama-transit',
+                title: 'Panama Canal & Caribbean Approach',
+                category: 'Maritime',
+                lat: 9.08,
+                lon: -79.68,
+                severity: 'MODERATE',
+                source: 'OSIRIS maritime + wind_controls',
+                updated: '2026-12-03T15:35:00Z',
+                summary: 'Canal lock queue monitoring and maritime transit flow.',
+                situation: 'Transit scheduling steady.'
+            }
+        ];
+
+        let globeEvents = SEED_GLOBE_EVENTS.slice();
+        let worldRegions = OFFLINE_WORLD_COUNTRIES.slice();
+        let selectedGlobeEventId = SEED_GLOBE_EVENTS[0].id;
+        let globeRotLat = 0.45;
+        let globeRotLon = 1.25;
+        let globeZoom = 1.0;
+        let globeAutoRotate = Boolean(uiPrefs.autoRotate);
+        let showGlobeLabels = Boolean(uiPrefs.countryLabels);
+        let showGlobeNews = Boolean(uiPrefs.newsPins);
+        let showGlobeGraticule = Boolean(uiPrefs.graticule);
+        let isDraggingGlobe = false;
+        let dragMovedDistance = 0;
+        let lastPointerX = 0;
+        let lastPointerY = 0;
+        let projectedGlobeNodes = [];
+        let projectedCountryLabels = [];
+
+        function rebuildMicronationGlobeNodes() {
+            rebuildAllGlobeNodes();
+        }
+
+        function decodeTopoJson(topo) {
+            if (!topo || !topo.objects || !topo.arcs) return null;
+            const scale = (topo.transform && topo.transform.scale) || [1, 1];
+            const translate = (topo.transform && topo.transform.translate) || [0, 0];
+
+            const decodedArcs = topo.arcs.map(arc => {
+                let x = 0, y = 0;
+                return arc.map(pt => {
+                    x += pt[0];
+                    y += pt[1];
+                    return [x * scale[0] + translate[0], y * scale[1] + translate[1]];
+                });
+            });
+
+            function stitchArc(arcIndex) {
+                const rev = arcIndex < 0;
+                const idx = rev ? ~arcIndex : arcIndex;
+                const coords = (decodedArcs[idx] || []).slice();
+                if (rev) coords.reverse();
+                return coords;
+            }
+
+            function ringFromArcs(arcList) {
+                const out = [];
+                (arcList || []).forEach(aIdx => {
+                    const seg = stitchArc(aIdx);
+                    seg.forEach((pt, i) => {
+                        if (out.length > 0 && i === 0) return;
+                        out.push(pt);
+                    });
+                });
+                return out;
+            }
+
+            const objKey = Object.keys(topo.objects)[0];
+            const obj = topo.objects[objKey];
+            if (!obj || !Array.isArray(obj.geometries)) return null;
+
+            const regions = [];
+            obj.geometries.forEach(geom => {
+                const name = (geom.properties && (geom.properties.name || geom.properties.NAME)) || 'Territory';
+                const rings = [];
+                if (geom.type === 'Polygon') {
+                    (geom.arcs || []).forEach(aList => {
+                        const r = ringFromArcs(aList);
+                        if (r.length >= 3) rings.push(r);
+                    });
+                } else if (geom.type === 'MultiPolygon') {
+                    (geom.arcs || []).forEach(poly => {
+                        (poly || []).forEach(aList => {
+                            const r = ringFromArcs(aList);
+                            if (r.length >= 3) rings.push(r);
+                        });
+                    });
+                }
+                if (rings.length > 0) {
+                    let sumLat = 0, sumLon = 0, count = 0;
+                    rings[0].forEach(pt => {
+                        if (Math.abs(pt[1]) <= 85) {
+                            sumLon += pt[0];
+                            sumLat += pt[1];
+                            count++;
+                        }
+                    });
+                    regions.push({
+                        name,
+                        labelLat: count > 0 ? sumLat / count : 0,
+                        labelLon: count > 0 ? sumLon / count : 0,
+                        rings
+                    });
+                }
+            });
+            return regions.length > 20 ? regions : null;
+        }
+
+        async function loadWorldAtlasBorders() {
+            const urls = [
+                'https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json',
+                'https://unpkg.com/world-atlas@2/countries-110m.json'
+            ];
+            for (const u of urls) {
+                try {
+                    const ctrl = new AbortController();
+                    const tid = setTimeout(() => ctrl.abort(), 3500);
+                    const res = await fetch(u, { signal: ctrl.signal });
+                    clearTimeout(tid);
+                    if (!res.ok) continue;
+                    const topo = await res.json();
+                    const parsed = decodeTopoJson(topo);
+                    if (parsed) {
+                        worldRegions = parsed;
+                        drawGlobe();
+                        return;
+                    }
+                } catch (_) {}
+            }
+        }
+
+        /* Right-handed spherical coordinates: +Y North Pole, +Z front toward viewer, +X right */
+        function latLonToUnitSphere(latDeg, lonDeg) {
+            const phi = (latDeg * Math.PI) / 180;
+            const lam = (lonDeg * Math.PI) / 180;
+            const cosPhi = Math.cos(phi);
+            return {
+                x: cosPhi * Math.sin(lam),
+                y: Math.sin(phi),
+                z: cosPhi * Math.cos(lam)
+            };
+        }
+
+        function rotateSpherePoint(pt, rotLat, rotLon) {
+            const cosLon = Math.cos(rotLon);
+            const sinLon = Math.sin(rotLon);
+            const x1 = pt.x * cosLon + pt.z * sinLon;
+            const z1 = -pt.x * sinLon + pt.z * cosLon;
+            const y1 = pt.y;
+
+            const cosLat = Math.cos(rotLat);
+            const sinLat = Math.sin(rotLat);
+            return {
+                x: x1,
+                y: y1 * cosLat - z1 * sinLat,
+                z: y1 * sinLat + z1 * cosLat
+            };
+        }
+
+        /* 3D Y-up to HTML5 Canvas Y-down: screenX = cx + x * r, screenY = cy - y * r */
+        function projectRotatedPoint(rp, cx, cy, r) {
+            return {
+                screenX: cx + rp.x * r,
+                screenY: cy - rp.y * r,
+                z: rp.z
+            };
+        }
+
+        /* Exact focus angles so (lat, lon) rotates to face the viewer (+Z) without East/West mirroring */
+        function focusGlobeOn(latDeg, lonDeg) {
+            globeAutoRotate = false;
+            updateGlobeRotationButton();
+            const lam = (Number(lonDeg) * Math.PI) / 180;
+            const phi = (Number(latDeg) * Math.PI) / 180;
+            globeRotLon = -lam;
+            globeRotLat = phi;
+            drawGlobe();
+        }
+
+        function resizeGlobeCanvas() {
+            const canvas = document.getElementById('globe-canvas');
+            if (!canvas) return;
+            const rect = canvas.getBoundingClientRect();
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            const w = Math.max(280, Math.round(rect.width || canvas.parentElement.clientWidth || 600));
+            const h = Math.max(360, Math.round(rect.height || 470));
+            if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
+                canvas.width = Math.round(w * dpr);
+                canvas.height = Math.round(h * dpr);
+            }
+            drawGlobe();
+        }
+
+        function categoryColor(cat) {
+            if (cat === 'Maritime') return '#38bdf8';
+            if (cat === 'Seismic') return '#f59e0b';
+            if (cat === 'Micronation') return '#10b981';
+            if (isNewsCategory(cat)) return '#fb7185';
+            return '#ef4444';
+        }
+
+        function drawGlobe() {
+            const canvas = document.getElementById('globe-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            const width = canvas.width / dpr;
+            const height = canvas.height / dpr;
+            if (width <= 0 || height <= 0) return;
+
+            const isLight = uiPrefs.theme === 'light';
+
+            ctx.save();
+            ctx.scale(dpr, dpr);
+            ctx.clearRect(0, 0, width, height);
+
+            const cx = width * 0.5;
+            const cy = height * 0.5;
+            const baseRadius = Math.min(width, height) * 0.41;
+            const radius = Math.max(90, Math.min(baseRadius * globeZoom, Math.min(width, height) * 0.48));
+
+            // 1. Solid Opaque Ocean Sphere (blocks all far-side geometry)
+            const oceanGrad = ctx.createRadialGradient(
+                cx - radius * 0.32,
+                cy - radius * 0.32,
+                radius * 0.08,
+                cx,
+                cy,
+                radius
+            );
+            if (isLight) {
+                oceanGrad.addColorStop(0, '#3b82f6');
+                oceanGrad.addColorStop(0.58, '#1d4ed8');
+                oceanGrad.addColorStop(1, '#1e3a8a');
+            } else {
+                oceanGrad.addColorStop(0, '#1e40af');
+                oceanGrad.addColorStop(0.55, '#0f294a');
+                oceanGrad.addColorStop(1, '#061124');
+            }
+
+            ctx.beginPath();
+            ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+            ctx.fillStyle = oceanGrad;
+            ctx.fill();
+
+            // Clip to front hemisphere
+            ctx.save();
+            ctx.beginPath();
+            ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+            ctx.clip();
+
+            // 2. Latitude & Longitude Graticule Lines
+            if (showGlobeGraticule) {
+                ctx.strokeStyle = isLight ? 'rgba(255, 255, 255, 0.24)' : 'rgba(148, 163, 184, 0.14)';
+                ctx.lineWidth = 0.8;
+                for (let lat = -60; lat <= 60; lat += 30) {
+                    ctx.beginPath();
+                    let started = false;
+                    for (let lon = -180; lon <= 180; lon += 6) {
+                        const rp = rotateSpherePoint(latLonToUnitSphere(lat, lon), globeRotLat, globeRotLon);
+                        if (rp.z >= 0) {
+                            const p = projectRotatedPoint(rp, cx, cy, radius);
+                            if (!started) { ctx.moveTo(p.screenX, p.screenY); started = true; }
+                            else ctx.lineTo(p.screenX, p.screenY);
+                        } else {
+                            started = false;
+                        }
+                    }
+                    ctx.stroke();
+                }
+                for (let lon = -180; lon < 180; lon += 30) {
+                    ctx.beginPath();
+                    let started = false;
+                    for (let lat = -85; lat <= 85; lat += 6) {
+                        const rp = rotateSpherePoint(latLonToUnitSphere(lat, lon), globeRotLat, globeRotLon);
+                        if (rp.z >= 0) {
+                            const p = projectRotatedPoint(rp, cx, cy, radius);
+                            if (!started) { ctx.moveTo(p.screenX, p.screenY); started = true; }
+                            else ctx.lineTo(p.screenX, p.screenY);
+                        } else {
+                            started = false;
+                        }
+                    }
+                    ctx.stroke();
+                }
+            }
+
+            // 3. Opaque Country & Continent Polygons with Borders (Backface-Culled by z >= 0)
+            ctx.fillStyle = isLight ? '#40916c' : '#2d6a4f';
+            ctx.strokeStyle = isLight ? '#d8f3dc' : '#95d5b2';
+            ctx.lineWidth = 1.1;
+
+            projectedCountryLabels = [];
+            worldRegions.forEach(region => {
+                (region.rings || []).forEach(ring => {
+                    if (!ring || ring.length < 3) return;
+                    ctx.beginPath();
+                    let inFront = false;
+                    let anyFront = false;
+                    for (let i = 0; i < ring.length; i++) {
+                        const lon = ring[i][0];
+                        const lat = ring[i][1];
+                        const rp = rotateSpherePoint(latLonToUnitSphere(lat, lon), globeRotLat, globeRotLon);
+                        const p = projectRotatedPoint(rp, cx, cy, radius);
+                        if (rp.z >= 0) {
+                            anyFront = true;
+                            if (!inFront) {
+                                ctx.moveTo(p.screenX, p.screenY);
+                                inFront = true;
+                            } else {
+                                ctx.lineTo(p.screenX, p.screenY);
+                            }
+                        } else {
+                            inFront = false;
+                        }
+                    }
+                    if (anyFront) {
+                        ctx.closePath();
+                        ctx.fill();
+                        ctx.stroke();
+                    }
+                });
+
+                if (showGlobeLabels && region.name && typeof region.labelLat === 'number' && typeof region.labelLon === 'number') {
+                    const lrp = rotateSpherePoint(latLonToUnitSphere(region.labelLat, region.labelLon), globeRotLat, globeRotLon);
+                    if (lrp.z > 0.14) {
+                        const lp = projectRotatedPoint(lrp, cx, cy, radius);
+                        projectedCountryLabels.push({
+                            name: region.name,
+                            x: lp.screenX,
+                            y: lp.screenY,
+                            z: lrp.z
+                        });
+                    }
+                }
+            });
+
+            // 4. Country / Region Labels
+            if (showGlobeLabels && projectedCountryLabels.length > 0) {
+                ctx.font = '600 10px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                projectedCountryLabels.forEach(lbl => {
+                    const alpha = Math.min(0.95, Math.max(0.35, (lbl.z - 0.14) * 1.35));
+                    ctx.fillStyle = `rgba(248, 250, 252, ${alpha.toFixed(2)})`;
+                    ctx.strokeStyle = isLight ? `rgba(15, 23, 42, ${alpha.toFixed(2)})` : `rgba(9, 13, 22, ${alpha.toFixed(2)})`;
+                    ctx.lineWidth = 2.6;
+                    ctx.strokeText(lbl.name, lbl.x, lbl.y);
+                    ctx.fillText(lbl.name, lbl.x, lbl.y);
+                });
+            }
+
+            // 5. Spherical Edge Shading & Rim
+            const rimGrad = ctx.createRadialGradient(cx, cy, radius * 0.72, cx, cy, radius);
+            rimGrad.addColorStop(0, 'rgba(2, 6, 23, 0)');
+            rimGrad.addColorStop(1, isLight ? 'rgba(15, 23, 42, 0.34)' : 'rgba(2, 6, 23, 0.68)');
+            ctx.fillStyle = rimGrad;
+            ctx.beginPath();
+            ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.restore();
+
+            ctx.strokeStyle = isLight ? 'rgba(30, 58, 138, 0.45)' : 'rgba(147, 197, 253, 0.35)';
+            ctx.lineWidth = 1.6;
+            ctx.beginPath();
+            ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+            ctx.stroke();
+
+            // 6. Front-Hemisphere Event, News & Micronation Markers
+            projectedGlobeNodes = [];
+            const visibleNodes = [];
+
+            globeEvents.forEach(ev => {
+                const rp = rotateSpherePoint(latLonToUnitSphere(ev.lat, ev.lon), globeRotLat, globeRotLon);
+                if (rp.z >= -0.05) {
+                    const p = projectRotatedPoint(rp, cx, cy, radius);
+                    visibleNodes.push({ ev, x: p.screenX, y: p.screenY, z: rp.z });
+                }
+            });
+
+            visibleNodes.sort((a, b) => a.z - b.z);
+
+            visibleNodes.forEach(node => {
+                const isSelected = node.ev.id === selectedGlobeEventId;
+                const isNews = isNewsCategory(node.ev.category);
+                const col = categoryColor(node.ev.category);
+                const dotR = isSelected ? 7.5 : (isNews ? 6.2 : 5.5);
+
+                ctx.beginPath();
+                ctx.arc(node.x, node.y, dotR + (isSelected ? 5.5 : 3.5), 0, Math.PI * 2);
+                ctx.fillStyle = isSelected
+                    ? 'rgba(255, 255, 255, 0.32)'
+                    : (isNews ? 'rgba(251, 113, 133, 0.24)' : 'rgba(255, 255, 255, 0.14)');
+                ctx.fill();
+
+                ctx.beginPath();
+                ctx.arc(node.x, node.y, dotR, 0, Math.PI * 2);
+                ctx.fillStyle = col;
+                ctx.fill();
+                ctx.lineWidth = isSelected ? 2.5 : 1.5;
+                ctx.strokeStyle = '#ffffff';
+                ctx.stroke();
+
+                if (isNews && (isSelected || (globeZoom >= 1.15 && node.z > 0.38))) {
+                    const shortHeadline = node.ev.title.length > 28 ? node.ev.title.slice(0, 26) + '…' : node.ev.title;
+                    ctx.font = '600 10px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+                    const tw = ctx.measureText(shortHeadline).width;
+                    const tagX = node.x + 10;
+                    const tagY = node.y - 10;
+                    ctx.fillStyle = 'rgba(15, 23, 42, 0.9)';
+                    ctx.strokeStyle = 'rgba(251, 113, 133, 0.65)';
+                    ctx.lineWidth = 1;
+                    ctx.beginPath();
+                    ctx.rect(tagX, tagY - 9, tw + 10, 18);
+                    ctx.fill();
+                    ctx.stroke();
+                    ctx.fillStyle = '#f8fafc';
+                    ctx.textAlign = 'left';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillText(shortHeadline, tagX + 5, tagY);
+                }
+
+                projectedGlobeNodes.push({ id: node.ev.id, x: node.x, y: node.y, r: dotR + 6, ev: node.ev });
+            });
+
+            ctx.restore();
+
+            const coordHud = document.getElementById('globe-coord-hud');
+            const countHud = document.getElementById('globe-count-hud');
+            if (coordHud) {
+                const latDeg = ((globeRotLat * 180) / Math.PI).toFixed(1);
+                const lonDeg = (((-globeRotLon * 180) / Math.PI)).toFixed(1);
+                coordHud.textContent = `CAM ${latDeg}° / ${lonDeg}° • ZOOM ${globeZoom.toFixed(2)}x`;
+            }
+            if (countHud) {
+                countHud.textContent = `${globeEvents.length} GLOBAL NODES`;
+            }
+        }
+
+        function animateGlobeLoop() {
+            if (globeAutoRotate && !isDraggingGlobe) {
+                globeRotLon += 0.0035;
+                drawGlobe();
+            }
+            requestAnimationFrame(animateGlobeLoop);
+        }
+
+        function updateGlobeRotationButton() {
+            const btn = document.getElementById('globe-rot-btn');
+            if (!btn) return;
+            btn.textContent = `Auto-Rotate: ${globeAutoRotate ? 'ON' : 'OFF'}`;
+            btn.classList.toggle('btn-primary', globeAutoRotate);
+            btn.classList.toggle('btn-secondary', !globeAutoRotate);
+        }
+
+        function toggleGlobeRotation() {
+            globeAutoRotate = !globeAutoRotate;
+            uiPrefs.autoRotate = globeAutoRotate;
+            saveUiPreferences();
+            updateGlobeRotationButton();
+            recordAction(`GLOBE AUTO-ROTATE ${globeAutoRotate ? 'ON' : 'OFF'}`);
+        }
+
+        function updateGlobeLabelsButton() {
+            const btn = document.getElementById('globe-labels-btn');
+            if (!btn) return;
+            btn.textContent = `Country Labels: ${showGlobeLabels ? 'ON' : 'OFF'}`;
+        }
+
+        function toggleGlobeLabels() {
+            showGlobeLabels = !showGlobeLabels;
+            uiPrefs.countryLabels = showGlobeLabels;
+            saveUiPreferences();
+            updateGlobeLabelsButton();
+            drawGlobe();
+            recordAction(`GLOBE COUNTRY LABELS ${showGlobeLabels ? 'ON' : 'OFF'}`);
+        }
+
+        function updateGlobeNewsButton() {
+            const btn = document.getElementById('globe-news-btn');
+            if (!btn) return;
+            btn.textContent = `News Overlays: ${showGlobeNews ? 'ON' : 'OFF'}`;
+            btn.classList.toggle('btn-primary', showGlobeNews);
+            btn.classList.toggle('btn-secondary', !showGlobeNews);
+        }
+
+        function toggleGlobeNewsOverlay() {
+            showGlobeNews = !showGlobeNews;
+            uiPrefs.newsPins = showGlobeNews;
+            saveUiPreferences();
+            updateGlobeNewsButton();
+            rebuildAllGlobeNodes();
+            renderGlobeFeedList();
+            drawGlobe();
+            notify(`Globe news overlays ${showGlobeNews ? 'enabled' : 'hidden'}.`, 'info');
+            recordAction(`GLOBE NEWS OVERLAYS ${showGlobeNews ? 'ON' : 'OFF'}`);
+        }
+
+        function addCustomGlobeNews() {
+            const headline = (document.getElementById('gn-headline').value || '').trim();
+            const category = document.getElementById('gn-category').value;
+            const source = (document.getElementById('gn-source').value || '').trim() || 'Field Dispatch';
+            const lat = Number(document.getElementById('gn-lat').value);
+            const lon = Number(document.getElementById('gn-lon').value);
+            const summary = (document.getElementById('gn-summary').value || '').trim() || headline;
+
+            if (!headline || Number.isNaN(lat) || Number.isNaN(lon) || lat < -90 || lat > 90 || lon < -180 || lon > 180) {
+                notify('Enter a headline and valid Latitude (-90..90) / Longitude (-180..180).', 'warn');
+                return;
+            }
+
+            const item = {
+                id: 'news-custom-' + Date.now(),
+                title: headline,
+                category,
+                lat,
+                lon,
+                severity: 'PINNED',
+                source,
+                updated: new Date().toISOString().slice(0, 16) + 'Z',
+                summary,
+                situation: `Pinned bulletin (${category}) from ${source} at ${lat.toFixed(2)}°, ${lon.toFixed(2)}°.`
+            };
+
+            customGlobeNews.unshift(item);
+            safeSet(KEYS.CUSTOM_NEWS, JSON.stringify(customGlobeNews));
+            showGlobeNews = true;
+            uiPrefs.newsPins = true;
+            saveUiPreferences();
+            updateGlobeNewsButton();
+            rebuildAllGlobeNodes();
+            selectGlobeEvent(item.id, true);
+
+            document.getElementById('gn-headline').value = '';
+            document.getElementById('gn-source').value = '';
+            document.getElementById('gn-lat').value = '';
+            document.getElementById('gn-lon').value = '';
+            document.getElementById('gn-summary').value = '';
+
+            notify('News dispatch plotted on 3D globe.', 'success');
+            recordAction(`PLOTTED GLOBE NEWS: ${headline}`);
+        }
+
+        function updateGlobeLabelsButton() {
+            const btn = document.getElementById('globe-labels-btn');
+            if (!btn) return;
+            btn.textContent = `Country Labels: ${showGlobeLabels ? 'ON' : 'OFF'}`;
+        }
+
+        function toggleGlobeLabels() {
+            showGlobeLabels = !showGlobeLabels;
+            updateGlobeLabelsButton();
+            drawGlobe();
+            recordAction(`GLOBE COUNTRY LABELS ${showGlobeLabels ? 'ON' : 'OFF'}`);
+        }
+
+        function zoomGlobe(factor) {
+            globeZoom = Math.max(0.7, Math.min(2.2, globeZoom * factor));
+            drawGlobe();
+            recordAction(`GLOBE ZOOM ${globeZoom.toFixed(2)}x`);
+        }
+
+        function resetGlobeView() {
+            globeRotLat = 0.45;
+            globeRotLon = 1.25;
+            globeZoom = 1.0;
+            globeAutoRotate = true;
+            updateGlobeRotationButton();
+            drawGlobe();
+            recordAction('RESET 3D GLOBE VIEW');
+        }
+
+        function selectGlobeEvent(eventId, focusCamera = false) {
+            const ev = globeEvents.find(e => e.id === eventId);
+            if (!ev) return;
+            selectedGlobeEventId = ev.id;
+
+            if (focusCamera && typeof ev.lat === 'number' && typeof ev.lon === 'number') {
+                focusGlobeOn(ev.lat, ev.lon);
+            } else {
+                drawGlobe();
+            }
+
+            const titleEl = document.getElementById('inspector-title');
+            const metaEl = document.getElementById('inspector-meta');
+            const sumEl = document.getElementById('inspector-summary');
+            const sitEl = document.getElementById('inspector-situation');
+            const badgeEl = document.getElementById('inspector-badge');
+
+            if (titleEl) titleEl.textContent = ev.title;
+            if (metaEl) metaEl.textContent = `${ev.lat.toFixed(2)}°, ${ev.lon.toFixed(2)}° • ${ev.source} • ${ev.updated}`;
+            if (sumEl) sumEl.textContent = ev.summary;
+            if (sitEl) sitEl.textContent = ev.situation;
+            if (badgeEl) badgeEl.textContent = `${ev.category.toUpperCase()} // ${ev.severity}`;
+
+            const cCat = document.getElementById('callout-category');
+            const cCoords = document.getElementById('callout-coords');
+            const cTitle = document.getElementById('callout-title');
+            const cDetail = document.getElementById('callout-detail');
+            if (cCat) cCat.textContent = `${ev.category.toUpperCase()} // ${ev.severity}`;
+            if (cCoords) cCoords.textContent = `${ev.lat.toFixed(1)}°, ${ev.lon.toFixed(1)}°`;
+            if (cTitle) cTitle.textContent = ev.title;
+            if (cDetail) cDetail.textContent = ev.summary;
+
+            renderGlobeFeedList();
+            recordAction(`SELECTED GLOBE NODE: ${ev.title}`);
+        }
+
+        function citeSelectedGlobeEvent() {
+            const ev = globeEvents.find(e => e.id === selectedGlobeEventId) || globeEvents[0];
+            if (!ev) return;
+            switchTab('panel-reports');
+            const subj = document.getElementById('rep-subject');
+            const layer = document.getElementById('rep-layer');
+            const sum = document.getElementById('rep-summary');
+            const assess = document.getElementById('rep-assessment');
+
+            if (subj) subj.value = `${ev.title} (${ev.lat.toFixed(2)}°, ${ev.lon.toFixed(2)}°)`;
+            if (layer) layer.value = ev.category === 'Maritime' ? 'maritime' : (ev.category === 'Seismic' ? 'earthquakes' : 'global_incidents');
+            if (sum) sum.value = ev.summary;
+            if (assess) {
+                assess.value = `Location/Node: ${ev.title}\nCategory: ${ev.category} (${ev.severity})\nCoordinates: ${ev.lat.toFixed(4)}°, ${ev.lon.toFixed(4)}°\nSource: ${ev.source}\n\nSummary:\n${ev.summary}\n\nDetails:\n${ev.situation}`;
+            }
+            notify('Node cited into report form.', 'success');
+            recordAction(`CITED NODE IN REPORT: ${ev.title}`);
+        }
+
+        function renderGlobeFeedList() {
+            const feedEl = document.getElementById('globe-event-feed');
+            const countEl = document.getElementById('globe-feed-count');
+            const filterEl = document.getElementById('globe-category-filter');
+            if (!feedEl) return;
+
+            const cat = filterEl ? filterEl.value : 'ALL';
+            const list = cat === 'ALL'
+                ? globeEvents
+                : (cat === 'NEWS_ALL'
+                    ? globeEvents.filter(e => isNewsCategory(e.category))
+                    : globeEvents.filter(e => e.category === cat));
+            if (countEl) countEl.textContent = String(list.length);
+
+            feedEl.innerHTML = list.map(ev => {
+                const isSel = ev.id === selectedGlobeEventId;
+                return `
+                    <button type="button" class="event-row-item ${isSel ? 'selected' : ''}" onclick="selectGlobeEvent('${escHtml(ev.id)}', true)">
+                        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                            <strong style="font-size:13px; color:var(--text-primary);">${escHtml(ev.title)}</strong>
+                            <span class="badge badge-slate mono">${escHtml(ev.category)}</span>
+                        </div>
+                        <div class="mono" style="font-size:11px; color:var(--text-muted); margin-top:3px;">${ev.lat.toFixed(2)}°, ${ev.lon.toFixed(2)}° &bull; ${escHtml(ev.severity)}</div>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        async function refreshGlobeTelemetry(showToast = false) {
+            rebuildAllGlobeNodes();
+            try {
+                const ctrl = new AbortController();
+                const tid = setTimeout(() => ctrl.abort(), 3500);
+                const res = await fetch('https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/4.5_day.geojson', { signal: ctrl.signal });
+                clearTimeout(tid);
+                if (res.ok) {
+                    const geo = await res.json();
+                    const quakes = (geo.features || []).slice(0, 6).map((f, idx) => {
+                        const coords = (f.geometry && f.geometry.coordinates) || [0, 0, 10];
+                        const mag = f.properties && f.properties.mag ? f.properties.mag : 4.5;
+                        const place = (f.properties && f.properties.place) || `Seismic Event #${idx + 1}`;
+                        return {
+                            id: 'usgs-' + (f.id || idx),
+                            title: `M${Number(mag).toFixed(1)} — ${place}`,
+                            category: 'Seismic',
+                            lat: Number(coords[1]) || 0,
+                            lon: Number(coords[0]) || 0,
+                            severity: mag >= 5.5 ? 'HIGH' : 'MODERATE',
+                            source: 'USGS GeoJSON',
+                            updated: new Date((f.properties && f.properties.time) || Date.now()).toISOString().slice(0, 16) + 'Z',
+                            summary: `Magnitude ${Number(mag).toFixed(1)} seismic event at depth ${Math.round(Number(coords[2]) || 10)} km.`,
+                            situation: 'Automated USGS seismic telemetry feed.'
+                        };
+                    });
+                    if (quakes.length > 0) {
+                        globeEvents = globeEvents.filter(e => !e.id.startsWith('usgs-')).concat(quakes);
+                    }
+                }
+            } catch (_) {}
+
+            drawGlobe();
+            renderGlobeFeedList();
+            if (showToast) {
+                notify(`Globe synced (${globeEvents.length} nodes).`, 'success');
+                recordAction('SYNCED 3D GLOBE TELEMETRY');
+            }
+        }
+
+        function initGlobeInteractions() {
+            const canvas = document.getElementById('globe-canvas');
+            const tooltip = document.getElementById('globe-tooltip');
+            if (!canvas) return;
+
+            canvas.addEventListener('pointerdown', (e) => {
+                isDraggingGlobe = true;
+                dragMovedDistance = 0;
+                lastPointerX = e.clientX;
+                lastPointerY = e.clientY;
+                globeAutoRotate = false;
+                updateGlobeRotationButton();
+                canvas.classList.add('dragging');
+            });
+
+            window.addEventListener('pointermove', (e) => {
+                if (isDraggingGlobe) {
+                    const dx = e.clientX - lastPointerX;
+                    const dy = e.clientY - lastPointerY;
+                    dragMovedDistance += Math.hypot(dx, dy);
+                    lastPointerX = e.clientX;
+                    lastPointerY = e.clientY;
+                    globeRotLon += dx * 0.0065;
+                    globeRotLat = Math.max(-1.25, Math.min(1.25, globeRotLat + dy * 0.0065));
+                    drawGlobe();
+                    if (tooltip) tooltip.classList.add('hidden');
+                    return;
+                }
+
+                const rect = canvas.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const hit = projectedGlobeNodes.find(n => Math.hypot(n.x - x, n.y - y) <= n.r + 3);
+                if (hit && tooltip) {
+                    tooltip.innerHTML = `<div style="font-weight:700; margin-bottom:2px;">${escHtml(hit.ev.title)}</div><div class="mono" style="font-size:11px; color:#93c5fd;">${escHtml(hit.ev.category)} &bull; ${hit.ev.lat.toFixed(2)}°, ${hit.ev.lon.toFixed(2)}°</div>`;
+                    tooltip.style.left = `${e.clientX + 14}px`;
+                    tooltip.style.top = `${e.clientY + 14}px`;
+                    tooltip.classList.remove('hidden');
+                } else if (tooltip) {
+                    tooltip.classList.add('hidden');
+                }
+            });
+
+            window.addEventListener('pointerup', (e) => {
+                if (!isDraggingGlobe) return;
+                isDraggingGlobe = false;
+                canvas.classList.remove('dragging');
+                if (dragMovedDistance < 6) {
+                    const rect = canvas.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    const hit = projectedGlobeNodes.find(n => Math.hypot(n.x - x, n.y - y) <= n.r + 5);
+                    if (hit) selectGlobeEvent(hit.id, false);
+                }
+            });
+
+            canvas.addEventListener('wheel', (e) => {
                 e.preventDefault();
-                const name = document.getElementById('sender-name').value;
-                const topic = document.getElementById('sender-topic').value;
-                const message = document.getElementById('sender-message').value;
-                const subject = encodeURIComponent(`[Merovana Portal] ${topic} — From ${name}`);
-                const body = encodeURIComponent(`From: ${name}\nDepartment/Topic: ${topic}\n\n${message}`);
-                window.location.href = `mailto:merovaniannation@gmail.com?subject=${subject}&body=${body}`;
-            });
+                zoomGlobe(e.deltaY < 0 ? 1.1 : 0.9);
+            }, { passive: false });
+
+            window.addEventListener('resize', resizeGlobeCanvas);
         }
+
+        /* =====================================================================
+           8. MICRONATION TRACKER & RESOURCE DIRECTORY
+           ===================================================================== */
+        let activeResourceCategory = 'ALL';
+
+        function addMicronationEntry() {
+            const errEl = document.getElementById('mn-form-error');
+            if (errEl) errEl.classList.add('hidden');
+
+            const name = (document.getElementById('mn-name').value || '').trim();
+            const status = document.getElementById('mn-status').value;
+            const founded = (document.getElementById('mn-founded').value || '').trim();
+            const location = (document.getElementById('mn-location').value || '').trim();
+            const latRaw = (document.getElementById('mn-lat').value || '').trim();
+            const lonRaw = (document.getElementById('mn-lon').value || '').trim();
+            const notes = (document.getElementById('mn-notes').value || '').trim();
+
+            if (!name) {
+                if (errEl) {
+                    errEl.textContent = 'Enter a micronation name.';
+                    errEl.classList.remove('hidden');
+                }
+                return;
+            }
+
+            let lat = null;
+            let lon = null;
+            if (latRaw !== '' || lonRaw !== '') {
+                lat = Number(latRaw);
+                lon = Number(lonRaw);
+                if (Number.isNaN(lat) || Number.isNaN(lon) || lat < -90 || lat > 90 || lon < -180 || lon > 180) {
+                    if (errEl) {
+                        errEl.textContent = 'Latitude must be -90..90 and Longitude -180..180.';
+                        errEl.classList.remove('hidden');
+                    }
+                    return;
+                }
+            }
+
+            const entry = {
+                id: 'mn_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
+                name,
+                status,
+                founded,
+                location,
+                lat,
+                lon,
+                notes
+            };
+
+            micronations.unshift(entry);
+            saveState();
+            rebuildMicronationGlobeNodes();
+            renderMicronations();
+            renderGlobeFeedList();
+            drawGlobe();
+
+            document.getElementById('mn-name').value = '';
+            document.getElementById('mn-founded').value = '';
+            document.getElementById('mn-location').value = '';
+            document.getElementById('mn-lat').value = '';
+            document.getElementById('mn-lon').value = '';
+            document.getElementById('mn-notes').value = '';
+
+            notify(`Tracked ${name}.`, 'success');
+            recordAction(`TRACKED MICRONATION: ${name}`);
+        }
+
+        function plotMicronationOnGlobe(mnId) {
+            const mn = micronations.find(m => m.id === mnId);
+            if (!mn || typeof mn.lat !== 'number' || typeof mn.lon !== 'number') {
+                notify('No valid coordinates set for this entry.', 'warn');
+                return;
+            }
+            rebuildMicronationGlobeNodes();
+            switchTab('panel-ops');
+            selectGlobeEvent(`mn-node-${mn.id}`, true);
+            notify(`Plotted ${mn.name} (${mn.lat.toFixed(2)}°, ${mn.lon.toFixed(2)}°).`, 'success');
+            recordAction(`PLOTTED MICRONATION ON GLOBE: ${mn.name}`);
+        }
+
+        function citeMicronationInReport(mnId) {
+            const mn = micronations.find(m => m.id === mnId);
+            if (!mn) return;
+            switchTab('panel-reports');
+            document.getElementById('rep-subject').value = `Micronation Profile: ${mn.name}`;
+            document.getElementById('rep-layer').value = 'External / Non-OSIRIS';
+            document.getElementById('rep-summary').value = `${mn.name} — Status: ${mn.status}, Founded: ${mn.founded || 'N/A'}, Location: ${mn.location || 'N/A'}.`;
+            document.getElementById('rep-assessment').value = `Name: ${mn.name}\nStatus: ${mn.status}\nFounded: ${mn.founded || 'N/A'}\nLocation: ${mn.location || 'N/A'}\nCoordinates: ${typeof mn.lat === 'number' && typeof mn.lon === 'number' ? `${mn.lat}, ${mn.lon}` : 'Unset'}\n\nNotes:\n${mn.notes || 'None'}`;
+            notify(`Loaded ${mn.name} into report form.`, 'success');
+        }
+
+        function deleteMicronation(mnId) {
+            micronations = micronations.filter(m => m.id !== mnId);
+            saveState();
+            rebuildMicronationGlobeNodes();
+            renderMicronations();
+            renderGlobeFeedList();
+            drawGlobe();
+            notify('Removed micronation entry.', 'info');
+        }
+
+        function renderMicronations() {
+            const listEl = document.getElementById('micronations-list');
+            const totalEl = document.getElementById('mn-total-count');
+            if (!listEl) return;
+
+            const q = ((document.getElementById('mn-search-input') && document.getElementById('mn-search-input').value) || '').trim().toLowerCase();
+            const st = (document.getElementById('mn-status-filter') && document.getElementById('mn-status-filter').value) || 'ALL';
+
+            const filtered = micronations.filter(m => {
+                if (st !== 'ALL' && m.status !== st) return false;
+                if (!q) return true;
+                return `${m.name} ${m.location} ${m.notes} ${m.founded}`.toLowerCase().includes(q);
+            });
+
+            if (totalEl) totalEl.textContent = String(filtered.length);
+
+            if (filtered.length === 0) {
+                listEl.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-state-title">No matching micronations</div>
+                        <div class="empty-state-sub">Add a micronation on the left or adjust filters.</div>
+                    </div>
+                `;
+                return;
+            }
+
+            listEl.innerHTML = filtered.map(m => {
+                const hasCoords = typeof m.lat === 'number' && !Number.isNaN(m.lat) && typeof m.lon === 'number' && !Number.isNaN(m.lon);
+                return `
+                    <article class="report-item">
+                        <div class="report-item-top">
+                            <div>
+                                <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+                                    <span class="badge badge-blue mono">${escHtml(m.status)}</span>
+                                    ${m.founded ? `<span class="badge badge-slate mono">Founded ${escHtml(m.founded)}</span>` : ''}
+                                    ${hasCoords ? `<span class="badge badge-synced mono">${m.lat.toFixed(2)}°, ${m.lon.toFixed(2)}°</span>` : ''}
+                                </div>
+                                <h3 class="report-title">${escHtml(m.name)}</h3>
+                            </div>
+                            <span class="mono" style="font-size:11px; color:var(--text-muted);">${escHtml(m.location || 'Location unset')}</span>
+                        </div>
+                        ${m.notes ? `<div class="report-body">${escHtml(m.notes)}</div>` : ''}
+                        <div class="report-footer">
+                            <span class="mono" style="font-size:11px;">${hasCoords ? 'Plottable on 3D Globe' : 'No coordinates'}</span>
+                            <div class="btn-group">
+                                ${hasCoords ? `<button type="button" class="btn btn-primary btn-sm" onclick="plotMicronationOnGlobe('${escHtml(m.id)}')">Plot on Globe</button>` : ''}
+                                <button type="button" class="btn btn-secondary btn-sm" onclick="citeMicronationInReport('${escHtml(m.id)}')">Cite in Report</button>
+                                <button type="button" class="btn btn-ghost btn-sm" style="color:var(--status-red);" onclick="deleteMicronation('${escHtml(m.id)}')">Remove</button>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        function setResourceCategory(cat, btnEl) {
+            activeResourceCategory = cat;
+            document.querySelectorAll('.res-filter-btn').forEach(b => {
+                b.classList.remove('btn-primary');
+                b.classList.add('btn-secondary');
+            });
+            if (btnEl) {
+                btnEl.classList.remove('btn-secondary');
+                btnEl.classList.add('btn-primary');
+            }
+            renderResources();
+        }
+
+        function renderResources() {
+            const container = document.getElementById('resources-list');
+            if (!container) return;
+            const list = activeResourceCategory === 'ALL'
+                ? resources
+                : resources.filter(r => r.category === activeResourceCategory);
+
+            container.innerHTML = list.map(r => `
+                <div class="portal-launch-card">
+                    <div>
+                        <span class="badge badge-blue">${escHtml(r.category)}</span>
+                        <div style="font-weight:700; font-size:14px; margin-top:6px;">${escHtml(r.title)}</div>
+                        <p style="font-size:12px; color:var(--text-secondary); margin-top:4px;">${escHtml(r.description)}</p>
+                    </div>
+                    <div class="btn-group">
+                        <a href="${escHtml(r.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Open &#8599;</a>
+                        <button type="button" class="btn btn-ghost btn-sm" onclick="copyToClipboard('${escHtml(r.url)}', 'Resource URL')">Copy Link</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function addCustomResource() {
+            const title = (document.getElementById('res-title-input').value || '').trim();
+            const category = document.getElementById('res-cat-input').value;
+            const url = (document.getElementById('res-url-input').value || '').trim();
+            const description = (document.getElementById('res-desc-input').value || '').trim() || 'Custom research resource.';
+
+            if (!title || !url || !/^https?:\/\//i.test(url)) {
+                notify('Enter a valid title and http(s) URL.', 'warn');
+                return;
+            }
+
+            resources.unshift({
+                id: 'res_' + Date.now(),
+                title,
+                category,
+                url,
+                description
+            });
+            saveState();
+            renderResources();
+
+            document.getElementById('res-title-input').value = '';
+            document.getElementById('res-url-input').value = '';
+            document.getElementById('res-desc-input').value = '';
+            notify('Resource added.', 'success');
+        }
+
+        /* =====================================================================
+           9. EXTERNAL INTEL WIRE (LIVE + FALLBACK)
+           ===================================================================== */
+        const WIRE_SOURCES = [
+            { id: 'cisa', agency: 'DHS / CISA', short: 'CISA Advisories', url: 'https://www.cisa.gov/cybersecurity-advisories/all.xml', badgeClass: 'badge-agency-dhs' },
+            { id: 'dhs_news', agency: 'DHS / CISA', short: 'DHS Press Releases', url: 'https://www.dhs.gov/news-releases/feed', badgeClass: 'badge-agency-dhs' },
+            { id: 'fbi', agency: 'FBI', short: 'FBI Press Releases', url: 'https://www.fbi.gov/feeds/fbi-in-the-news/RSS.xml', badgeClass: 'badge-agency-fbi' },
+            { id: 'fbi_cases', agency: 'FBI', short: 'FBI Cases & Alerts', url: 'https://www.fbi.gov/feeds/fbi-in-the-news/cases/RSS.xml', badgeClass: 'badge-agency-fbi' },
+            { id: 'cia', agency: 'CIA', short: 'CIA News & Stories', url: 'https://www.cia.gov/stories/feed/', badgeClass: 'badge-agency-cia' },
+            { id: 'odni', agency: 'NSA / ODNI', short: 'ODNI Releases', url: 'https://www.dni.gov/index.php/newsroom/press-releases?format=feed&type=rss', badgeClass: 'badge-agency-ic' },
+            { id: 'nsa', agency: 'NSA / ODNI', short: 'NSA Advisories', url: 'https://www.nsa.gov/Press-Room/Press-Releases-Statements/rss/', badgeClass: 'badge-agency-ic' },
+            { id: 'state', agency: 'STATE / UN', short: 'State Dept. Releases', url: 'https://www.state.gov/rss-feed/press-releases/feed/', badgeClass: 'badge-agency-ic' }
+        ];
+
+        const FALLBACK_WIRE_ITEMS = [
+            {
+                id: 'fb-cisa-1',
+                agency: 'DHS / CISA',
+                badgeClass: 'badge-agency-dhs',
+                sourceName: 'CISA Cybersecurity Advisories',
+                title: 'Known Exploited Vulnerabilities Catalog & Edge Appliance Hardening',
+                summary: 'CISA advisory guidance on patching actively exploited edge and perimeter infrastructure vulnerabilities.',
+                pubDate: '2026-12-03T12:00:00Z',
+                link: 'https://www.cisa.gov/news-events/cybersecurity-advisories'
+            },
+            {
+                id: 'fb-fbi-1',
+                agency: 'FBI',
+                badgeClass: 'badge-agency-fbi',
+                sourceName: 'FBI National Press Releases',
+                title: 'Federal Cyber & Transnational Disruption Advisory',
+                summary: 'Public bulletin detailing coordinated law enforcement and infrastructure defense actions.',
+                pubDate: '2026-12-03T10:30:00Z',
+                link: 'https://www.fbi.gov/news/press-releases'
+            },
+            {
+                id: 'fb-cia-1',
+                agency: 'CIA',
+                badgeClass: 'badge-agency-cia',
+                sourceName: 'CIA Newsroom',
+                title: 'Open-Source Analytic Dispatch & Archival Release Notice',
+                summary: 'Public release covering global geopolitical developments and declassified historical collections.',
+                pubDate: '2026-12-02T18:15:00Z',
+                link: 'https://www.cia.gov/stories/view-all/'
+            },
+            {
+                id: 'fb-dhs-1',
+                agency: 'DHS / CISA',
+                badgeClass: 'badge-agency-dhs',
+                sourceName: 'DHS Press Releases',
+                title: 'Homeland Security & Border Infrastructure Coordination Update',
+                summary: 'Department of Homeland Security bulletin on port/transit coordination, resilience grants, and protective advisories.',
+                pubDate: '2026-12-03T14:20:00Z',
+                link: 'https://www.dhs.gov/news-releases'
+            },
+            {
+                id: 'fb-odni-1',
+                agency: 'NSA / ODNI',
+                badgeClass: 'badge-agency-ic',
+                sourceName: 'ODNI & NSA Releases',
+                title: 'Joint Cybersecurity & Signals Hardening Guidance',
+                summary: 'Joint intelligence community advisory on network telemetry monitoring, memory safety, and supply-chain resilience.',
+                pubDate: '2026-12-03T09:10:00Z',
+                link: 'https://www.dni.gov/index.php/newsroom/press-releases'
+            }
+        ];
+
+        let wireItems = FALLBACK_WIRE_ITEMS.slice();
+        let wireSourceHealth = {};
+        let activeWireAgency = 'ALL';
+
+        function setWireAgencyFilter(agency, clickedBtn) {
+            activeWireAgency = agency;
+            document.querySelectorAll('.wire-filter-btn').forEach(btn => {
+                btn.classList.remove('btn-primary');
+                btn.classList.add('btn-secondary');
+            });
+            if (clickedBtn) {
+                clickedBtn.classList.remove('btn-secondary');
+                clickedBtn.classList.add('btn-primary');
+            }
+            renderWireItems();
+        }
+
+        function renderWireStrip() {
+            const stripGrid = document.getElementById('wire-strip-grid');
+            if (!stripGrid) return;
+            const topThree = wireItems.slice(0, 3);
+            if (topThree.length === 0) {
+                stripGrid.innerHTML = `<div class="wire-mini-card"><span class="mono" style="font-size:11px; color:var(--text-muted);">No bulletins available.</span></div>`;
+                return;
+            }
+            stripGrid.innerHTML = topThree.map(item => `
+                <div class="wire-mini-card">
+                    <div>
+                        <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:6px;">
+                            <span class="badge ${item.badgeClass}">${escHtml(item.agency)}</span>
+                            <span class="mono" style="font-size:10px; color:var(--text-muted);">${escHtml(String(item.pubDate).slice(0, 10))}</span>
+                        </div>
+                        <div class="wire-mini-title">${escHtml(item.title)}</div>
+                    </div>
+                    <div class="btn-group">
+                        <button type="button" class="btn btn-primary btn-sm" style="padding:4px 9px; font-size:11px;" onclick="citeWireItemInReport('${escHtml(item.id)}')">Push to Report</button>
+                        <a href="${escHtml(item.link)}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" style="padding:4px 9px; font-size:11px;">Source &#8599;</a>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderWireItems() {
+            const container = document.getElementById('wire-items-container');
+            const healthRow = document.getElementById('wire-health-row');
+            if (!container) return;
+
+            if (healthRow) {
+                healthRow.innerHTML = WIRE_SOURCES.map(src => {
+                    const h = wireSourceHealth[src.id];
+                    const label = h ? `${src.short}: ${h.status} (${h.count})` : `${src.short}: Ready`;
+                    const cls = h && h.status === 'Live' ? 'badge-synced' : 'badge-slate';
+                    return `<span class="badge ${cls} mono">${escHtml(label)}</span>`;
+                }).join('');
+            }
+
+            const q = ((document.getElementById('wire-search-input') && document.getElementById('wire-search-input').value) || '').trim().toLowerCase();
+            const filtered = wireItems.filter(item => {
+                if (activeWireAgency !== 'ALL' && item.agency !== activeWireAgency) return false;
+                if (!q) return true;
+                return `${item.agency} ${item.sourceName} ${item.title} ${item.summary}`.toLowerCase().includes(q);
+            });
+
+            renderWireStrip();
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="card">
+                        <div class="empty-state">
+                            <div class="empty-state-title">No matching wire bulletins</div>
+                            <div class="empty-state-sub">Adjust source filter or search text.</div>
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = filtered.map(item => `
+                <article class="report-item">
+                    <div class="report-item-top">
+                        <div>
+                            <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+                                <span class="badge ${item.badgeClass}">${escHtml(item.agency)}</span>
+                                <span class="badge badge-slate">${escHtml(item.sourceName)}</span>
+                            </div>
+                            <h3 class="report-title">${escHtml(item.title)}</h3>
+                        </div>
+                        <span class="mono" style="font-size:11px; color:var(--text-muted);">${escHtml(String(item.pubDate).slice(0, 16))}</span>
+                    </div>
+                    <div class="report-body">${escHtml(item.summary)}</div>
+                    <div class="report-footer">
+                        <a href="${escHtml(item.link)}" target="_blank" rel="noopener noreferrer" class="mono" style="font-size:11px;">Open Source &#8599;</a>
+                        <div class="btn-group">
+                            <button type="button" class="btn btn-primary btn-sm" onclick="citeWireItemInReport('${escHtml(item.id)}')">Push to Report</button>
+                        </div>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        function citeWireItemInReport(wireId) {
+            const item = wireItems.find(w => w.id === wireId);
+            if (!item) return;
+            switchTab('panel-reports');
+            document.getElementById('rep-subject').value = `[${item.agency}] ${item.title}`;
+            document.getElementById('rep-layer').value = 'External / Non-OSIRIS';
+            document.getElementById('rep-summary').value = item.summary;
+            document.getElementById('rep-assessment').value = `Source: ${item.agency} — ${item.sourceName}\nPublished: ${item.pubDate}\nReference URL: ${item.link}\n\nBulletin Summary:\n${item.summary}`;
+            notify('Bulletin loaded into report form.', 'success');
+        }
+
+        async function fetchSingleWireSource(src) {
+            const ctrl = new AbortController();
+            const tid = setTimeout(() => ctrl.abort(), 4500);
+            try {
+                const proxyUrl = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(src.url)}`;
+                const res = await fetch(proxyUrl, { signal: ctrl.signal });
+                if (res.ok) {
+                    const data = await res.json();
+                    if (data.status === 'ok' && Array.isArray(data.items) && data.items.length > 0) {
+                        clearTimeout(tid);
+                        const parsed = data.items.slice(0, 5).map((it, idx) => ({
+                            id: `${src.id}-${idx}-${Date.now()}`,
+                            agency: src.agency,
+                            badgeClass: src.badgeClass,
+                            sourceName: src.short,
+                            title: (it.title || 'Bulletin').replace(/<[^>]*>/g, '').trim(),
+                            summary: (it.description || it.content || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 260) || 'Official agency dispatch.',
+                            pubDate: it.pubDate || new Date().toISOString(),
+                            link: it.link || src.url
+                        }));
+                        wireSourceHealth[src.id] = { status: 'Live', count: parsed.length };
+                        return parsed;
+                    }
+                }
+
+                // Fallback direct XML fetch if rss2json does not return items
+                const xmlRes = await fetch(src.url, { signal: ctrl.signal });
+                clearTimeout(tid);
+                if (!xmlRes.ok) throw new Error('HTTP ' + xmlRes.status);
+                const xmlText = await xmlRes.text();
+                const doc = new DOMParser().parseFromString(xmlText, 'application/xml');
+                const entries = Array.from(doc.querySelectorAll('item, entry')).slice(0, 5);
+                if (entries.length === 0) throw new Error('Empty XML');
+
+                const parsed = entries.map((el, idx) => {
+                    const title = (el.querySelector('title')?.textContent || 'Bulletin').replace(/<[^>]*>/g, '').trim();
+                    const rawDesc = el.querySelector('description, summary, content')?.textContent || '';
+                    const summary = rawDesc.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 260) || 'Official agency dispatch.';
+                    const pubDate = (el.querySelector('pubDate, published, updated')?.textContent || new Date().toISOString()).trim();
+                    const linkEl = el.querySelector('link');
+                    const link = (linkEl?.getAttribute('href') || linkEl?.textContent || src.url).trim();
+                    return {
+                        id: `${src.id}-xml-${idx}-${Date.now()}`,
+                        agency: src.agency,
+                        badgeClass: src.badgeClass,
+                        sourceName: src.short,
+                        title,
+                        summary,
+                        pubDate,
+                        link
+                    };
+                });
+                wireSourceHealth[src.id] = { status: 'Live', count: parsed.length };
+                return parsed;
+            } catch (_) {
+                clearTimeout(tid);
+                wireSourceHealth[src.id] = { status: 'Fallback', count: 0 };
+                return [];
+            }
+        }
+
+        async function loadAllWireFeeds(showToast = false) {
+            const stampEl = document.getElementById('wire-last-updated');
+            const results = await Promise.all(WIRE_SOURCES.map(fetchSingleWireSource));
+            const combined = results.flat();
+            wireItems = combined.length > 0 ? combined.concat(FALLBACK_WIRE_ITEMS) : FALLBACK_WIRE_ITEMS.slice();
+            if (stampEl) stampEl.textContent = `Updated ${new Date().toISOString().slice(11, 19)}Z (${combined.length} live items)`;
+            renderWireItems();
+            if (showToast) {
+                notify(`External Intel Wire refreshed (${combined.length} live bulletins).`, 'success');
+                recordAction('REFRESHED EXTERNAL INTEL WIRE');
+            }
+        }
+
+        /* =====================================================================
+           10. INTELLIGENCE REPORTS & BRIEFINGS
+           ===================================================================== */
+        async function handleReportSubmit() {
+            const errEl = document.getElementById('rep-form-error');
+            if (errEl) errEl.classList.add('hidden');
+
+            const subject = (document.getElementById('rep-subject').value || '').trim();
+            const classification = document.getElementById('rep-class').value;
+            const osirisLayer = document.getElementById('rep-layer').value;
+            const summary = (document.getElementById('rep-summary').value || '').trim();
+            const assessment = (document.getElementById('rep-assessment').value || '').trim();
+
+            if (!subject || !summary || !assessment) {
+                if (errEl) {
+                    errEl.textContent = 'Complete Subject, Executive Summary, and Detailed Assessment.';
+                    errEl.classList.remove('hidden');
+                }
+                return;
+            }
+
+            const report = {
+                id: 'RPT-' + new Date().toISOString().slice(0, 10).replace(/-/g, '') + '-' + Math.random().toString(36).slice(2, 6).toUpperCase(),
+                timestamp: new Date().toISOString(),
+                officerId: activeOfficer ? activeOfficer.id : 'MCIA-01',
+                officerName: activeOfficer ? `${activeOfficer.id} (${activeOfficer.name})` : 'MCIA-01',
+                role: activeOfficer ? activeOfficer.role : 'Senior Directorate Officer',
+                classification,
+                osirisLayer,
+                subject,
+                summary,
+                assessment,
+                syncStatus: getWebhook() ? 'Pending' : 'Failed'
+            };
+
+            reports.unshift(report);
+            saveState();
+            renderReports();
+            refreshSyncIndicator();
+
+            document.getElementById('rep-subject').value = '';
+            document.getElementById('rep-summary').value = '';
+            document.getElementById('rep-assessment').value = '';
+
+            notify(`Report ${report.id} saved.`, 'success');
+            recordAction(`FILED REPORT ${report.id}`);
+
+            if (getWebhook()) {
+                await syncSingleReport(report.id, true);
+            }
+        }
+
+        async function syncSingleReport(reportId, silent = false) {
+            const rpt = reports.find(r => r.id === reportId);
+            if (!rpt) return;
+            if (!getWebhook()) {
+                if (!silent) notify('Configure a Google Sheets Webhook URL first.', 'warn');
+                return;
+            }
+            rpt.syncStatus = 'Pending';
+            renderReports();
+            refreshSyncIndicator();
+
+            const ok = await postSheetPayload({
+                type: 'intelligence_report',
+                Report_ID: rpt.id,
+                Timestamp: rpt.timestamp,
+                Officer_Name: rpt.officerName,
+                Rank_Role: rpt.role,
+                Classification: rpt.classification,
+                OSIRIS_Layers: rpt.osirisLayer,
+                Subject: rpt.subject,
+                Summary: rpt.summary,
+                Full_Report: rpt.assessment
+            });
+
+            rpt.syncStatus = ok ? 'Synced' : 'Failed';
+            saveState();
+            renderReports();
+            refreshSyncIndicator();
+            if (!silent) notify(ok ? `Synced ${rpt.id}.` : `Sync failed for ${rpt.id}.`, ok ? 'success' : 'warn');
+        }
+
+        async function syncAllPendingReports() {
+            const pending = reports.filter(r => r.syncStatus !== 'Synced');
+            if (pending.length === 0) {
+                notify('All reports already synced.', 'info');
+                return;
+            }
+            for (const r of pending) {
+                await syncSingleReport(r.id, true);
+            }
+            notify(`Processed ${pending.length} report(s).`, 'success');
+        }
+
+        function deleteReport(reportId) {
+            reports = reports.filter(r => r.id !== reportId);
+            saveState();
+            renderReports();
+            refreshSyncIndicator();
+            notify(`Deleted ${reportId}.`, 'info');
+        }
+
+        function renderReports() {
+            const container = document.getElementById('reports-container');
+            const totalEl = document.getElementById('reports-total');
+            const pendEl = document.getElementById('reports-pending-count');
+            if (!container) return;
+
+            const q = ((document.getElementById('report-filter-search') && document.getElementById('report-filter-search').value) || '').trim().toLowerCase();
+            const cls = (document.getElementById('report-filter-class') && document.getElementById('report-filter-class').value) || 'ALL';
+
+            if (pendEl) pendEl.textContent = String(reports.filter(r => r.syncStatus !== 'Synced').length);
+
+            const filtered = reports.filter(r => {
+                if (cls !== 'ALL' && r.classification !== cls) return false;
+                if (!q) return true;
+                return `${r.id} ${r.subject} ${r.summary} ${r.assessment} ${r.officerName} ${r.osirisLayer}`.toLowerCase().includes(q);
+            });
+
+            if (totalEl) totalEl.textContent = String(filtered.length);
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-state-title">No intelligence reports</div>
+                        <div class="empty-state-sub">File a report on the left or cite a node/bulletin.</div>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = filtered.map(r => `
+                <article class="report-item">
+                    <div class="report-item-top">
+                        <div>
+                            <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+                                <span class="badge badge-blue mono">${escHtml(r.id)}</span>
+                                <span class="badge badge-slate mono">${escHtml(r.classification)}</span>
+                                <span class="badge badge-slate mono">${escHtml(r.osirisLayer)}</span>
+                                ${statusBadgeHtml(r.syncStatus)}
+                            </div>
+                            <h3 class="report-title">${escHtml(r.subject)}</h3>
+                        </div>
+                        <span class="mono" style="font-size:11px; color:var(--text-muted);">${escHtml(r.timestamp)}</span>
+                    </div>
+                    <div class="report-summary-box"><strong>Summary:</strong> ${escHtml(r.summary)}</div>
+                    <div class="report-body">${escHtml(r.assessment)}</div>
+                    <div class="report-footer">
+                        <span class="mono" style="font-size:11px;">${escHtml(r.officerName)} &bull; ${escHtml(r.role)}</span>
+                        <div class="btn-group">
+                            <button type="button" class="btn btn-secondary btn-sm" onclick="syncSingleReport('${escHtml(r.id)}')">Sync</button>
+                            <button type="button" class="btn btn-ghost btn-sm" style="color:var(--status-red);" onclick="deleteReport('${escHtml(r.id)}')">Delete</button>
+                        </div>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        function downloadFile(filename, content, mime) {
+            const blob = new Blob([content], { type: mime });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        function exportReportsMarkdown() {
+            const md = reports.map(r => `# ${r.id}: ${r.subject}\n- **Timestamp:** ${r.timestamp}\n- **Officer:** ${r.officerName} (${r.role})\n- **Classification:** ${r.classification}\n- **OSIRIS Layer:** ${r.osirisLayer}\n\n## Executive Summary\n${r.summary}\n\n## Assessment\n${r.assessment}\n`).join('\n---\n\n');
+            downloadFile(`mcia-reports-${new Date().toISOString().slice(0, 10)}.md`, md || '# MCIA Reports\n', 'text/markdown;charset=utf-8');
+        }
+
+        function exportReportsJson() {
+            downloadFile(`mcia-reports-${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify(reports, null, 2), 'application/json');
+        }
+
+        /* =====================================================================
+           11. ACCESS AUDIT LOG
+           ===================================================================== */
+        function renderAuditLog() {
+            const tbody = document.getElementById('audit-tbody');
+            const totalEl = document.getElementById('audit-total');
+            if (!tbody) return;
+            if (totalEl) totalEl.textContent = String(auditLog.length);
+
+            if (auditLog.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; padding:24px; color:var(--text-muted);">No audit entries recorded yet.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = auditLog.map(entry => `
+                <tr>
+                    <td class="mono" style="font-size:12px; white-space:nowrap;">${escHtml(entry.timestamp)}</td>
+                    <td style="font-weight:600; color:var(--text-primary);">${escHtml(entry.officerName)}</td>
+                    <td class="mono" style="font-size:12px;">${escHtml(entry.role)}</td>
+                    <td><span class="badge badge-slate mono">${escHtml(entry.action)}</span></td>
+                    <td>
+                        <div style="display:flex; align-items:center; gap:6px;">
+                            ${statusBadgeHtml(entry.syncStatus)}
+                            ${entry.syncStatus !== 'Synced' ? `<button type="button" class="btn btn-ghost btn-sm" style="padding:2px 6px; font-size:11px;" onclick="syncAuditEntry('${escHtml(entry.id)}')">Retry</button>` : ''}
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        async function syncAllPendingAudit() {
+            const pending = auditLog.filter(a => a.syncStatus !== 'Synced');
+            if (pending.length === 0) {
+                notify('All audit entries synced.', 'info');
+                return;
+            }
+            for (const a of pending) {
+                await syncAuditEntry(a.id, true);
+            }
+            notify(`Retried ${pending.length} audit entry(ies).`, 'success');
+        }
+
+        function exportAuditCsv() {
+            const header = ['Timestamp_UTC', 'Officer', 'Rank_Role', 'Action', 'Sync_Status'];
+            const rows = auditLog.map(a => [a.timestamp, a.officerName, a.role, a.action, a.syncStatus].map(v => `"${String(v || '').replace(/"/g, '""')}"`).join(','));
+            downloadFile(`mcia-access-log-${new Date().toISOString().slice(0, 10)}.csv`, [header.join(','), ...rows].join('\n'), 'text/csv;charset=utf-8');
+        }
+
+        /* =====================================================================
+           12. INITIALIZATION & PASSCODE TOGGLE LISTENERS
+           ===================================================================== */
+        document.addEventListener('DOMContentLoaded', () => {
+            const toggleLoginBtn = document.getElementById('toggle-pass-btn');
+            const loginPassInput = document.getElementById('login-pass');
+            if (toggleLoginBtn && loginPassInput) {
+                toggleLoginBtn.addEventListener('click', () => {
+                    if (lockoutState.locked) return;
+                    const reveal = loginPassInput.type === 'password';
+                    loginPassInput.type = reveal ? 'text' : 'password';
+                    toggleLoginBtn.textContent = reveal ? 'Hide' : 'Show';
+                    toggleLoginBtn.setAttribute('aria-pressed', reveal ? 'true' : 'false');
+                    recordAction(reveal ? 'PASSCODE SHOWN' : 'PASSCODE HIDDEN');
+                });
+            }
+
+            const toggleRegBtn = document.getElementById('toggle-reg-pass-btn');
+            const regPassInput = document.getElementById('reg-pass');
+            const regPassConfirm = document.getElementById('reg-pass-confirm');
+            if (toggleRegBtn && regPassInput) {
+                toggleRegBtn.addEventListener('click', () => {
+                    if (lockoutState.locked) return;
+                    const reveal = regPassInput.type === 'password';
+                    regPassInput.type = reveal ? 'text' : 'password';
+                    if (regPassConfirm) regPassConfirm.type = reveal ? 'text' : 'password';
+                    toggleRegBtn.textContent = reveal ? 'Hide' : 'Show';
+                    toggleRegBtn.setAttribute('aria-pressed', reveal ? 'true' : 'false');
+                });
+            }
+
+            buildLayersGrid();
+            applyUiPreferences(false);
+            rebuildAllGlobeNodes();
+            renderReports();
+            renderAuditLog();
+            renderApprovalsQueue();
+            renderMicronations();
+            renderResources();
+            refreshSyncIndicator();
+            initGlobeInteractions();
+            updateGlobeLabelsButton();
+            updateGlobeNewsButton();
+            selectGlobeEvent(selectedGlobeEventId, false);
+            renderGlobeFeedList();
+            drawGlobe();
+            loadWorldAtlasBorders();
+            refreshGlobeTelemetry(false);
+            loadAllWireFeeds(false);
+            applyLockoutState();
+
+            if (!lockoutState.locked) {
+                try {
+                    const saved = JSON.parse(safeGet(KEYS.SESSION));
+                    if (saved && saved.id && saved.name) {
+                        showPortal(saved);
+                        return;
+                    }
+                } catch (_) {}
+                showSignIn();
+            }
+        });
+
+        requestAnimationFrame(animateGlobeLoop);
     </script>
 </body>
 </html>
