@@ -409,15 +409,15 @@
 
                             <article class="searchable-item py-4 last:pb-0">
                                 <div class="text-[11px] font-bold uppercase tracking-widest text-state-navyMid mb-1">
-                                    Executive Statement &bull; Nov 16, 2026
+                                    Executive Statement &bull; Dec 28, 2026
                                 </div>
                                 <h3 class="font-serif text-base font-bold text-state-navy leading-snug mb-2">
-                                    <a href="#stmt-school-officials" class="text-left hover:text-state-crimson hover:underline">
-                                        Regarding the Situation Between the President of Merovana, and His School's Officials Today
+                                    <a href="#stmt-cuba-us-dec28" class="text-left hover:text-state-crimson hover:underline">
+                                        On Arising Conflicts Between Cuba and the United States &amp; Travel Advisory
                                     </a>
                                 </h3>
                                 <p class="text-xs text-slate-600 leading-relaxed">
-                                    President Aetreyu Washington addresses a bad-faith report regarding past remarks, confirming full clearance and continued focus on education and duties.
+                                    President Aetreyu Washington addresses rising U.S.–Cuba tensions, expresses solidarity with the Cuban people, and advises canceling travel to Cuba.
                                 </p>
                             </article>
                         </div>
@@ -1259,7 +1259,7 @@
             <div class="flex flex-wrap items-center justify-between gap-4 pb-6 mb-10 border-b border-stone-200">
                 <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Filter Presidential Statements">
                     <button type="button" data-stmt-filter="all" class="stmt-filter-btn px-4 py-2 text-xs font-bold uppercase tracking-wider bg-state-crimson text-white transition">
-                        All Statements (15)
+                        All Statements (16)
                     </button>
                     <button type="button" data-stmt-filter="security" class="stmt-filter-btn px-4 py-2 text-xs font-bold uppercase tracking-wider bg-state-stone text-state-navy border border-stone-300 hover:border-state-crimson transition">
                         National Security &amp; Defense
@@ -1277,6 +1277,32 @@
             </div>
 
             <div class="space-y-10" id="statements-list">
+                <article id="stmt-cuba-us-dec28" data-stmt-category="foreign" class="statement-card searchable-item bg-state-stone/60 border border-stone-200 p-6 sm:p-10 shadow-2xs">
+                    <div class="flex flex-wrap items-center gap-2 mb-2">
+                        <span class="px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-widest bg-state-crimson text-white">Executive Statement &bull; Travel Advisory</span>
+                        <span class="text-xs font-bold uppercase tracking-wider text-slate-600">December 28th, 2026</span>
+                    </div>
+                    <h3 class="font-serif text-xl sm:text-2xl font-bold text-state-navy uppercase tracking-wide leading-snug mb-4">
+                        ON ARISING CONFLICTS BETWEEN CUBA AND THE UNITED STATES &amp; TRAVEL ADVISORY
+                    </h3>
+                    <div class="space-y-3.5 text-sm sm:text-base text-slate-800 leading-relaxed">
+                        <p>People of Merovana. It is this afternoon that came to my attention of the news of arising conflicts between Cuba and the United States of America, potentially involving war. Believe me, I've been informed about the White House statements involving Cuba. But it is within my understanding that at this point, we can see a war between the two nations occurring soon. Since Fidel Castro, Cuba has been in desperate need of liberation. Whether it's under the Trump Administration, or not, Cuba deserves to be free from its struggles.</p>
+                        <p>By all means, we stand with the United States of America and the Cuban People. Cuba today is one of the world's biggest examples of why communism is ineffective. We suggest that those with plans to travel to Cuba in the next few days to cancel them for your safety. Democracy for Cuba.</p>
+                    </div>
+                    <p class="mt-5 font-serif italic text-base sm:text-lg text-state-navy font-semibold">President Aetreyu Washington</p>
+
+                    <div class="mt-6 pt-5 border-t border-stone-300 bg-white/80 border-l-4 border-l-state-navyMid p-5 sm:p-6">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <span class="text-[10px] font-bold uppercase tracking-widest text-state-navyMid">Cabinet Sub-Statement &bull; Department of National Security</span>
+                            <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Secretary Wolfenstein</span>
+                        </div>
+                        <p class="text-sm sm:text-base text-slate-800 leading-relaxed">
+                            As Secretary of National Security, I stand in support of the United States taking a firm stance against the Cuban regime. We believe that defending democracy, protecting regional stability, and opposing authoritarian aggression are essential to national security. Our nation stands alongside the United States in its efforts to safeguard freedom and uphold security throughout the Western Hemisphere, while urging that all actions remain responsible and protect innocent civilians.
+                        </p>
+                        <p class="mt-3 font-serif italic text-sm sm:text-base text-state-navy font-semibold">Secretary of National Security Wolfenstein</p>
+                    </div>
+                </article>
+
                 <article id="stmt-clatland-marcus-dec13" data-stmt-category="foreign" class="statement-card searchable-item bg-state-stone/60 border border-stone-200 p-6 sm:p-10 shadow-2xs">
                     <div class="flex flex-wrap items-center gap-2 mb-2">
                         <span class="px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-widest bg-state-crimson text-white">Executive Statement</span>
@@ -1671,11 +1697,11 @@
                     </p>
                 </div>
                 <span class="text-xs font-bold uppercase tracking-widest text-state-gold">
-                    3 Active Listings
+                    4 Active Listings
                 </span>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
                 <article class="searchable-item bg-state-stone border border-stone-200 border-t-4 border-t-state-navyMid p-7 flex flex-col justify-between">
                     <div>
                         <div class="flex items-center justify-between gap-2 mb-3">
@@ -1730,6 +1756,25 @@
                     </div>
                     <div class="mt-6 pt-3 border-t border-stone-200 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
                         Department of National Security
+                    </div>
+                </article>
+
+                <article class="searchable-item bg-state-stone border border-stone-200 border-t-4 border-t-state-gold p-7 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="text-[11px] font-bold uppercase tracking-widest text-state-gold">Secretary</span>
+                            <span class="px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-widest bg-blue-900 text-white">Democrat</span>
+                        </div>
+                        <h3 class="font-serif text-2xl font-bold text-state-navy">Logan</h3>
+                        <p class="text-xs font-bold uppercase tracking-wider text-slate-600 mt-1 mb-4">
+                            Secretary of Labor
+                        </p>
+                        <p class="text-sm text-slate-700 leading-relaxed">
+                            Regulates workplace safety standards, mediates labor disputes, manages vocational training programs, and oversees worker welfare and employment policies.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-3 border-t border-stone-200 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                        Department of Labor
                     </div>
                 </article>
             </div>
@@ -1787,7 +1832,7 @@
                 </div>
                 <div class="searchable-item bg-white border border-stone-200 p-6 border-t-4 border-t-state-gold">
                     <span class="text-[11px] font-bold uppercase tracking-widest text-state-gold">Department of Labor</span>
-                    <h3 class="font-serif text-lg font-bold text-state-navy mt-1 mb-2">Secretary of Labor</h3>
+                    <h3 class="font-serif text-lg font-bold text-state-navy mt-1 mb-2">Sec. Logan (Democrat)</h3>
                     <p class="text-sm text-slate-700 leading-relaxed">Regulating workplace safety standards, mediating labor disputes, managing vocational training programs, and overseeing worker welfare and employment policies.</p>
                 </div>
                 <div class="searchable-item bg-white border border-stone-200 p-6 border-t-4 border-t-state-crimson">
